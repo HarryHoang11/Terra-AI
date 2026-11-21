@@ -1,0 +1,136 @@
+{
+  "manifest_version": "1.0.0",
+  "phase": "Phase 14: Production Security, Cloud KMS/HSM & Independent Validation",
+  "timestamp": "2026-11-17T22:01:00Z",
+  "git_environment": {
+    "head_commit": "363e99b27102d5a142a8241d2dc8033d59778b60",
+    "branch": "master",
+    "tracked_commits_made": 0,
+    "destructive_ops_performed": false
+  },
+  "runtime_environment": {
+    "os": "Windows 11 (AMD64/x86_64)",
+    "python_executable": "C:\\\\Users\\\\Admin\\\\AppData\\\\Local\\\\Python\\\\pythoncore-3.14-64\\\\python.exe",
+    "python_version": "3.14.8",
+    "cryptography_version": "50.0.2",
+    "boto3_version": "1.44.4",
+    "hvac_version": "2.4.0",
+    "pytest_version": "9.1.1",
+    "postgresql_version": "18.6",
+    "pgvector_version": "0.8.6",
+    "database_port": 2402
+  },
+  "verification_summary": {
+    "total_pytest_tests": 612,
+    "passed_pytest_tests": 612,
+    "failed_pytest_tests": 0,
+    "total_benchmark_scenarios": 92,
+    "passed_benchmark_scenarios": 92,
+    "live_postgres_tests": 8,
+    "passed_postgres_tests": 8,
+    "false_acceptance_rate": 0.0,
+    "false_rejection_rate": 0.0
+  },
+  "artifacts_and_deliverables_hashes": {
+    "packages/security/kms_provider.py": {
+      "sha256": "9873353b10b9ec0dfc2f00ea7e41c1b6cf9a583d3eab8e6da3478aaa5bafff49",
+      "size_bytes": 34212
+    },
+    "packages/security/crypto_engine.py": {
+      "sha256": "f6e5586d949f4f80bcd81d6b4ef07b0243dc028bc44ea884212b3b01cd6d1eec",
+      "size_bytes": 16508
+    },
+    "packages/security/iam.py": {
+      "sha256": "48eb5e9f68fa914d87186263df7602470af4333deafd62c1b483f7eaab1f0ff8",
+      "size_bytes": 6305
+    },
+    "packages/security/migration.py": {
+      "sha256": "fd01d9ae9ce40884aae8685b537216fb16354f3ac469ed19ef4f9b5b54f45884",
+      "size_bytes": 13150
+    },
+    "packages/security/health_privacy.py": {
+      "sha256": "c7c5ec1a1c361a1d54ab875fbf24482f9e754afd8a2bb0c326ddd3765391a400",
+      "size_bytes": 12008
+    },
+    "packages/security/__init__.py": {
+      "sha256": "390cb2ed97b609f7193220cc517e4e4d34682f8e5c7cfff234a66df0d7e52884",
+      "size_bytes": 3054
+    },
+    "tests/security/test_phase13_crypto_security.py": {
+      "sha256": "ecea97dcd152890ac4ccf9f407edbb0029705ff9471ebf0b0ca316b69f52d511",
+      "size_bytes": 19318
+    },
+    "tests/security/test_phase14_enterprise_security.py": {
+      "sha256": "53c9526bf5926464dc40ea165eeea99368c3b9eb7331d42e317acb9e3b3af968",
+      "size_bytes": 23172
+    },
+    "docs/security/phase14_runbook.md": {
+      "sha256": "570088f9a731eff8b72ad0ecbf384c79496b072b9607212e3e5c51014dfd9761",
+      "size_bytes": 4411
+    },
+    "reports/phase14/phase14_executive_summary.md": {
+      "sha256": "646ba36319d0e70b636f017600c257c62ba6130d0bf944449080fa175d413a0d",
+      "size_bytes": 2947
+    },
+    "reports/phase14/phase14_pre_implementation_inventory.md": {
+      "sha256": "f68e909934b5c95f74d54657c030fce1f9b0b9fb0620a2dbbf17d2336cc409e0",
+      "size_bytes": 4507
+    },
+    "reports/phase14/phase14_architecture.md": {
+      "sha256": "2a2101a01d7bc50bf3398db0cdfa160940d7d62a755ab6df3134f6156758a5f5",
+      "size_bytes": 11904
+    },
+    "reports/phase14/phase14_cloud_kms_audit.md": {
+      "sha256": "d0562f9c0c168a3f064d5a98e47955d4bd17a829d8803668c7718fed22b6ffe5",
+      "size_bytes": 6704
+    },
+    "reports/phase14/phase14_iam_zero_trust_report.md": {
+      "sha256": "f9a3960ff40009b5cd0575878f2a2903bf133d2d94571b8dba147a01358b45f0",
+      "size_bytes": 6548
+    },
+    "reports/phase14/phase14_crypto_security_audit.md": {
+      "sha256": "67d64c684926b257f8193ebe4baf28387a52fb862a96e1ace90e5663d7bbcda9",
+      "size_bytes": 4690
+    },
+    "reports/phase14/phase14_adversarial_testing_report.md": {
+      "sha256": "c01ad3beb2073c7eb5450da34b9edc4730c8c1802f2dfc5ae0034556d3b7a09d",
+      "size_bytes": 4017
+    },
+    "reports/phase14/phase14_tenant_isolation_report.md": {
+      "sha256": "db656f0c50dc071ebf2b9fc9faea4d06daf41eb47a56539f1ec6730ad3a2abb7",
+      "size_bytes": 3142
+    },
+    "reports/phase14/phase14_disaster_recovery_report.md": {
+      "sha256": "e26830ad493d857d61d8bb51f4e777ec8ba4bea6ad909c9804409feb8afcdc2f",
+      "size_bytes": 3709
+    },
+    "reports/phase14/phase14_independent_audit_report.md": {
+      "sha256": "db392c3a6b12bb46f13c29eb5b9db46ed14fe3c18ced34e293c6c5fbf3abeb64",
+      "size_bytes": 6138
+    },
+    "reports/phase14/phase14_vulnerability_register.md": {
+      "sha256": "a00185fd80f0a8b233607c5ada99a6988334e336c23b231f1264689723f662c3",
+      "size_bytes": 5691
+    },
+    "reports/phase14/phase14_regression_matrix.md": {
+      "sha256": "ece2a7d087feba32504d6e630633c767614fe7a05105e8247786c62d9132f9b7",
+      "size_bytes": 4878
+    },
+    "reports/phase14/phase14_production_readiness.md": {
+      "sha256": "4e4afb88d579984fe9478532d585a278e01108c0f4e5acd6ef4f6a1d5ba4844e",
+      "size_bytes": 3851
+    },
+    "reports/phase14/phase14_release_decision.md": {
+      "sha256": "9d2146360f070a2ce88c026d2236a6b3d898452fc85983a03362d2817c704c17",
+      "size_bytes": 3665
+    },
+    "reports/phase14/phase14_test_results.json": {
+      "sha256": "4c39e556239582387f509c970457e156d7f642d24f8e639bd6fbf7d932bac8d0",
+      "size_bytes": 1629
+    },
+    "reports/phase14/phase14_security_benchmark.json": {
+      "sha256": "6421d3a9ae3c6c78b54f9a74817abaccd668d4785d0dd2a8d66502eef6a08209",
+      "size_bytes": 1425
+    }
+  }
+}

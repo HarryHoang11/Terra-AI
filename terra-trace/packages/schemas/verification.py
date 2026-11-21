@@ -139,3 +139,41 @@ class VerificationResult(BaseModel):
 # Backward-compatibility alias for legacy test runners
 CheckSeverity = IssueSeverity
 PolicyGateAction = PublicationRecommendation
+
+
+class VerificationOutcome(str, Enum):
+    """Explicit four-state outcome taxonomy for Tier 2 Independent Verifier."""
+    PASS = "PASS"
+    FAIL = "FAIL"
+    INSUFFICIENT_EVIDENCE = "INSUFFICIENT_EVIDENCE"
+    ERROR = "ERROR"
+
+
+class IndependentVerificationReport(BaseModel):
+    """Detailed audit assessment from Tier 2 Independent Verifier."""
+    model_config = ConfigDict(extra="forbid")
+
+    outcome: VerificationOutcome = Field(..., description="Coarse verification outcome: PASS, FAIL, INSUFFICIENT_EVIDENCE, ERROR.")
+    verification_result: VerificationResult = Field(..., description="Official schema-conforming VerificationResult payload.")
+    answers_query: bool = Field(..., description="True if response answers the initial user inquiry.")
+    claims_supported: bool = Field(..., description="True if all claims are strictly entailed by evidence.")
+    evidence_relevant: bool = Field(..., description="True if evidence directly relates to queried entities.")
+    provenance_valid: bool = Field(..., description="True if citations and provenance hashes resolve accurately.")
+    essential_info_present: bool = Field(..., description="True if essential qualifiers and non-contradictory logic are present.")
+    schema_compliant: bool = Field(..., description="True if output satisfies answer schema constraints.")
+    no_stale_or_failed_evidence: bool = Field(..., description="True if no rejected, expired, or failed-step evidence is cited.")
+    independence_limitations: Optional[str] = Field(default=None, description="Disclosed boundaries of verifier independence.")
+    diagnostics: List[str] = Field(default_factory=list, description="Machine-readable diagnostics.")
+
+
+class DualVerificationStatus(BaseModel):
+    """Combined audit verdict uniting Tier 1 Policy Gate and Tier 2 Independent Verifier."""
+    model_config = ConfigDict(extra="forbid")
+
+    tier1_policy_verdict: VerificationResult = Field(..., description="Verdict from Tier 1 Policy Gate.")
+    tier2_verifier_outcome: VerificationOutcome = Field(..., description="Outcome from Tier 2 Independent Verifier.")
+    tier2_verifier_result: VerificationResult = Field(..., description="Structured verdict from Tier 2 Verifier.")
+    can_publish: bool = Field(..., description="True ONLY when BOTH Tier 1 and Tier 2 pass without reservation.")
+    independence_limitations: Optional[str] = Field(default=None, description="Disclosed independence constraints.")
+    diagnostics: List[str] = Field(default_factory=list, description="Consolidated diagnostic entries.")
+

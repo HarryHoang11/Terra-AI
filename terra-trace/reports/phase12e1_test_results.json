@@ -1,0 +1,46 @@
+{
+  "execution_timestamp": "2026-11-07T09:15:48.074494+00:00",
+  "git_head": "363e99b27102d5a142a8241d2dc8033d59778b60",
+  "git_branch": "master",
+  "environment": {
+    "os": "Windows x64",
+    "python": "3.14.8",
+    "postgresql": "PostgreSQL 18.6 on x86_64-windows",
+    "pgvector": "0.8.6",
+    "pytest": "9.1.1",
+    "pydantic": "2.14.1"
+  },
+  "command": "pytest tests/ -q",
+  "exit_code": 0,
+  "total_collected": 547,
+  "passed": 547,
+  "failed": 0,
+  "skipped": 0,
+  "errors": 0,
+  "benchmark_status": {
+    "phase11c_verification_benchmark": {
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "far": 0.0,
+      "frr": 0.0
+    },
+    "phase12c_cross_domain_benchmark": {
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "far": 0.0,
+      "frr": 0.0
+    },
+    "phase12e_exposure_benchmark": {
+      "total": 40,
+      "passed": 40,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "far": 0.0,
+      "frr": 0.0
+    }
+  }
+}

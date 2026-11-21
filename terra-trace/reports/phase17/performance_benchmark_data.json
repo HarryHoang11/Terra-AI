@@ -1,0 +1,121 @@
+{
+  "1_cpu_orchestration": {
+    "count": 200,
+    "mean_ms": 0.0422,
+    "median_ms": 0.0354,
+    "p95_ms": 0.0375,
+    "p99_ms": 0.0491,
+    "max_ms": 1.4088,
+    "min_ms": 0.0331,
+    "stdev_ms": 0.0971,
+    "failures": 0,
+    "failure_rate_pct": 0.0,
+    "throughput_rps": 23586.57
+  },
+  "2_agent_execution": {
+    "count": 100,
+    "mean_ms": 0.0504,
+    "median_ms": 0.0468,
+    "p95_ms": 0.0568,
+    "p99_ms": 0.2077,
+    "max_ms": 0.2077,
+    "min_ms": 0.0453,
+    "stdev_ms": 0.0176,
+    "failures": 0,
+    "failure_rate_pct": 0.0,
+    "throughput_rps": 15665.39
+  },
+  "3_database_queries": {
+    "count": 50,
+    "mean_ms": 102.7853,
+    "median_ms": 81.1754,
+    "p95_ms": 194.1497,
+    "p99_ms": 275.5206,
+    "max_ms": 275.5206,
+    "min_ms": 71.757,
+    "stdev_ms": 46.9487,
+    "failures": 0,
+    "failure_rate_pct": 0.0,
+    "throughput_rps": 9.73
+  },
+  "4_mock_llm_calls": {
+    "count": 100,
+    "mean_ms": 0.0152,
+    "median_ms": 0.013,
+    "p95_ms": 0.0258,
+    "p99_ms": 0.0633,
+    "max_ms": 0.0633,
+    "min_ms": 0.0125,
+    "stdev_ms": 0.0065,
+    "failures": 0,
+    "failure_rate_pct": 0.0,
+    "throughput_rps": 64507.81
+  },
+  "5_full_e2e_pipeline": {
+    "count": 100,
+    "mean_ms": 0.2312,
+    "median_ms": 0.2037,
+    "p95_ms": 0.3281,
+    "p99_ms": 1.193,
+    "max_ms": 1.193,
+    "min_ms": 0.1964,
+    "stdev_ms": 0.1116,
+    "failures": 0,
+    "failure_rate_pct": 0.0,
+    "throughput_rps": 4242.56
+  },
+  "concurrency_scaling": {
+    "1_workers": {
+      "count": 50,
+      "mean_ms": 0.221,
+      "median_ms": 0.2029,
+      "p95_ms": 0.3209,
+      "p99_ms": 0.3984,
+      "max_ms": 0.3984,
+      "min_ms": 0.1937,
+      "stdev_ms": 0.0454,
+      "failures": 0,
+      "failure_rate_pct": 0.0,
+      "throughput_rps": 3638.43
+    },
+    "5_workers": {
+      "count": 50,
+      "mean_ms": 0.2093,
+      "median_ms": 0.196,
+      "p95_ms": 0.2754,
+      "p99_ms": 0.3131,
+      "max_ms": 0.3131,
+      "min_ms": 0.1907,
+      "stdev_ms": 0.028,
+      "failures": 0,
+      "failure_rate_pct": 0.0,
+      "throughput_rps": 3759.34
+    },
+    "10_workers": {
+      "count": 50,
+      "mean_ms": 0.2299,
+      "median_ms": 0.2077,
+      "p95_ms": 0.2655,
+      "p99_ms": 0.8906,
+      "max_ms": 0.8906,
+      "min_ms": 0.2006,
+      "stdev_ms": 0.097,
+      "failures": 0,
+      "failure_rate_pct": 0.0,
+      "throughput_rps": 3154.71
+    },
+    "20_workers": {
+      "count": 50,
+      "mean_ms": 0.2319,
+      "median_ms": 0.2147,
+      "p95_ms": 0.349,
+      "p99_ms": 0.4066,
+      "max_ms": 0.4066,
+      "min_ms": 0.197,
+      "stdev_ms": 0.0449,
+      "failures": 0,
+      "failure_rate_pct": 0.0,
+      "throughput_rps": 3122.83
+    }
+  }
+}

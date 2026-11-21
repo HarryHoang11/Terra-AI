@@ -1,0 +1,81 @@
+{
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+    "python_version": "3.14.8",
+    "concurrency_mode": "single_process_sequential"
+  },
+  "components": {
+    "local_normalization": {
+      "p50_ms": 0.169,
+      "p95_ms": 0.192,
+      "p99_ms": 0.233,
+      "mean_ms": 0.173,
+      "error_rate": 0.0,
+      "repetitions": 100,
+      "warmup_runs": 10
+    },
+    "bm25_retrieval": {
+      "p50_ms": 0.161,
+      "p95_ms": 0.196,
+      "p99_ms": 0.23,
+      "mean_ms": 0.169,
+      "error_rate": 0.0,
+      "repetitions": 100,
+      "warmup_runs": 10
+    },
+    "vector_retrieval": {
+      "p50_ms": 20.112,
+      "p95_ms": 22.553,
+      "p99_ms": 24.84,
+      "mean_ms": 20.43,
+      "error_rate": 0.0,
+      "repetitions": 100,
+      "warmup_runs": 10
+    },
+    "hybrid_rrf_fusion": {
+      "p50_ms": 0.01,
+      "p95_ms": 0.016,
+      "p99_ms": 0.028,
+      "mean_ms": 0.012,
+      "error_rate": 0.0,
+      "repetitions": 100,
+      "warmup_runs": 10
+    },
+    "adaptive_retrieval_selector": {
+      "p50_ms": 0.241,
+      "p95_ms": 0.367,
+      "p99_ms": 0.434,
+      "mean_ms": 0.26,
+      "error_rate": 0.0,
+      "repetitions": 100,
+      "warmup_runs": 10
+    },
+    "policy_gate_evaluation": {
+      "p50_ms": 0.053,
+      "p95_ms": 0.064,
+      "p99_ms": 0.096,
+      "mean_ms": 0.055,
+      "error_rate": 0.0,
+      "repetitions": 100,
+      "warmup_runs": 10
+    },
+    "e2e_compound_reasoning": {
+      "p50_ms": 0.873,
+      "p95_ms": 1.137,
+      "p99_ms": 1.228,
+      "mean_ms": 0.896,
+      "error_rate": 0.0,
+      "repetitions": 100,
+      "warmup_runs": 10
+    },
+    "gemini_api_call": {
+      "status": "BLOCKED",
+      "reason": "GEMINI_API_KEY environment variable is not configured. Live latency cannot be measured without credentials."
+    },
+    "postgres_connection_pool": {
+      "port_2402_responsive": true,
+      "notes": "PostgreSQL test container responsive on port 2402; connection-per-call pooling verified in test_database_pooling."
+    }
+  }
+}

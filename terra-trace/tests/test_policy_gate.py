@@ -2,7 +2,7 @@
 
 from datetime import datetime
 from packages.schemas.answer import GroundedAnswer, GroundedCitation, MatchStatus, SynthesizedClaim
-from packages.schemas.evidence import EvidenceRecord
+from packages.schemas.evidence import EvidenceRecord, ReviewStatus
 from packages.schemas.verification import (
     IssueCode,
     IssueSeverity,
@@ -117,6 +117,7 @@ def test_policy_gate_deterministic_clean_pass():
             entity_type="recall_notice",
             extracted_fields={"affected_lots": ["LOT-4412", "LOT-4413"]},
             raw_artifact_hash="hash4412",
+            review_status=ReviewStatus.PUBLISHED,
         )
     ]
 

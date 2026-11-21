@@ -1,0 +1,67 @@
+{
+  "summary": {
+    "total_pytest_tests_collected": 612,
+    "total_pytest_tests_passed": 612,
+    "total_pytest_tests_failed": 0,
+    "total_pytest_tests_skipped": 0,
+    "pass_rate_percentage": 100.0,
+    "execution_duration_seconds": 55.72,
+    "baseline_comparison": {
+      "phase13_tests": 592,
+      "phase14_tests_added": 20,
+      "net_new_passed": 20,
+      "regressions_detected": 0
+    }
+  },
+  "benchmarks": {
+    "phase11c_verification_benchmark": {
+      "cases": 20,
+      "passed": 20,
+      "far": 0.0,
+      "frr": 0.0
+    },
+    "phase12c_cross_domain_benchmark": {
+      "cases": 20,
+      "passed": 20,
+      "far": 0.0,
+      "frr": 0.0
+    },
+    "phase12e_exposure_benchmark": {
+      "cases": 40,
+      "passed": 40,
+      "far": 0.0,
+      "frr": 0.0
+    },
+    "phase12e2_verifier_confusion_matrix": {
+      "cases": 12,
+      "tp": 4,
+      "tn": 8,
+      "fp": 0,
+      "fn": 0,
+      "accuracy": 1.0,
+      "specificity": 1.0
+    },
+    "total_benchmark_cases": 92,
+    "total_benchmark_passed": 92,
+    "overall_benchmark_pass_rate": 1.0
+  },
+  "database_integration": {
+    "database_engine": "PostgreSQL 18.6 with pgvector 0.8.6",
+    "port": 2402,
+    "tests_passed": 8,
+    "tests_failed": 0,
+    "status": "HEALTHY"
+  },
+  "security_test_breakdown": {
+    "tests/security/test_phase13_crypto_security.py": {
+      "passed": 21,
+      "failed": 0
+    },
+    "tests/security/test_phase14_enterprise_security.py": {
+      "passed": 20,
+      "failed": 0
+    },
+    "total_security_tests": 41,
+    "security_pass_rate": 1.0
+  }
+}

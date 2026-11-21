@@ -1,0 +1,34 @@
+{
+  "benchmark_timestamp": "2026-11-17T20:02:00Z",
+  "environment": {
+    "platform": "Windows 64-bit",
+    "python_version": "3.14.8",
+    "cryptography_version": "50.0.2",
+    "cipher": "AES-256-GCM",
+    "aad_hash": "SHA-256",
+    "iterations": 1000
+  },
+  "performance_metrics": {
+    "encryption_latency_ms": 0.0352,
+    "decryption_latency_ms": 0.0153,
+    "dek_rewrap_latency_ms": 0.0191,
+    "dek_rewrap_throughput_ops_sec": 52253.7,
+    "combined_roundtrip_latency_ms": 0.0506
+  },
+  "disaster_recovery_metrics": {
+    "rpo_hours": 0.0,
+    "rto_seconds": 0.113,
+    "backup_duration_ms": 12.32,
+    "restore_duration_ms": 113.32,
+    "records_verified": 150,
+    "verification_success_rate": 1.0
+  },
+  "security_invariants": {
+    "nonce_length_bits": 96,
+    "key_length_bits": 256,
+    "tag_length_bits": 128,
+    "tenant_binding_enforced": true,
+    "zeroization_enforced": true,
+    "ephemeral_keys_eliminated": true
+  }
+}

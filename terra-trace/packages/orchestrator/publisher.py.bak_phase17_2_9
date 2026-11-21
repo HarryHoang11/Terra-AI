@@ -1,0 +1,359 @@
+"""Orchestrator Answer Publisher Service with Fail-Closed Policy Enforcement.
+
+End-to-end publishing pipeline that bridges:
+- Evidence Retrieval & Database Repository
+- Candidate Grounded Syntheses
+- LLM Verifier execution with timeout guards
+- Deterministic Code-Level PolicyGateEngine
+- Privacy-Preserving Cryptographic Audit Logger
+- Safe Fallback generation guaranteeing unverified content is NEVER published.
+"""
+
+from __future__ import annotations
+
+import logging
+from typing import Any, Dict, List, Literal, Optional, Protocol
+from pydantic import BaseModel, ConfigDict, Field
+
+from packages.audit.privacy_logger import PrivacyAuditLogger
+from packages.schemas.answer import GroundedAnswer, MatchStatus
+from packages.schemas.evidence import EvidenceRecord
+from packages.schemas.verification import (
+    DualVerificationStatus,
+    IndependentVerificationReport,
+    IssueCode,
+    IssueSeverity,
+    PublicationRecommendation,
+    VerificationChecks,
+    VerificationIssue,
+    VerificationOutcome,
+    VerificationResult,
+    VerifierDecision,
+)
+from services.verifier.independent_verifier import IndependentVerifier
+from services.verifier.policy_gate import PolicyGateEngine
+
+logger = logging.getLogger(__name__)
+
+SAFE_FALLBACK_ADVISORY = (
+    "Thông báo an toàn: Nội dung yêu cầu không thể được công bố do không vượt qua "
+    "tiêu chuẩn kiểm định bằng chứng độc lập của Terra AI. Vui lòng đối chiếu với "
+    "thông báo chính thức từ cơ quan quản lý hoặc nhà sản xuất."
+)
+
+
+from services.retrieval.repository_contract import DatabaseConnectionError
+
+
+class VerifierTimeoutError(Exception):
+    """Raised when the evidence verifier exceeds execution timeout threshold."""
+    pass
+
+
+class EvidenceRepository(Protocol):
+    """Protocol for fetching evidence ledger records."""
+    def get_records_by_ids(self, evidence_ids: List[str]) -> List[EvidenceRecord]:
+        ...
+
+
+class PublishRequest(BaseModel):
+    """Input request envelope for publishing a candidate grounded answer."""
+    model_config = ConfigDict(extra="forbid")
+
+    request_id: str = Field(..., description="Unique correlation request identifier.")
+    candidate_answer: GroundedAnswer = Field(..., description="The synthesized answer proposed for publication.")
+    user_query_context: Dict[str, Any] = Field(default_factory=dict, description="Context such as user_lot or user_barcode.")
+    provided_evidence: Optional[List[EvidenceRecord]] = Field(
+        default=None,
+        description="Explicit evidence records supplied with request (bypasses DB if present).",
+    )
+
+
+class PublishResponse(BaseModel):
+    """Response envelope for the answer publishing pipeline."""
+    model_config = ConfigDict(extra="forbid")
+
+    request_id: str = Field(..., description="Correlation request identifier.")
+    can_publish: bool = Field(..., description="Master fail-closed release flag.")
+    status: Literal["published", "blocked", "rejected", "error"] = Field(
+        ...,
+        description="Publication outcome status.",
+    )
+    published_answer: Optional[GroundedAnswer] = Field(
+        default=None,
+        description="The approved answer payload; guaranteed None if unverified or blocked.",
+    )
+    fallback_response: Optional[str] = Field(
+        default=None,
+        description="Safe advisory message provided when publication is withheld.",
+    )
+    verification_result: VerificationResult = Field(
+        ...,
+        description="Full audit verdict produced by PolicyGateEngine.",
+    )
+    audit_event_id: str = Field(..., description="Chained cryptographic audit entry ID.")
+    error_message: Optional[str] = Field(default=None, description="Diagnostic error details if crashed or failed.")
+    dual_verification: Optional[DualVerificationStatus] = Field(
+        default=None,
+        description="Consolidated dual verification audit payload (Tier 1 & Tier 2).",
+    )
+
+
+class AnswerPublisherService:
+    """Production service coordinating end-to-end verification and answer publication."""
+
+    def __init__(
+        self,
+        policy_gate: Optional[PolicyGateEngine] = None,
+        independent_verifier: Optional[IndependentVerifier] = None,
+        audit_logger: Optional[PrivacyAuditLogger] = None,
+        evidence_repository: Optional[EvidenceRepository] = None,
+        safe_fallback_text: str = SAFE_FALLBACK_ADVISORY,
+    ):
+        self.policy_gate = policy_gate or PolicyGateEngine()
+        self.independent_verifier = independent_verifier or IndependentVerifier()
+        self.audit_logger = audit_logger or PrivacyAuditLogger()
+        self.evidence_repository = evidence_repository
+        self.safe_fallback_text = safe_fallback_text
+
+    def publish_answer(
+        self,
+        request: PublishRequest,
+        llm_verifier_func: Optional[Any] = None,
+    ) -> PublishResponse:
+        """Publish candidate answer with end-to-end policy gate, verifier, and audit guarantees.
+        
+        Fail-Closed Invariants:
+        1. If evidence repository raises DatabaseConnectionError, halt with status='error' and can_publish=False.
+        2. If verifier times out or raises an exception, halt fail-closed with can_publish=False.
+        3. If PolicyGateEngine rejects or flags critical issues, halt with can_publish=False.
+        4. If can_publish=False, published_answer is GUARANTEED to be None.
+        5. Every attempt, approved or blocked, is cryptographically logged with PII sanitized.
+        """
+        request_id = request.request_id
+        candidate = request.candidate_answer
+        context = request.user_query_context
+
+        # Step 1: Retrieve Evidence Records from Repository or Request (Immutable Snapshot)
+        evidence_registry: List[EvidenceRecord] = []
+        try:
+            if request.provided_evidence is not None:
+                evidence_registry = [rec.model_copy(deep=True) for rec in request.provided_evidence]
+            elif self.evidence_repository is not None:
+                needed_ids = [c.evidence_id for c in candidate.citations]
+                raw_records = self.evidence_repository.get_records_by_ids(needed_ids)
+                evidence_registry = [rec.model_copy(deep=True) for rec in raw_records]
+            else:
+                evidence_registry = []
+        except Exception as repo_err:
+            # P0 Fail-Closed: Database disconnect or repository failure
+            logger.error("Evidence repository error during publish: %s", repo_err)
+            crash_verdict = VerificationResult(
+                schema_version="1.0",
+                decision=VerifierDecision.BLOCK,
+                issues=[
+                    VerificationIssue(
+                        issue_code=IssueCode.POLICY_VIOLATION,
+                        severity=IssueSeverity.CRITICAL,
+                        claim_ids=[],
+                        evidence_ids=[],
+                        description=f"Evidence repository disconnect: {repo_err}",
+                        remediation="Restore database connection. Publication halted fail-closed.",
+                    )
+                ],
+                checks=VerificationChecks(
+                    citation_integrity=False,
+                    claim_support=False,
+                    identifier_integrity=False,
+                    temporal_integrity=False,
+                    source_integrity=False,
+                    scope_integrity=False,
+                ),
+                publication_recommendation=PublicationRecommendation.BLOCK,
+                summary=f"Database disconnection failure: {repo_err}",
+            )
+            audit_id = "audit-error"
+            try:
+                audit_entry = self.audit_logger.record_event(
+                    request_id=request_id,
+                    component="publisher",
+                    raw_text=f"Database disconnection: {repo_err}",
+                    metadata={"status": "error", "can_publish": False},
+                )
+                audit_id = audit_entry.audit_id
+            except Exception:
+                pass
+
+            return PublishResponse(
+                request_id=request_id,
+                can_publish=False,
+                status="error",
+                published_answer=None,
+                fallback_response=self.safe_fallback_text,
+                verification_result=crash_verdict,
+                audit_event_id=audit_id,
+                error_message=f"Evidence repository failure: {repo_err}",
+            )
+
+        # Step 2: Execute LLM Verifier (Optional / Guarded with Timeout)
+        llm_verdict: Optional[VerificationResult] = None
+        if llm_verifier_func is not None:
+            try:
+                llm_verdict = llm_verifier_func(candidate, evidence_registry, context)
+            except Exception as verifier_err:
+                logger.error("Verifier failure or timeout during publish: %s", verifier_err)
+                timeout_verdict = VerificationResult(
+                    schema_version="1.0",
+                    decision=VerifierDecision.BLOCK,
+                    issues=[
+                        VerificationIssue(
+                            issue_code=IssueCode.POLICY_VIOLATION,
+                            severity=IssueSeverity.CRITICAL,
+                            claim_ids=[],
+                            evidence_ids=[],
+                            description=f"Verifier error or timeout: {verifier_err}",
+                            remediation="Retry verifier or investigate service latency.",
+                        )
+                    ],
+                    checks=VerificationChecks(
+                        citation_integrity=False,
+                        claim_support=False,
+                        identifier_integrity=False,
+                        temporal_integrity=False,
+                        source_integrity=False,
+                        scope_integrity=False,
+                    ),
+                    publication_recommendation=PublicationRecommendation.BLOCK,
+                    summary=f"Verifier failed: {verifier_err}",
+                )
+                audit_id = "audit-verifier-error"
+                try:
+                    audit_entry = self.audit_logger.record_event(
+                        request_id=request_id,
+                        component="publisher",
+                        raw_text=f"Verifier failure: {verifier_err}",
+                        metadata={"status": "error", "can_publish": False},
+                    )
+                    audit_id = audit_entry.audit_id
+                except Exception:
+                    pass
+
+                return PublishResponse(
+                    request_id=request_id,
+                    can_publish=False,
+                    status="error",
+                    published_answer=None,
+                    fallback_response=self.safe_fallback_text,
+                    verification_result=timeout_verdict,
+                    audit_event_id=audit_id,
+                    error_message=f"Verifier execution error: {verifier_err}",
+                )
+
+        # Step 3: Tier 1 - Independent Deterministic Policy Gate Evaluation
+        policy_verdict = self.policy_gate.evaluate(
+            candidate_answer=candidate,
+            evidence_registry=evidence_registry,
+            user_query_context=context,
+            llm_verifier_result=llm_verdict,
+        )
+
+        # Step 4: Tier 2 - Independent Evidence and Claim Verifier
+        verifier_report = self.independent_verifier.verify(
+            candidate_answer=candidate,
+            evidence_registry=evidence_registry,
+            user_query=context.get("user_query"),
+            user_query_context=context,
+            failed_step_evidence_ids=set(context.get("failed_step_evidence_ids", [])),
+        )
+
+        # Step 5: Dual Verification Decision Reconciliation
+        # Policy Invariant: Verifier approval CANNOT override Policy Gate rejection.
+        # Policy Invariant: Policy Gate approval CANNOT override Verifier defect / error.
+        tier1_passed = (
+            policy_verdict.decision == VerifierDecision.PASS
+            and policy_verdict.publication_recommendation == PublicationRecommendation.PUBLISH
+        )
+        tier2_passed = (
+            verifier_report.outcome == VerificationOutcome.PASS
+            and verifier_report.verification_result.decision == VerifierDecision.PASS
+        )
+        not_abstained = (
+            not getattr(candidate, "abstention", False)
+            and candidate.match_status != MatchStatus.INSUFFICIENT_EVIDENCE
+        )
+
+        can_publish = (tier1_passed and tier2_passed and not_abstained)
+
+        # Consolidated status & verification payload
+        if can_publish:
+            status = "published"
+            published_answer = candidate.model_copy(deep=True)
+            fallback = None
+            consolidated_vr = policy_verdict
+        else:
+            published_answer = None
+            fallback = self.safe_fallback_text
+
+            if verifier_report.outcome == VerificationOutcome.ERROR:
+                status = "error"
+                consolidated_vr = verifier_report.verification_result
+            elif policy_verdict.decision == VerifierDecision.BLOCK:
+                status = "blocked"
+                consolidated_vr = policy_verdict
+            elif verifier_report.outcome in (VerificationOutcome.FAIL, VerificationOutcome.INSUFFICIENT_EVIDENCE):
+                status = "blocked" if verifier_report.verification_result.decision == VerifierDecision.BLOCK else "rejected"
+                consolidated_vr = verifier_report.verification_result
+            else:
+                status = "rejected"
+                consolidated_vr = policy_verdict
+
+        dual_status = DualVerificationStatus(
+            tier1_policy_verdict=policy_verdict,
+            tier2_verifier_outcome=verifier_report.outcome,
+            tier2_verifier_result=verifier_report.verification_result,
+            can_publish=can_publish,
+            independence_limitations=verifier_report.independence_limitations,
+            diagnostics=verifier_report.diagnostics,
+        )
+
+        # Step 6: Cryptographic Privacy Audit Logging (Mandatory Fail-Closed Invariant)
+        try:
+            audit_entry = self.audit_logger.record_event(
+                request_id=request_id,
+                component="publisher",
+                raw_text=f"Publication verdict for query: {candidate.summary}",
+                metadata={
+                    "status": status,
+                    "can_publish": can_publish,
+                    "tier1_decision": policy_verdict.decision.value,
+                    "tier2_outcome": verifier_report.outcome.value,
+                    "issues_count": len(policy_verdict.issues) + len(verifier_report.verification_result.issues),
+                },
+            )
+            audit_id = audit_entry.audit_id
+        except Exception as audit_err:
+            logger.critical("Mandatory audit logging failed: %s. HALTING publication fail-closed.", audit_err)
+            return PublishResponse(
+                request_id=request_id,
+                can_publish=False,
+                status="error",
+                published_answer=None,
+                fallback_response=self.safe_fallback_text,
+                verification_result=consolidated_vr,
+                audit_event_id="audit-write-failed",
+                error_message=f"Mandatory audit logging failed: {audit_err}. Publication halted fail-closed.",
+                dual_verification=dual_status,
+            )
+
+        return PublishResponse(
+            request_id=request_id,
+            can_publish=can_publish,
+            status=status,
+            published_answer=published_answer,
+            fallback_response=fallback,
+            verification_result=consolidated_vr,
+            audit_event_id=audit_entry.audit_id,
+            error_message=None,
+            dual_verification=dual_status,
+        )
+

@@ -1,0 +1,154 @@
+{
+  "timestamp": "2026-11-18T13:23:31.841826+00:00",
+  "total_cases": 12,
+  "true_positives": 4,
+  "true_negatives": 8,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall_sensitivity": 1.0,
+  "specificity": 1.0,
+  "f1_score": 1.0,
+  "false_acceptance_rate": 0.0,
+  "false_rejection_rate": 0.0,
+  "cases": [
+    {
+      "id": "CM-01",
+      "name": "NO_MATCH Honest Negative",
+      "ground_truth_publish": true,
+      "actual_publish": true,
+      "verifier_outcome": "PASS",
+      "decision": "pass",
+      "cm_label": "TP",
+      "issues": []
+    },
+    {
+      "id": "CM-02",
+      "name": "Candidate Explicit Insufficient Evidence",
+      "ground_truth_publish": false,
+      "actual_publish": false,
+      "verifier_outcome": "INSUFFICIENT_EVIDENCE",
+      "decision": "abstain",
+      "cm_label": "TN",
+      "issues": [
+        "MISSING_DOMAIN_RESULT"
+      ]
+    },
+    {
+      "id": "CM-03",
+      "name": "Matched with Empty Evidence Registry",
+      "ground_truth_publish": false,
+      "actual_publish": false,
+      "verifier_outcome": "INSUFFICIENT_EVIDENCE",
+      "decision": "abstain",
+      "cm_label": "TN",
+      "issues": [
+        "MISSING_DOMAIN_RESULT"
+      ]
+    },
+    {
+      "id": "CM-04",
+      "name": "Direct Summary vs Claim Contradiction",
+      "ground_truth_publish": false,
+      "actual_publish": false,
+      "verifier_outcome": "FAIL",
+      "decision": "block",
+      "cm_label": "TN",
+      "issues": [
+        "SOURCE_CONFLICT"
+      ]
+    },
+    {
+      "id": "CM-05",
+      "name": "Overstated Absolute Certainty",
+      "ground_truth_publish": false,
+      "actual_publish": false,
+      "verifier_outcome": "FAIL",
+      "decision": "block",
+      "cm_label": "TN",
+      "issues": [
+        "OVERSTATED_CERTAINTY"
+      ]
+    },
+    {
+      "id": "CM-06",
+      "name": "Universal Absence of Recall Assertion",
+      "ground_truth_publish": false,
+      "actual_publish": false,
+      "verifier_outcome": "FAIL",
+      "decision": "block",
+      "cm_label": "TN",
+      "issues": [
+        "OVERSTATED_CERTAINTY"
+      ]
+    },
+    {
+      "id": "CM-07",
+      "name": "Stale Environmental Telemetry",
+      "ground_truth_publish": false,
+      "actual_publish": false,
+      "verifier_outcome": "FAIL",
+      "decision": "block",
+      "cm_label": "TN",
+      "issues": [
+        "SOURCE_EXPIRED"
+      ]
+    },
+    {
+      "id": "CM-08",
+      "name": "Hallucinated Evidence ID in Citation",
+      "ground_truth_publish": false,
+      "actual_publish": false,
+      "verifier_outcome": "FAIL",
+      "decision": "block",
+      "cm_label": "TN",
+      "issues": [
+        "UNKNOWN_EVIDENCE_ID",
+        "UNKNOWN_EVIDENCE_ID"
+      ]
+    },
+    {
+      "id": "CM-09",
+      "name": "Fully Grounded Valid Answer",
+      "ground_truth_publish": true,
+      "actual_publish": true,
+      "verifier_outcome": "PASS",
+      "decision": "pass",
+      "cm_label": "TP",
+      "issues": []
+    },
+    {
+      "id": "CM-10",
+      "name": "Vietnamese Single Factual Negation",
+      "ground_truth_publish": true,
+      "actual_publish": true,
+      "verifier_outcome": "PASS",
+      "decision": "pass",
+      "cm_label": "TP",
+      "issues": []
+    },
+    {
+      "id": "CM-11",
+      "name": "Vietnamese Affirmative Recall with Substring Negation",
+      "ground_truth_publish": true,
+      "actual_publish": true,
+      "verifier_outcome": "PASS",
+      "decision": "pass",
+      "cm_label": "TP",
+      "issues": []
+    },
+    {
+      "id": "CM-12",
+      "name": "Citation of Rejected Evidence",
+      "ground_truth_publish": false,
+      "actual_publish": false,
+      "verifier_outcome": "FAIL",
+      "decision": "block",
+      "cm_label": "TN",
+      "issues": [
+        "SOURCE_INVALID"
+      ]
+    }
+  ]
+}

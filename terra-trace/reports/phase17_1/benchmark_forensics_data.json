@@ -1,0 +1,266 @@
+{
+  "stage_1_query_decomposition": {
+    "sample_size": 50,
+    "mean_ms": 0.1151,
+    "median_ms": 0.0807,
+    "p95_ms": 0.1261,
+    "p99_ms": 1.5985,
+    "max_ms": 1.5985,
+    "min_ms": 0.0662,
+    "stdev_ms": 0.2147,
+    "failures": 0,
+    "throughput_rps": 8688.55
+  },
+  "stage_2_agent_task_creation": {
+    "sample_size": 50,
+    "mean_ms": 0.0329,
+    "median_ms": 0.0275,
+    "p95_ms": 0.0626,
+    "p99_ms": 0.0872,
+    "max_ms": 0.0872,
+    "min_ms": 0.0229,
+    "stdev_ms": 0.0134,
+    "failures": 0,
+    "throughput_rps": 30358.23
+  },
+  "stage_3a_tool_rag_in_memory": {
+    "sample_size": 50,
+    "mean_ms": 0.0272,
+    "median_ms": 0.0212,
+    "p95_ms": 0.0496,
+    "p99_ms": 0.1067,
+    "max_ms": 0.1067,
+    "min_ms": 0.0182,
+    "stdev_ms": 0.0147,
+    "failures": 0,
+    "throughput_rps": 36748.49
+  },
+  "stage_3b_tool_rag_postgres": {
+    "sample_size": 50,
+    "mean_ms": 89.6327,
+    "median_ms": 70.9581,
+    "p95_ms": 187.8973,
+    "p99_ms": 353.1781,
+    "max_ms": 353.1781,
+    "min_ms": 65.5154,
+    "stdev_ms": 52.3069,
+    "failures": 0,
+    "throughput_rps": 11.16
+  },
+  "stage_4_agent_execution_product": {
+    "sample_size": 50,
+    "mean_ms": 0.1665,
+    "median_ms": 0.1547,
+    "p95_ms": 0.2507,
+    "p99_ms": 0.2513,
+    "max_ms": 0.2513,
+    "min_ms": 0.1346,
+    "stdev_ms": 0.034,
+    "failures": 0,
+    "throughput_rps": 6004.56
+  },
+  "stage_5_conflict_detection": {
+    "sample_size": 50,
+    "mean_ms": 0.0018,
+    "median_ms": 0.0016,
+    "p95_ms": 0.0025,
+    "p99_ms": 0.0039,
+    "max_ms": 0.0039,
+    "min_ms": 0.0014,
+    "stdev_ms": 0.0005,
+    "failures": 0,
+    "throughput_rps": 570776.26
+  },
+  "stage_6_synthesis_grounding": {
+    "sample_size": 50,
+    "mean_ms": 0.2126,
+    "median_ms": 0.1815,
+    "p95_ms": 0.3176,
+    "p99_ms": 0.8448,
+    "max_ms": 0.8448,
+    "min_ms": 0.1614,
+    "stdev_ms": 0.1051,
+    "failures": 0,
+    "throughput_rps": 4702.96
+  },
+  "stage_7_policy_gate_evaluation": {
+    "sample_size": 50,
+    "mean_ms": 0.0214,
+    "median_ms": 0.018,
+    "p95_ms": 0.0384,
+    "p99_ms": 0.0883,
+    "max_ms": 0.0883,
+    "min_ms": 0.0164,
+    "stdev_ms": 0.0111,
+    "failures": 0,
+    "throughput_rps": 46816.48
+  },
+  "stage_8_mock_llm_generation": {
+    "sample_size": 50,
+    "mean_ms": 0.0483,
+    "median_ms": 0.0409,
+    "p95_ms": 0.0816,
+    "p99_ms": 0.124,
+    "max_ms": 0.124,
+    "min_ms": 0.0363,
+    "stdev_ms": 0.0158,
+    "failures": 0,
+    "throughput_rps": 20704.79
+  },
+  "pipeline_modes": {
+    "mode_a_single_domain_in_memory_stub": {
+      "sample_size": 50,
+      "mean_ms": 0.2137,
+      "median_ms": 0.2042,
+      "p95_ms": 0.2582,
+      "p99_ms": 0.3517,
+      "max_ms": 0.3517,
+      "min_ms": 0.1959,
+      "stdev_ms": 0.029,
+      "failures": 0,
+      "throughput_rps": 4588.0
+    },
+    "mode_b_multi_agent_parallel_in_memory": {
+      "sample_size": 50,
+      "mean_ms": 1.3313,
+      "median_ms": 1.2193,
+      "p95_ms": 2.0469,
+      "p99_ms": 2.1912,
+      "max_ms": 2.1912,
+      "min_ms": 1.0645,
+      "stdev_ms": 0.2875,
+      "failures": 0,
+      "throughput_rps": 748.29
+    },
+    "mode_c_live_postgresql_18": {
+      "sample_size": 50,
+      "mean_ms": 0.2198,
+      "median_ms": 0.2016,
+      "p95_ms": 0.3205,
+      "p99_ms": 0.3585,
+      "max_ms": 0.3585,
+      "min_ms": 0.1946,
+      "stdev_ms": 0.0386,
+      "failures": 0,
+      "throughput_rps": 4460.98
+    },
+    "mode_d_with_mock_llm": {
+      "sample_size": 50,
+      "mean_ms": 0.2219,
+      "median_ms": 0.1986,
+      "p95_ms": 0.3171,
+      "p99_ms": 0.6423,
+      "max_ms": 0.6423,
+      "min_ms": 0.1948,
+      "stdev_ms": 0.0682,
+      "failures": 0,
+      "throughput_rps": 4418.83
+    }
+  },
+  "concurrency_scaling": {
+    "1_workers": {
+      "in_memory": {
+        "sample_size": 50,
+        "mean_ms": 0.215,
+        "median_ms": 0.1994,
+        "p95_ms": 0.3326,
+        "p99_ms": 0.3657,
+        "max_ms": 0.3657,
+        "min_ms": 0.1938,
+        "stdev_ms": 0.0388,
+        "failures": 0,
+        "throughput_rps": 4080.83
+      },
+      "live_postgresql": {
+        "sample_size": 50,
+        "mean_ms": 0.208,
+        "median_ms": 0.1973,
+        "p95_ms": 0.2497,
+        "p99_ms": 0.433,
+        "max_ms": 0.433,
+        "min_ms": 0.1935,
+        "stdev_ms": 0.0358,
+        "failures": 0,
+        "throughput_rps": 4197.84
+      }
+    },
+    "5_workers": {
+      "in_memory": {
+        "sample_size": 50,
+        "mean_ms": 0.21,
+        "median_ms": 0.2031,
+        "p95_ms": 0.2567,
+        "p99_ms": 0.2595,
+        "max_ms": 0.2595,
+        "min_ms": 0.1953,
+        "stdev_ms": 0.0167,
+        "failures": 0,
+        "throughput_rps": 3865.63
+      },
+      "live_postgresql": {
+        "sample_size": 50,
+        "mean_ms": 0.2103,
+        "median_ms": 0.203,
+        "p95_ms": 0.2504,
+        "p99_ms": 0.2746,
+        "max_ms": 0.2746,
+        "min_ms": 0.1968,
+        "stdev_ms": 0.0174,
+        "failures": 0,
+        "throughput_rps": 3827.72
+      }
+    },
+    "10_workers": {
+      "in_memory": {
+        "sample_size": 50,
+        "mean_ms": 0.2199,
+        "median_ms": 0.2114,
+        "p95_ms": 0.2631,
+        "p99_ms": 0.3366,
+        "max_ms": 0.3366,
+        "min_ms": 0.2002,
+        "stdev_ms": 0.0252,
+        "failures": 0,
+        "throughput_rps": 3324.0
+      },
+      "live_postgresql": {
+        "sample_size": 50,
+        "mean_ms": 0.2223,
+        "median_ms": 0.2167,
+        "p95_ms": 0.2633,
+        "p99_ms": 0.3514,
+        "max_ms": 0.3514,
+        "min_ms": 0.1986,
+        "stdev_ms": 0.0274,
+        "failures": 0,
+        "throughput_rps": 3375.8
+      }
+    },
+    "20_workers": {
+      "in_memory": {
+        "sample_size": 50,
+        "mean_ms": 0.2338,
+        "median_ms": 0.219,
+        "p95_ms": 0.3294,
+        "p99_ms": 0.393,
+        "max_ms": 0.393,
+        "min_ms": 0.2035,
+        "stdev_ms": 0.042,
+        "failures": 0,
+        "throughput_rps": 3204.1
+      },
+      "live_postgresql": {
+        "sample_size": 50,
+        "mean_ms": 0.2425,
+        "median_ms": 0.2188,
+        "p95_ms": 0.3455,
+        "p99_ms": 0.5236,
+        "max_ms": 0.5236,
+        "min_ms": 0.2017,
+        "stdev_ms": 0.0617,
+        "failures": 0,
+        "throughput_rps": 3135.76
+      }
+    }
+  }
+}

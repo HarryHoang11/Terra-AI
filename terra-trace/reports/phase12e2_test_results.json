@@ -1,0 +1,48 @@
+{
+  "audit_run": "PHASE 12E.2 ADVERSARIAL AUDIT",
+  "timestamp_utc": "2026-11-09T16:07:42.019148+00:00",
+  "overall_verdict": "CONDITIONALLY VERIFIED \u2014 KNOWN BLOCKERS",
+  "summary": {
+    "total_automated_tests_collected": 571,
+    "baseline_regression_suite": 536,
+    "phase12e1_scientific_suite": 11,
+    "phase12e2_adversarial_suite": 24,
+    "passed_tests": 571,
+    "failed_tests": 0,
+    "skipped_tests": 0,
+    "pass_rate_percentage": 100.0,
+    "benchmark_scenarios_evaluated": 92,
+    "phase11c_cases": 20,
+    "phase12c_cases": 20,
+    "phase12e_cases": 40,
+    "phase12e2_matrix_cases": 12,
+    "benchmark_pass_rate_percentage": 100.0
+  },
+  "security_evaluation": {
+    "field_level_encryption": {
+      "status": "NOT PRODUCTION READY",
+      "blocker": true,
+      "reason": "Ephemeral in-memory key storage without KMS integration; custom HMAC-SHA256 stream cipher instead of standard AES-256-GCM / ChaCha20-Poly1305."
+    },
+    "tenant_isolation": {
+      "status": "VERIFIED",
+      "blocker": false,
+      "reason": "CrossDomainAccessGuard enforces strict caller user_id matching against record user_id."
+    },
+    "anti_diagnosis_guardrails": {
+      "status": "VERIFIED",
+      "blocker": false,
+      "reason": "AIMedicalDisclaimerEnforcer blocks clinical diagnostic and prescriptive patterns and injects mandatory disclaimer."
+    },
+    "ssrf_and_injection_defenses": {
+      "status": "VERIFIED",
+      "blocker": false,
+      "reason": "PolicyGateEngine blocks private IP ranges, loopback, cloud metadata, and shell command tokens."
+    }
+  },
+  "release_decision": {
+    "decision": "CONDITIONALLY VERIFIED \u2014 KNOWN BLOCKERS",
+    "authorized_scope": "Synthetic test data, product traceability, environmental intelligence, non-PHI substance risk assessment.",
+    "prohibited_scope": "Real human patient health data (PHI/BHYT/MRN) onboarding strictly prohibited until enterprise KMS and AES-256-GCM envelope encryption are implemented in Phase 13."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "$schema_description": "Terra AI Semantic Retrieval Ground-Truth Benchmark Annotation Template (Phase 9I Governance Standard)",
+  "instructions": [
+    "1. Define realistic user queries in UTF-8 NFC Vietnamese/English.",
+    "2. Specify relevant_document_ids by inspecting authoritative evidence_records in the repository.",
+    "3. Never guess or fabricate relevant evidence/document IDs; each ID must point to an active evidence record in the target corpus.",
+    "4. All annotations intended for certified benchmark scoring MUST have review_status='approved' and a non-empty approved_by identifier.",
+    "5. For negative test queries where no documents in the corpus should match, set allow_negative_query=true and relevant_document_ids=[].",
+    "6. Do NOT include personal identifiable information (PII) such as personal phone numbers, emails, or personal identification cards.",
+    "7. Ensure queries reflect real-world product traceability intents: lot_lookup, active_ingredient, expiry_date, manufacturer_license, vietgap_certification, safety_recall."
+  ],
+  "sample_query_entries": [
+    {
+      "query_id": "Q-001",
+      "query_text": "Tìm thông tin kiểm định và số lô dung dịch sát khuẩn TerraGuard",
+      "relevant_document_ids": [
+        "ev-sample-tg001",
+        "ev-lot-cert-2026-001"
+      ],
+      "corpus_id": "default_evidence_corpus",
+      "annotation_version": "1.0",
+      "review_status": "approved",
+      "approved_by": "expert-qa-lead-01",
+      "annotated_at": "2026-10-27T12:00:00Z",
+      "provenance": "Domain Expert Manual Curation from Packaging Inspection",
+      "allow_negative_query": false,
+      "intent_category": "lot_lookup",
+      "description": "User seeking lab verification and lot certificate for TerraGuard sanitizer.",
+      "is_synthetic": false
+    },
+    {
+      "query_id": "Q-002",
+      "query_text": "Thuốc tiên bất tử chữa bách bệnh trường sinh dược thảo",
+      "relevant_document_ids": [],
+      "corpus_id": "default_evidence_corpus",
+      "annotation_version": "1.0",
+      "review_status": "approved",
+      "approved_by": "safety-compliance-officer",
+      "annotated_at": "2026-10-27T12:05:00Z",
+      "provenance": "Safety Policy Negative Benchmark Suite",
+      "allow_negative_query": true,
+      "intent_category": "safety_recall",
+      "description": "Negative query test: system must return zero results and abstain from hallucinating fake pharmaceutical records.",
+      "is_synthetic": false
+    }
+  ],
+  "allowed_review_statuses": [
+    "draft",
+    "in_review",
+    "approved",
+    "rejected"
+  ],
+  "allowed_intent_categories": [
+    "lot_lookup",
+    "active_ingredient",
+    "expiry_date",
+    "manufacturer_license",
+    "vietgap_certification",
+    "safety_recall",
+    "general"
+  ]
+}

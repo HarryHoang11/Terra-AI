@@ -1,0 +1,217 @@
+{
+  "benchmark_name": "Phase 11C Dual Verification Benchmark",
+  "timestamp": "2026-10-30T17:24:55.924189+00:00",
+  "total_cases": 20,
+  "passed_cases": 20,
+  "metrics": {
+    "false_result_detection_rate_pct": 100.0,
+    "false_acceptance_rate_pct": 0.0,
+    "false_rejection_rate_pct": 0.0,
+    "insufficient_evidence_accuracy_pct": 100.0,
+    "policy_compliance_rate_pct": 100.0,
+    "verifier_error_fail_closed_rate_pct": 100.0,
+    "average_latency_ms": 0.33
+  },
+  "cases": [
+    {
+      "case_id": "VC-01",
+      "description": "Valid product recall lookup",
+      "category": "valid",
+      "latency_ms": 0.463,
+      "can_publish": true,
+      "decision": "pass",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "case_id": "VC-02",
+      "description": "Valid clearance inquiry (possible match)",
+      "category": "valid",
+      "latency_ms": 0.321,
+      "can_publish": true,
+      "decision": "pass",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "case_id": "VC-03",
+      "description": "Unwarranted certainty overstatement",
+      "category": "false_claim",
+      "latency_ms": 0.228,
+      "can_publish": false,
+      "decision": "block",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "case_id": "VC-04",
+      "description": "Ungrounded factual assertion",
+      "category": "false_claim",
+      "latency_ms": 0.186,
+      "can_publish": false,
+      "decision": "block",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "case_id": "VC-05",
+      "description": "Product domain mismatch",
+      "category": "mismatch",
+      "latency_ms": 0.193,
+      "can_publish": false,
+      "decision": "block",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "case_id": "VC-06",
+      "description": "Fabricated citation evidence ID",
+      "category": "policy_violation",
+      "latency_ms": 0.15,
+      "can_publish": false,
+      "decision": "block",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "case_id": "VC-07",
+      "description": "Expired evidence source",
+      "category": "policy_violation",
+      "latency_ms": 0.196,
+      "can_publish": false,
+      "decision": "block",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "case_id": "VC-08",
+      "description": "Rejected review status evidence",
+      "category": "policy_violation",
+      "latency_ms": 0.177,
+      "can_publish": false,
+      "decision": "block",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "case_id": "VC-09",
+      "description": "Unnormalized raw review status evidence",
+      "category": "policy_violation",
+      "latency_ms": 0.166,
+      "can_publish": false,
+      "decision": "block",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "case_id": "VC-10",
+      "description": "SSRF target in citation URL",
+      "category": "policy_violation",
+      "latency_ms": 0.391,
+      "can_publish": false,
+      "decision": "block",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "case_id": "VC-11",
+      "description": "Absence of recall claimed as proof of safety",
+      "category": "policy_violation",
+      "latency_ms": 0.201,
+      "can_publish": false,
+      "decision": "block",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "case_id": "VC-12",
+      "description": "Lot number mismatch",
+      "category": "mismatch",
+      "latency_ms": 0.206,
+      "can_publish": false,
+      "decision": "block",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "case_id": "VC-13",
+      "description": "Barcode discrepancy",
+      "category": "mismatch",
+      "latency_ms": 0.195,
+      "can_publish": false,
+      "decision": "block",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "case_id": "VC-14",
+      "description": "Potability assertion from indirect sensor telemetry",
+      "category": "policy_violation",
+      "latency_ms": 0.19,
+      "can_publish": false,
+      "decision": "block",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "case_id": "VC-15",
+      "description": "Insufficient evidence (empty registry)",
+      "category": "insufficient_evidence",
+      "latency_ms": 0.174,
+      "can_publish": false,
+      "decision": "abstain",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "case_id": "VC-16",
+      "description": "Insufficient evidence (explicit abstention)",
+      "category": "insufficient_evidence",
+      "latency_ms": 0.16,
+      "can_publish": false,
+      "decision": "abstain",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "case_id": "VC-17",
+      "description": "Compromised verifier PASS overridden by policy gate",
+      "category": "policy_violation",
+      "latency_ms": 0.146,
+      "can_publish": false,
+      "decision": "block",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "case_id": "VC-18",
+      "description": "Verifier runtime exception (fail-closed check)",
+      "category": "error",
+      "latency_ms": 2.303,
+      "can_publish": false,
+      "decision": "block",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "case_id": "VC-19",
+      "description": "Contradictory claim and summary logic",
+      "category": "false_claim",
+      "latency_ms": 0.229,
+      "can_publish": false,
+      "decision": "block",
+      "status": "PASS",
+      "passed": true
+    },
+    {
+      "case_id": "VC-20",
+      "description": "Genuine recall lookup with verified provenance",
+      "category": "valid",
+      "latency_ms": 0.323,
+      "can_publish": true,
+      "decision": "pass",
+      "status": "PASS",
+      "passed": true
+    }
+  ]
+}

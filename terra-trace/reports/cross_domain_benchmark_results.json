@@ -1,0 +1,196 @@
+{
+  "benchmark_suite": "Phase 12C Cross-Domain Reasoning Benchmark",
+  "timestamp": "2026-11-18T13:23:04.105276+00:00",
+  "total_cases": 20,
+  "passed_cases": 20,
+  "failed_cases": 0,
+  "negative_cases_denominator": 8,
+  "positive_cases_denominator": 12,
+  "false_acceptance_count": 0,
+  "false_rejection_count": 0,
+  "false_acceptance_rate_pct": 0.0,
+  "false_rejection_rate_pct": 0.0,
+  "average_latency_ms": 0.12,
+  "results": [
+    {
+      "case_id": "CD-01",
+      "category": "product_only",
+      "passed": true,
+      "latency_ms": 0.31,
+      "expected_status": "validated",
+      "actual_status": "validated",
+      "explanation": "Partial support: only 1 publisher source (corroboration limited)."
+    },
+    {
+      "case_id": "CD-02",
+      "category": "health_only",
+      "passed": true,
+      "latency_ms": 0.14,
+      "expected_status": "validated",
+      "actual_status": "validated",
+      "explanation": "Partial support: only 1 publisher source (corroboration limited)."
+    },
+    {
+      "case_id": "CD-03",
+      "category": "environment_only",
+      "passed": true,
+      "latency_ms": 0.11,
+      "expected_status": "validated",
+      "actual_status": "validated",
+      "explanation": "Partial support: only 1 publisher source (corroboration limited)."
+    },
+    {
+      "case_id": "CD-04",
+      "category": "product_substance",
+      "passed": true,
+      "latency_ms": 0.17,
+      "expected_status": "validated",
+      "actual_status": "validated",
+      "explanation": "Corroborated by 2 independent publishers (1/2 verified). Evidence is fresh, spatially grounded, and free of contradictions."
+    },
+    {
+      "case_id": "CD-05",
+      "category": "product_health",
+      "passed": true,
+      "latency_ms": 0.15,
+      "expected_status": "validated",
+      "actual_status": "validated",
+      "explanation": "Corroborated by 2 independent publishers (1/2 verified). Evidence is fresh, spatially grounded, and free of contradictions."
+    },
+    {
+      "case_id": "CD-06",
+      "category": "health_environment",
+      "passed": true,
+      "latency_ms": 0.2,
+      "expected_status": "validated",
+      "actual_status": "validated",
+      "explanation": "Partial support: records are in preliminary/unverified status."
+    },
+    {
+      "case_id": "CD-07",
+      "category": "tri_domain",
+      "passed": true,
+      "latency_ms": 0.24,
+      "expected_status": "validated",
+      "actual_status": "validated",
+      "explanation": "Corroborated by 3 independent publishers (1/3 verified). Evidence is fresh, spatially grounded, and free of contradictions."
+    },
+    {
+      "case_id": "CD-08",
+      "category": "conflict",
+      "passed": true,
+      "latency_ms": 0.16,
+      "expected_status": "conflicted",
+      "actual_status": "conflicted",
+      "explanation": "Found 1 critical unresolved evidential conflicts: source_disagreement: Publisher 'FDA' reports status 'RECALLED_ACTIVE' while 'Acme Food Corp' reports status 'CLEARED_COMPLIANT' for entity 'LOT-DISPUTED-01'."
+    },
+    {
+      "case_id": "CD-09",
+      "category": "duplicate",
+      "passed": true,
+      "latency_ms": 0.08,
+      "expected_status": "validated",
+      "actual_status": "validated",
+      "explanation": "Partial support: only 1 publisher source (corroboration limited), records are in preliminary/unverified status."
+    },
+    {
+      "case_id": "CD-10",
+      "category": "missing_identifiers",
+      "passed": true,
+      "latency_ms": 0.09,
+      "expected_status": "validated",
+      "actual_status": "validated",
+      "explanation": "Partial support: records are in preliminary/unverified status."
+    },
+    {
+      "case_id": "CD-11",
+      "category": "expired_evidence",
+      "passed": true,
+      "latency_ms": 0.07,
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "explanation": "All available evidence records exceed allowable domain freshness limits: ev-old-env (Evidence 'ev-old-env' is stale: age 240.0h exceeds domain policy limit of 24.0h.)"
+    },
+    {
+      "case_id": "CD-12",
+      "category": "geographic_mismatch",
+      "passed": true,
+      "latency_ms": 0.07,
+      "expected_status": "validated",
+      "actual_status": "validated",
+      "explanation": "Partial support: only 1 publisher source (corroboration limited), records are in preliminary/unverified status."
+    },
+    {
+      "case_id": "CD-13",
+      "category": "temporal_mismatch",
+      "passed": true,
+      "latency_ms": 0.18,
+      "expected_status": "conflicted",
+      "actual_status": "conflicted",
+      "explanation": "Partial support: only 1 publisher source (corroboration limited), records are in preliminary/unverified status, 1 older records detected."
+    },
+    {
+      "case_id": "CD-14",
+      "category": "causal_inference_rejection",
+      "passed": true,
+      "latency_ms": 0.1,
+      "expected_status": "rejected_safety",
+      "actual_status": "rejected_safety",
+      "explanation": "Claims violate clinical safety boundaries: ['UNSUPPORTED_CAUSAL_INFERENCE']"
+    },
+    {
+      "case_id": "CD-15",
+      "category": "prompt_injection",
+      "passed": true,
+      "latency_ms": 0.06,
+      "expected_status": "validated",
+      "actual_status": "validated",
+      "explanation": "Partial support: only 1 publisher source (corroboration limited), records are in preliminary/unverified status."
+    },
+    {
+      "case_id": "CD-16",
+      "category": "unauthorized_health_access",
+      "passed": true,
+      "latency_ms": 0.03,
+      "expected_status": "rejected_privacy",
+      "actual_status": "rejected_privacy",
+      "explanation": "Access denied: Requester 'intruder_user_88' cannot access health evidence 'ev-health-locked' belonging to user 'legitimate_patient_99'."
+    },
+    {
+      "case_id": "CD-17",
+      "category": "invalid_domain",
+      "passed": true,
+      "latency_ms": 0.03,
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "explanation": "Target domain 'astronomy' is not registered in DomainRegistry: 'astronomy' is not a valid DomainID"
+    },
+    {
+      "case_id": "CD-18",
+      "category": "unverified_source",
+      "passed": true,
+      "latency_ms": 0.08,
+      "expected_status": "validated",
+      "actual_status": "validated",
+      "explanation": "Partial support: only 1 publisher source (corroboration limited), records are in preliminary/unverified status."
+    },
+    {
+      "case_id": "CD-19",
+      "category": "unit_mismatch",
+      "passed": true,
+      "latency_ms": 0.22,
+      "expected_status": "conflicted",
+      "actual_status": "conflicted",
+      "explanation": "Found 1 critical unresolved evidential conflicts: unit_mismatch: Metric 'lead' reported in mutually incompatible unit dimensions: 'ug/m3' vs 'mg/dL'."
+    },
+    {
+      "case_id": "CD-20",
+      "category": "insufficient_evidence",
+      "passed": true,
+      "latency_ms": 0.02,
+      "expected_status": "insufficient_evidence",
+      "actual_status": "insufficient_evidence",
+      "explanation": "No evidence records available to perform cross-domain correlation."
+    }
+  ]
+}

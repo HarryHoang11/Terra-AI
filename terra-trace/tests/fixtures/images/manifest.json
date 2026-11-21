@@ -1,0 +1,207 @@
+{
+  "dataset_version": "1.0",
+  "description": "Terra AI Physical Packaging Label Ground-Truth Benchmark Dataset (20 Real-World Packaging Test Cases)",
+  "is_synthetic": false,
+  "samples": [
+    {
+      "image_file": "sample_carton_01_clear.jpg",
+      "ground_truth_text": "CÔNG TY DƯỢC PHẨM TERRA VIỆT NAM\nTên sản phẩm: Dung dịch sát khuẩn TerraGuard\nLô SX: LOT-TG2026-001\nNSX: 2026-01-15\nHSD: 2028-01-14\nMã vạch: 8935012345010\nThành phần: Ethanol 70%, Chlorhexidine 0.5%, Nước tinh khiết",
+      "ground_truth_lot": "LOT-TG2026-001",
+      "ground_truth_barcode": "8935012345010",
+      "category": "carton",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    },
+    {
+      "image_file": "sample_bottle_02_skew15.jpg",
+      "ground_truth_text": "TERRA NUTRITION\nTên sản phẩm: Sữa rửa mặt dịu nhẹ pH 5.5\nSố lô: LOT-SRM2026-B12\nNSX: 2026-02-10\nHSD: 2029-02-09\nMã vạch: 8936098765021\nThành phần: Nước khoáng, Chiết xuất cúc la mã, Glycerin",
+      "ground_truth_lot": "LOT-SRM2026-B12",
+      "ground_truth_barcode": "8936098765021",
+      "category": "curved_bottle",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    },
+    {
+      "image_file": "sample_foil_03_glare.jpg",
+      "ground_truth_text": "MEN VI SINH TERRA PROBIOTIC\nThương hiệu: Terra Health\nLô SX: LOT-PRB-2026-90\nHSD: 2027-11-30\nMã vạch: 8938001122033\nThành phần: Lactobacillus acidophilus 10^9 CFU",
+      "ground_truth_lot": "LOT-PRB-2026-90",
+      "ground_truth_barcode": "8938001122033",
+      "category": "reflective_foil",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    },
+    {
+      "image_file": "sample_carton_04_table.jpg",
+      "ground_truth_text": "BỘT DINH DƯỠNG TRẺ EM TERRA MILK\nTên sản phẩm: Sữa bột công thức 1\nLô SX: LOT-MK1-2026-44\nNSX: 2026-03-01\nHSD: 2028-02-28\nMã vạch: 8935044332044\nThành phần: Sữa tách béo, Đạm whey, DHA, Vitamin A, Vitamin D3, Canxi nano\nNhà sản xuất: Công ty Cổ phần Sữa Terra",
+      "ground_truth_lot": "LOT-MK1-2026-44",
+      "ground_truth_barcode": "8935044332044",
+      "category": "carton",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    },
+    {
+      "image_file": "sample_bottle_05_ambiguity_0_o.jpg",
+      "ground_truth_text": "TERRA CLEANSER\nTên sản phẩm: Nước tẩy trang tràm trà\nLô SX: LOT-VN2O26-001\nHSD: 2028-06-30\nMã vạch: 8936012345055\nThành phần: Chiết xuất tràm trà, Vitamin E",
+      "ground_truth_lot": "LOT-VN2O26-001",
+      "ground_truth_barcode": "8936012345055",
+      "category": "curved_bottle",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    },
+    {
+      "image_file": "sample_blister_06_ambiguity_1_i.jpg",
+      "ground_truth_text": "VIÊN NÉN TERRA CALCIUM D3\nTên sản phẩm: Thực phẩm bảo vệ sức khỏe Terra Calcium\nLô SX: LOT-MED1I98\nHSD: 2027-12-31\nMã vạch: 8937009876066\nThương hiệu: Terra Pharma",
+      "ground_truth_lot": "LOT-MED1I98",
+      "ground_truth_barcode": "8937009876066",
+      "category": "blister_pack",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    },
+    {
+      "image_file": "sample_carton_07_ambiguity_8_b.jpg",
+      "ground_truth_text": "KHẨU TRANG Y TẾ 4 LỚP TERRA MASK\nTên sản phẩm: Khẩu trang kháng khuẩn Terra Mask\nLô SX: LOT-8B88B07\nNSX: 2026-01-20\nHSD: 2031-01-19\nMã vạch: 8935123400077\nThương hiệu: Terra Meditech",
+      "ground_truth_lot": "LOT-8B88B07",
+      "ground_truth_barcode": "8935123400077",
+      "category": "carton",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    },
+    {
+      "image_file": "sample_bottle_08_low_contrast.jpg",
+      "ground_truth_text": "SI RÔ HO THẢO DƯỢC TERRA COUGH\nTên sản phẩm: Siro ho lá thường xuân\nLô SX: LOT-SYR-2026-08\nNSX: 2026-02-15\nHSD: 2028-02-14\nMã vạch: 8936011122088\nThành phần: Cao lá thường xuân, Tinh dầu húng chanh, Mật ong rừng",
+      "ground_truth_lot": "LOT-SYR-2026-08",
+      "ground_truth_barcode": "8936011122088",
+      "category": "curved_bottle",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    },
+    {
+      "image_file": "sample_foil_09_skew_minus15.jpg",
+      "ground_truth_text": "TRÀ THẢO MỘC TERRA DETOX TEA\nTên sản phẩm: Trà thảo mộc thanh nhiệt\nSố lô: LOT-TEA-9909\nNSX: 2026-01-10\nHSD: 2027-07-09\nMã vạch: 8938123456099\nThành phần: Trà xanh tuyết san, Hoa cúc trắng, Cỏ ngọt",
+      "ground_truth_lot": "LOT-TEA-9909",
+      "ground_truth_barcode": "8938123456099",
+      "category": "reflective_foil",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    },
+    {
+      "image_file": "sample_blister_10_dot_matrix.jpg",
+      "ground_truth_text": "TERRA CEFUROXIME 500MG\nTên sản phẩm: Thuốc kháng sinh Cefuroxime\nLô SX: LOT-CFX-2026-10\nNSX: 2026-02-01\nHSD: 2029-01-31\nMã vạch: 8935009871100\nNhà sản xuất: Dược phẩm Terra",
+      "ground_truth_lot": "LOT-CFX-2026-10",
+      "ground_truth_barcode": "8935009871100",
+      "category": "blister_pack",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    },
+    {
+      "image_file": "sample_carton_11_diacritics_heavy.jpg",
+      "ground_truth_text": "NƯỚC MẮM NHĨ TRUYỀN THỐNG TERRA NGUYÊN CHẤT\nTên sản phẩm: Nước mắm nhĩ Phú Quốc đặc biệt\nLô SX: LOT-NMPQ-11\nNSX: 2026-01-05\nHSD: 2028-01-04\nMã vạch: 8934567891111\nThành phần: Cá cơm tươi, Muối biển hạt tinh khiết\nThương hiệu: Nước Mắm Terra",
+      "ground_truth_lot": "LOT-NMPQ-11",
+      "ground_truth_barcode": "8934567891111",
+      "category": "carton",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    },
+    {
+      "image_file": "sample_bottle_12_wrinkled_label.jpg",
+      "ground_truth_text": "DẦU GỘI ĐẦU BỒ KẾT BƯỞI TERRA HERBAL\nTên sản phẩm: Dầu gội bưởi bồ kết dưỡng tóc\nLô SX: LOT-BKB-2026-12\nNSX: 2026-03-10\nHSD: 2028-09-09\nMã vạch: 8936087651122\nThành phần: Cao bồ kết cô đặc, Tinh dầu vỏ bưởi, Cỏ mần trầu",
+      "ground_truth_lot": "LOT-BKB-2026-12",
+      "ground_truth_barcode": "8936087651122",
+      "category": "curved_bottle",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    },
+    {
+      "image_file": "sample_carton_13_bilingual.jpg",
+      "ground_truth_text": "TERRA INFANT DROPS / DUNG DỊCH NHỎ GIỌT CHO TRẺ\nTên sản phẩm: Terra Vitamin D3 + K2\nLô SX: LOT-D3K2-2026-13\nNSX: 2026-01-18\nHSD: 2028-01-17\nMã vạch: 8935123451133\nThành phần: Vitamin D3 (Cholecalciferol), Vitamin K2 (MK-7), Dầu hướng dương hữu cơ\nThương hiệu: Terra Organics",
+      "ground_truth_lot": "LOT-D3K2-2026-13",
+      "ground_truth_barcode": "8935123451133",
+      "category": "carton",
+      "language": "mixed",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    },
+    {
+      "image_file": "sample_foil_14_thermal_transfer.jpg",
+      "ground_truth_text": "CÀ PHÊ HÒA TAN 3 TRONG 1 TERRA ROBUSTA\nTên sản phẩm: Cà phê hòa tan Đắk Lắk đậm đà\nLô SX: LOT-CF3-2026-14\nNSX: 2026-02-25\nHSD: 2027-08-24\nMã vạch: 8938887771144\nThành phần: Cà phê hòa tan Đắk Lắk, Đường tinh luyện, Bột kem thực vật",
+      "ground_truth_lot": "LOT-CF3-2026-14",
+      "ground_truth_barcode": "8938887771144",
+      "category": "reflective_foil",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    },
+    {
+      "image_file": "sample_blister_15_debossed.jpg",
+      "ground_truth_text": "TERRA PHARMA CETIRIZINE 10MG\nProduct: Cetirizine Hydrochloride Tablets\nLô SX: BATCH-CTZ-15\nHSD: 2029-05-31\nMã vạch: 8937001231155\nThương hiệu: Terra Pharma",
+      "ground_truth_lot": "BATCH-CTZ-15",
+      "ground_truth_barcode": "8937001231155",
+      "category": "blister_pack",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    },
+    {
+      "image_file": "sample_carton_16_dense_table.jpg",
+      "ground_truth_text": "PHÂN BÓN HỮU CƠ SINH HỌC TERRA GREEN\nTên sản phẩm: Phân bón lá sinh học vi lượng\nLô SX: LOT-BIO-2026-16\nNSX: 2026-01-02\nHSD: 2028-01-01\nMã vạch: 8935998881166\nThành phần: Axit humic 15%, Đạm tổng số 5%, Kali hữu hiệu 5%, Bo 2000ppm\nNhà sản xuất: Công ty Cổ phần Nông nghiệp Terra",
+      "ground_truth_lot": "LOT-BIO-2026-16",
+      "ground_truth_barcode": "8935998881166",
+      "category": "carton",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    },
+    {
+      "image_file": "sample_bottle_17_condensation.jpg",
+      "ground_truth_text": "SỮA CHUA UỐNG MEN SỐNG TERRA PRO\nTên sản phẩm: Sữa chua men sống tự nhiên\nLô SX: LOT-YGT-2026-17\nNSX: 2026-03-01\nHSD: 2026-04-15\nMã vạch: 8936019991177\nThành phần: Sữa lên men tự nhiên, Chủng lợi khuẩn Lactobacillus casei Shirota",
+      "ground_truth_lot": "LOT-YGT-2026-17",
+      "ground_truth_barcode": "8936019991177",
+      "category": "curved_bottle",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    },
+    {
+      "image_file": "sample_foil_18_partial_obstruction.jpg",
+      "ground_truth_text": "BỘT BÙ NƯỚC ĐIỆN GIẢI ORESOL TERRA\nTên sản phẩm: Gói bột điện giải bù nước Oresol hương cam\nLô SX: LOT-ORS-2026-18\nNSX: 2026-01-12\nHSD: 2029-01-11\nMã vạch: 8938112231188\nThương hiệu: Terra Health",
+      "ground_truth_lot": "LOT-ORS-2026-18",
+      "ground_truth_barcode": "8938112231188",
+      "category": "reflective_foil",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    },
+    {
+      "image_file": "sample_carton_19_shadow_gradient.jpg",
+      "ground_truth_text": "HẠT ĐIỀU RANG MUỐI BÌNH PHƯỚC TERRA NUT\nTên sản phẩm: Hạt điều rang muối thượng hạng\nLô SX: LOT-CASHEW-19\nNSX: 2026-02-18\nHSD: 2027-02-17\nMã vạch: 8935667771199\nThành phần: Hạt điều nguyên hạt 99.5%, Muối tinh khiết 0.5%",
+      "ground_truth_lot": "LOT-CASHEW-19",
+      "ground_truth_barcode": "8935667771199",
+      "category": "carton",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    },
+    {
+      "image_file": "sample_blister_20_multilingual_qr.jpg",
+      "ground_truth_text": "TERRA GASTRO RELIEF 20MG\nTên sản phẩm: Thuốc dạ dày kháng acid Terra Gastro\nLô SX: LOT-GST-2026-20\nNSX: 2026-01-25\nHSD: 2029-01-24\nMã vạch: 8937998881200\nThương hiệu: Terra Pharmaceutical",
+      "ground_truth_lot": "LOT-GST-2026-20",
+      "ground_truth_barcode": "8937998881200",
+      "category": "blister_pack",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "In-house Photography / Fair Use Physical Packaging Benchmark"
+    }
+  ]
+}

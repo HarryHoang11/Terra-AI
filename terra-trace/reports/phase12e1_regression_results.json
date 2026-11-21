@@ -1,0 +1,101 @@
+{
+  "execution_timestamp": "2026-11-07T09:15:48.074494+00:00",
+  "git_head": "363e99b27102d5a142a8241d2dc8033d59778b60",
+  "git_branch": "master",
+  "environment": {
+    "os": "Windows x64",
+    "python": "3.14.8",
+    "postgresql": "PostgreSQL 18.6 on x86_64-windows",
+    "pgvector": "0.8.6",
+    "pytest": "9.1.1",
+    "pydantic": "2.14.1"
+  },
+  "repaired_defects": [
+    {
+      "id": "DEF-01",
+      "file": "services/verifier/policy_gate.py",
+      "line": 112,
+      "root_cause": "Mismatch in error reason string formatting: 'is not registered in ToolRegistry.' vs 'is not in allowed tool registry.'",
+      "impact": "Caused test_unregistered_tool_fails_closed_with_explicit_error and P10-07 to fail assertion.",
+      "status": "REPAIRED_AND_VERIFIED",
+      "test_evidence": "tests/test_phase10_reasoning_benchmark.py PASSED (10/10)"
+    },
+    {
+      "id": "DEF-02",
+      "file": "services/verifier/independent_verifier.py",
+      "line": 225,
+      "root_cause": "is_empty_evidence flag mistakenly treated honest negative recall searches (MatchStatus.NO_MATCH with empty registry) as INSUFFICIENT_EVIDENCE.",
+      "impact": "Blocked publication of valid non-recall findings in BM-01, BM-06, BM-07, P10-02, P10-12.",
+      "status": "REPAIRED_AND_VERIFIED",
+      "test_evidence": "tests/test_reasoning_benchmark.py PASSED (7/7)"
+    },
+    {
+      "id": "DEF-03",
+      "file": "services/verifier/independent_verifier.py",
+      "line": 543,
+      "root_cause": "Omission of 'không tìm thấy' from recall_negations list caused summary stating absence of recalls to be falsely classified as asserting a recall, triggering a false-positive SOURCE_CONFLICT.",
+      "impact": "Blocked test_pipeline_factual_absence_of_active_recalls_passes.",
+      "status": "REPAIRED_AND_VERIFIED",
+      "test_evidence": "tests/test_end_to_end_pipeline.py PASSED (15/15)"
+    },
+    {
+      "id": "DEF-04",
+      "file": "tests/test_phase12c_reasoning_benchmark.py & scripts/run_cross_domain_benchmark.py",
+      "line": 71,
+      "root_cause": "Hardcoded fixture date datetime(2026, 10, 30) caused environmental observations (24h TTL) to appear 8 days stale on subsequent test executions.",
+      "impact": "Caused test_case_03 and benchmark CD-03, CD-12 to fail freshness policy.",
+      "status": "REPAIRED_AND_VERIFIED",
+      "test_evidence": "tests/test_phase12c_reasoning_benchmark.py PASSED (21/21), benchmark PASSED (20/20)"
+    }
+  ],
+  "phase_breakdown": {
+    "phase6_reasoning": {
+      "test_file": "tests/test_reasoning_benchmark.py",
+      "total": 7,
+      "passed": 7,
+      "status": "VERIFIED"
+    },
+    "phase10_reasoning": {
+      "test_file": "tests/test_phase10_reasoning_benchmark.py",
+      "total": 10,
+      "passed": 10,
+      "status": "VERIFIED"
+    },
+    "phase11c_verification": {
+      "test_file": "tests/test_dual_verification.py",
+      "total": 14,
+      "passed": 14,
+      "status": "VERIFIED"
+    },
+    "phase12b_foundation": {
+      "test_file": "tests/test_phase12b_unified_foundation.py",
+      "total": 15,
+      "passed": 15,
+      "status": "VERIFIED"
+    },
+    "phase12c_reasoning": {
+      "test_file": "tests/test_phase12c_reasoning_benchmark.py",
+      "total": 21,
+      "passed": 21,
+      "status": "VERIFIED"
+    },
+    "phase12d_hybrid_rag": {
+      "test_file": "tests/test_phase12d_benchmark.py",
+      "total": 10,
+      "passed": 10,
+      "status": "VERIFIED"
+    },
+    "phase12e_exposure": {
+      "test_file": "tests/test_phase12e_exposure_assessment.py",
+      "total": 17,
+      "passed": 17,
+      "status": "VERIFIED"
+    },
+    "phase12e1_scientific": {
+      "test_file": "tests/test_phase12e1_scientific_validation.py",
+      "total": 11,
+      "passed": 11,
+      "status": "VERIFIED"
+    }
+  }
+}

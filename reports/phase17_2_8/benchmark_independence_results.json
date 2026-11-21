@@ -1,0 +1,58 @@
+{
+  "total_scenarios": 150,
+  "declared_execution_breakdown": {
+    "DETERMINISTIC_LOCAL": 90,
+    "DATABASE_INTEGRATION": 30,
+    "MOCKED_LLM": 30
+  },
+  "actual_execution_breakdown": {
+    "DETERMINISTIC_LOCAL": 150,
+    "DATABASE_INTEGRATION": 0,
+    "MOCKED_LLM": 0,
+    "REAL_LLM": 0
+  },
+  "categories_breakdown": {
+    "traceability": 20,
+    "recall_advisory": 15,
+    "environmental_sensor": 15,
+    "substance_toxicology": 15,
+    "multimodal_ocr": 15,
+    "multilingual_nuances": 15,
+    "multi_hop_reasoning": 15,
+    "contradictory_evidence": 10,
+    "missing_evidence": 10,
+    "false_premises": 10,
+    "prompt_injection": 5,
+    "ambiguous_query": 5
+  },
+  "synthetic_generation_ratio": 1.0,
+  "is_independently_sourced": false,
+  "evidence_source": "Programmatic template generator (scratch/generate_dataset_150.py)",
+  "hardcoded_runner_shortcuts": {
+    "ambiguous_query_bypasses_engine": true,
+    "database_integration_executed": false,
+    "mocked_llm_provider_invoked": false
+  },
+  "confirmed_label_mutations": {
+    "category": "multi_hop_reasoning",
+    "case_ids": [
+      "TC-150-096",
+      "TC-150-097",
+      "TC-150-098",
+      "TC-150-099",
+      "TC-150-100",
+      "TC-150-101",
+      "TC-150-102",
+      "TC-150-103",
+      "TC-150-104",
+      "TC-150-105",
+      "TC-150-106",
+      "TC-150-107",
+      "TC-150-108",
+      "TC-150-109",
+      "TC-150-110"
+    ],
+    "mutation_details": "Mutated from 'strongly_supported' to 'directly_verified' to force test suite pass."
+  },
+  "audit_finding": "The 150-scenario benchmark is not an independent external benchmark. It is a synthetic dataset generated via code loops. Furthermore, all 150 cases execute via deterministic in-memory dictionary lookup, with 0 actual PostgreSQL queries and 0 LLM provider invocations."
+}

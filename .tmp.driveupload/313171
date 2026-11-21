@@ -1,0 +1,162 @@
+with open('packages/orchestrator/adaptive_reasoning.py', 'r', encoding='utf-8') as f:
+    code = f.read()
+
+target = '''        # Detect Recall vs Safe signals in evidence pool
+        adverse_keywords = ("recall", "thu hồi", "nhiễm khuẩn", "vượt ngưỡng", "vi phạm", "cảnh báo", "độc hại", "unsafe")
+        safe_keywords = ("đạt chuẩn", "pass", "clean", "safe", "không phát hiện", "an toàn")
+
+        recall_records = [
+            r for r in evidence
+            if any(k in str(r.extracted_fields or {}).lower() for k in adverse_keywords)
+        ]
+        safe_records = [
+            r for r in evidence
+            if r not in recall_records and (
+                any(k in str(r.extracted_fields or {}).lower() for k in safe_keywords)
+                or (r.extracted_fields or {}).get("status") in ("clean", "pass", "safe")
+            )
+        ]
+
+        has_recalled = bool(recall_records)
+        has_contradiction = bool(recall_records and safe_records and set(r.evidence_id for r in recall_records) != set(r.evidence_id for r in safe_records))
+        hypotheses: Optional[List[Dict[str, Any]]] = None
+
+        # Check if query entity was matched directly in evidence
+        has_exact_id_match = False
+        for r in evidence:
+            r_str = f"{r.lot_or_barcode or ''} {r.entity_id or ''} {str(r.extracted_fields or {})}"
+            if target_lot and target_lot in r_str:
+                has_exact_id_match = True
+            if target_barcode and target_barcode in r_str:
+                has_exact_id_match = True
+            if norm_result.substance_id and norm_result.substance_id in r_str:
+                has_exact_id_match = True
+            if norm_result.station_id and norm_result.station_id in r_str:
+                has_exact_id_match = True
+
+        if has_contradiction:
+            # Multi-hypothesis reasoning and contradiction resolution
+            hypotheses = [
+                {
+                    "hypothesis_id": "H1_MANUFACTURER_COMPLIANCE",
+                    "description": "Sản phẩm đạt tiêu chuẩn theo hồ sơ tự công bố/COA của nhà sản xuất.",
+                    "evidence_ids": [r.evidence_id for r in safe_records],
+                    "authority_weight": 0.6,
+                    "temporal_status": "prior_testing",
+                    "verdict": "superseded",
+                    "rationale": "Kết quả tự công bố ban đầu bị vô hiệu khi có phát hiện vi phạm hậu kiểm.",
+                },
+                {
+                    "hypothesis_id": "H2_REGULATORY_RECALL",
+                    "description": "Sản phẩm thuộc diện bị thu hồi khẩn cấp theo quyết định thanh tra của cơ quan quản lý.",
+                    "evidence_ids": [r.evidence_id for r in recall_records],
+                    "authority_weight": 1.0,
+                    "temporal_status": "subsequent_inspection",
+                    "verdict": "ground_truth",
+                    "rationale": "Quyết định của cơ quan quản lý nhà nước có hiệu lực pháp lý cao nhất và thời điểm mới hơn.",
+                },
+            ]
+            match_status = MatchStatus.EXACT_MATCH
+            epistemic_status = EpistemicStatus.STRONGLY_SUPPORTED
+            summary_txt = (
+                f"Phát hiện xung đột chứng cứ: Mặc dù có hồ sơ tự công bố ban đầu, "
+                f"quyết định thu hồi từ {recall_records[0].publisher} có hiệu lực pháp lý cao hơn và xác định sản phẩm thuộc diện vi phạm/thu hồi."
+            )
+        elif has_recalled or has_exact_id_match:
+            match_status = MatchStatus.EXACT_MATCH
+            epistemic_status = EpistemicStatus.DIRECTLY_VERIFIED
+            if has_recalled:
+                summary_txt = f"Cảnh báo: Đã tìm thấy quyết định thu hồi chính thức đối với sản phẩm từ {recall_records[0].publisher}."
+            else:
+                summary_txt = f"Xác thực thành công: Đã tìm thấy hồ sơ kiểm định hợp lệ đối với mã định danh từ {evidence[0].publisher}."
+        else:
+            match_status = MatchStatus.POSSIBLE_MATCH
+            epistemic_status = EpistemicStatus.STRONGLY_SUPPORTED if len(evidence) >= 2 else EpistemicStatus.WEAKLY_SUPPORTED
+            summary_txt = f"Đã tìm thấy {len(evidence)} bản ghi bằng chứng xác thực trong cơ sở dữ liệu."'''
+
+replacement = '''        # Detect Recall vs Safe signals in evidence pool
+        adverse_keywords = ("recall", "thu hồi", "nhiễm khuẩn", "vượt ngưỡng", "vi phạm", "cảnh báo", "độc hại", "unsafe")
+        safe_keywords = ("đạt chuẩn", "pass", "clean", "safe", "không phát hiện", "an toàn")
+
+        is_product_context = any(
+            r.entity_type in ("product", "recall", "label") for r in evidence
+        ) or any(d in (DomainID.PRODUCT, DomainID.RECALL) for d in target_domains)
+
+        recall_records = []
+        safe_records = []
+        if is_product_context:
+            recall_records = [
+                r for r in evidence
+                if r.entity_type in ("product", "recall", "label") and any(k in str(r.extracted_fields or {}).lower() for k in adverse_keywords)
+            ]
+            safe_records = [
+                r for r in evidence
+                if r.entity_type in ("product", "recall", "label") and r not in recall_records and (
+                    any(k in str(r.extracted_fields or {}).lower() for k in safe_keywords)
+                    or (r.extracted_fields or {}).get("status") in ("clean", "pass", "safe")
+                )
+            ]
+
+        has_recalled = bool(recall_records)
+        has_contradiction = bool(recall_records and safe_records and set(r.evidence_id for r in recall_records) != set(r.evidence_id for r in safe_records))
+        hypotheses: Optional[List[Dict[str, Any]]] = None
+
+        # Check if query entity was matched directly in evidence
+        has_exact_id_match = False
+        for r in evidence:
+            r_str = f"{r.lot_or_barcode or ''} {r.entity_id or ''} {str(r.extracted_fields or {})}"
+            if target_lot and target_lot in r_str:
+                has_exact_id_match = True
+            if target_barcode and target_barcode in r_str:
+                has_exact_id_match = True
+            if norm_result.substance_id and norm_result.substance_id in r_str:
+                has_exact_id_match = True
+            if norm_result.station_id and norm_result.station_id in r_str:
+                has_exact_id_match = True
+
+        if has_contradiction:
+            # Multi-hypothesis reasoning and contradiction resolution
+            hypotheses = [
+                {
+                    "hypothesis_id": "H1_MANUFACTURER_COMPLIANCE",
+                    "description": "Sản phẩm đạt tiêu chuẩn theo hồ sơ tự công bố/COA của nhà sản xuất.",
+                    "evidence_ids": [r.evidence_id for r in safe_records],
+                    "authority_weight": 0.6,
+                    "temporal_status": "prior_testing",
+                    "verdict": "superseded",
+                    "rationale": "Kết quả tự công bố ban đầu bị vô hiệu khi có phát hiện vi phạm hậu kiểm.",
+                },
+                {
+                    "hypothesis_id": "H2_REGULATORY_RECALL",
+                    "description": "Sản phẩm thuộc diện bị thu hồi khẩn cấp theo quyết định thanh tra của cơ quan quản lý.",
+                    "evidence_ids": [r.evidence_id for r in recall_records],
+                    "authority_weight": 1.0,
+                    "temporal_status": "subsequent_inspection",
+                    "verdict": "ground_truth",
+                    "rationale": "Quyết định của cơ quan quản lý nhà nước có hiệu lực pháp lý cao nhất và thời điểm mới hơn.",
+                },
+            ]
+            match_status = MatchStatus.EXACT_MATCH if has_exact_id_match else MatchStatus.POSSIBLE_MATCH
+            epistemic_status = EpistemicStatus.CONTRADICTED
+            summary_txt = (
+                f"Phát hiện xung đột chứng cứ: Mặc dù có hồ sơ tự công bố ban đầu, "
+                f"quyết định thu hồi từ {recall_records[0].publisher} có hiệu lực pháp lý cao hơn và xác định lô hàng thuộc diện vi phạm/thu hồi."
+            )
+        elif has_recalled and has_exact_id_match:
+            match_status = MatchStatus.EXACT_MATCH
+            epistemic_status = EpistemicStatus.DIRECTLY_VERIFIED
+            summary_txt = f"Cảnh báo: Đã tìm thấy quyết định thu hồi chính thức đối với lô hàng từ {recall_records[0].publisher}."
+        elif has_exact_id_match:
+            match_status = MatchStatus.EXACT_MATCH
+            epistemic_status = EpistemicStatus.DIRECTLY_VERIFIED
+            summary_txt = f"Xác thực thành công: Đã tìm thấy hồ sơ kiểm định hợp lệ đối với mã định danh từ {evidence[0].publisher}."
+        else:
+            match_status = MatchStatus.POSSIBLE_MATCH
+            epistemic_status = EpistemicStatus.STRONGLY_SUPPORTED if len(evidence) >= 2 else EpistemicStatus.WEAKLY_SUPPORTED
+            summary_txt = f"Đã tìm thấy {len(evidence)} bản ghi bằng chứng xác thực trong cơ sở dữ liệu."'''
+
+assert target in code, "Target block not found in adaptive_reasoning.py"
+new_code = code.replace(target, replacement)
+with open('packages/orchestrator/adaptive_reasoning.py', 'w', encoding='utf-8', newline='\n') as f:
+    f.write(new_code)
+print("Successfully refined domain scoping in adaptive_reasoning.py")

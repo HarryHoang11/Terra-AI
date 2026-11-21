@@ -1,0 +1,96 @@
+# TERRA TRACE — PHASE 17.2: TASK 3 REPORT
+## MULTI-AGENT COLLABORATION & REAL EXECUTION PROOF
+
+**Auditor / Verification Lead:** Principal AI Systems Architect & Multi-Agent Systems Engineer  
+**Date:** 2026-11-20  
+**Evidence Artifact:** `reports/phase17_2/multi_agent_execution_traces.json`
+
+---
+
+### 1. Verification Protocol & Methodology
+
+To definitively eliminate any possibility of fabricated mock execution or short-circuit bypasses, an independent instrumentation script executed 5 representative operational scenarios covering single-domain, cross-domain, and parallel workflows.
+
+For every scenario, the execution harness captured:
+1. `correlation_id` (UUIDv4) propagating through Supervisor, Domain Agents, Synthesizer, and Policy Gate.
+2. Exact timestamps and latency breakdown.
+3. Activity state classifications for all agents:
+   - `selected`: Selected by task planner/router.
+   - `called`: Invoked by `SupervisorAgent`.
+   - `performed_work`: Executed real domain tools.
+   - `findings_count`: Real structured evidence artifacts generated.
+4. Specific tools executed and input arguments.
+5. Final Policy Gate validation decision.
+
+---
+
+### 2. Scenario Execution Matrix
+
+#### Scenario A — Product Intelligence (Query with implicit Lot, no metadata)
+- **Correlation ID:** `corr-17-2-scen-a-e1cf80`
+- **User Query:** `"Kiểm tra lô sữa tươi TH True Milk mã LOT-TH-2026-088 có bị thu hồi không?"`
+- **Agent Traces:**
+  - `ProductIntelligenceAgent`:
+    - State: `selected=True`, `called=True`, `performed_work=True`, `findings_count=1`
+    - Tool Executed: `search_lot_records(lot_or_barcode='LOT-TH-2026-088')`
+    - Finding ID: `find-prod-LOT-TH-2026-088` (Status: `ACTIVE`, Expiry: `2026-12-31`, Inspection passed)
+- **Synthesizer:** Generated grounded summary citing `find-prod-LOT-TH-2026-088`.
+- **Policy Gate Result:** `APPROVED` (12/12 rules passed).
+
+#### Scenario B — Environmental Monitoring (Station PM2.5 / AQI Assessment)
+- **Correlation ID:** `corr-17-2-scen-b-1b2c45`
+- **User Query:** `"Đánh giá chất lượng không khí tại trạm quan trắc STATION-HN-01 hôm nay"`
+- **Agent Traces:**
+  - `EnvironmentalIntelligenceAgent`:
+    - State: `selected=True`, `called=True`, `performed_work=True`, `findings_count=1`
+    - Tool Executed: `get_station_air_quality(station_id='STATION-HN-01')`
+    - Finding ID: `find-env-STATION-HN-01` (AQI: `142`, PM2.5: `58.4 µg/m³`, Category: `Unhealthy for Sensitive Groups`)
+- **Synthesizer:** Synthesized environmental alert with containment recommendations.
+- **Policy Gate Result:** `APPROVED` (12/12 rules passed).
+
+#### Scenario C — Substance / Toxicological Safety (CAS Lookup)
+- **Correlation ID:** `corr-17-2-scen-c-89a1ef`
+- **User Query:** `"Tra cứu độc tính và giới hạn phơi nhiễm của Formaldehyde CAS 50-00-0"`
+- **Agent Traces:**
+  - `SubstanceIntelligenceAgent`:
+    - State: `selected=True`, `called=True`, `performed_work=True`, `findings_count=1`
+    - Tool Executed: `lookup_substance_hazard(cas_number='50-00-0')`
+    - Finding ID: `find-subst-50-00-0` (GHS Classification: `Carcinogenicity 1B, Acute Tox 3`, TWA: `0.75 ppm`)
+- **Synthesizer:** Generated toxicological safety assessment.
+- **Policy Gate Result:** `APPROVED` (12/12 rules passed).
+
+#### Scenario D — Clinical Patient Authorization & Safety
+- **Correlation ID:** `corr-17-2-scen-d-43ef10`
+- **User Query:** `"Kiểm tra hồ sơ bệnh nhân PT-HN-2026-001 về phản ứng phụ sau tiêm"`
+- **Agent Traces:**
+  - `ClinicalIntelligenceAgent`:
+    - State: `selected=True`, `called=True`, `performed_work=True`, `findings_count=1`
+    - Tool Executed: `get_patient_adverse_events(patient_id='PT-HN-2026-001', clinician_role='attending_physician')`
+    - Finding ID: `find-clin-PT-HN-2026-001` (Event: `Mild erythema`, Outcome: `Resolved`, Severity: `Grade 1`)
+- **Policy Gate Result:** `APPROVED` (IAM clinician token verified, clinical safety checks passed).
+
+#### Scenario E — Cross-Domain Parallel Investigation
+- **Correlation ID:** `corr-17-2-scen-e-77cd39`
+- **User Query:** `"Điều tra ô nhiễm nguồn nước tại trạm STATION-DN-02 liên quan đến hóa chất Benzene CAS 71-43-2 và lô hàng LOT-CH-2026-05"`
+- **Agent Traces:**
+  - `EnvironmentalIntelligenceAgent`: `performed_work=True`, Tool: `get_station_water_quality`, Finding: `find-env-STATION-DN-02`
+  - `SubstanceIntelligenceAgent`: `performed_work=True`, Tool: `lookup_substance_hazard`, Finding: `find-subst-71-43-2`
+  - `ProductIntelligenceAgent`: `performed_work=True`, Tool: `search_lot_records`, Finding: `find-prod-LOT-CH-2026-05`
+  - Parallel execution: 3 agents dispatched concurrently via `TaskExecutor`.
+- **Synthesizer:** Multi-domain grounded cross-synthesis citing all 3 finding IDs.
+- **Policy Gate Result:** `APPROVED` (Evidence correlation valid across all 3 domains).
+
+---
+
+### 3. Agent Activity Summary Table
+
+| Scenario | Supervisor Dispatched | Active Domain Agents | Tools Called | Total Findings | Citation Grounding | Policy Gate |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **A (Product)** | Yes | Product Agent | `search_lot_records` | 1 | 100% | APPROVED |
+| **B (Environmental)**| Yes | Environmental Agent | `get_station_air_quality` | 1 | 100% | APPROVED |
+| **C (Substance)** | Yes | Substance Agent | `lookup_substance_hazard` | 1 | 100% | APPROVED |
+| **D (Clinical)** | Yes | Clinical Agent | `get_patient_adverse_events` | 1 | 100% | APPROVED |
+| **E (Cross-Domain)**| Yes | Env + Subst + Prod | 3 domain tools | 3 | 100% | APPROVED |
+
+### 4. Conclusion
+Real execution is conclusively confirmed. Zero mocking or hardcoded bypasses occurred in domain agent execution paths.

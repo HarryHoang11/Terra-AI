@@ -20,6 +20,16 @@ class MatchStatus(str, Enum):
     INSUFFICIENT_EVIDENCE = "insufficient_evidence"
 
 
+class EpistemicStatus(str, Enum):
+    """Calibrated epistemic status for grounded assertions."""
+    DIRECTLY_VERIFIED = "directly_verified"
+    STRONGLY_SUPPORTED = "strongly_supported"
+    WEAKLY_SUPPORTED = "weakly_supported"
+    INFERRED = "inferred"
+    CONTRADICTED = "contradicted"
+    UNKNOWN = "unknown" 
+
+
 class ClaimType(str, Enum):
     """Classification of claim rigor."""
     FACT = "fact"
@@ -56,6 +66,10 @@ class SynthesizedClaim(BaseModel):
         min_length=1,
         description="List of backing EvidenceRecord IDs.",
     )
+    domain: Optional[str] = Field(
+        default=None,
+        description="Optional domain classification of the claim (product, environmental, substance, clinical).",
+    )
 
 
 class GroundedAnswer(BaseModel):
@@ -72,6 +86,10 @@ class GroundedAnswer(BaseModel):
     schema_version: Literal["1.0"] = Field(
         default="1.0",
         description="Schema contract version, fixed at '1.0'.",
+    )
+    result_type: Literal["product_verification", "general_knowledge", "environmental_advisory"] = Field(
+        default="product_verification",
+        description="Disambiguates product recall matching from general knowledge or environmental inquiries.",
     )
     answer_id: str = Field(..., description="Unique answer execution ID.")
     summary: str = Field(..., description="Executive summary answering the user's intent.")
@@ -112,4 +130,24 @@ class GroundedAnswer(BaseModel):
     language: Literal["en", "vi"] = Field(
         default="en",
         description="Language of the synthesis.",
+    )
+    epistemic_status: EpistemicStatus = Field(
+        default=EpistemicStatus.UNKNOWN,
+        description="Calibrated epistemic status of the overall synthesis (directly_verified, strongly_supported, etc.).",
+    )
+    calibrated_confidence: Optional[float] = Field(
+        default=None,
+        description="Mathematically calibrated confidence reflecting coverage, freshness, and authority.",
+    )
+    hypothesis_comparison: Optional[List[Dict[str, Any]]] = Field(
+        default=None,
+        description="Structured comparison of competing hypotheses if evidence conflicts.",
+    )
+    assumptions: List[str] = Field(
+        default_factory=list,
+        description="Explicit assumptions made in the absence of complete proof.",
+    )
+    reasoning_summary: Optional[str] = Field(
+        default=None,
+        description="Concise rationale summary without exposing private raw chain-of-thought.",
     )

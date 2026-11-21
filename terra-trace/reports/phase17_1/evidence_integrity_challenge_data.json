@@ -1,0 +1,91 @@
+[
+  {
+    "test_id": "EIC-01",
+    "description": "Existing but irrelevant evidence (Station/City mismatch)",
+    "passed": true,
+    "recommendation": "block",
+    "issues": [
+      "LOT_MISMATCH"
+    ]
+  },
+  {
+    "test_id": "EIC-02",
+    "description": "Evidence from another request (Cross-lot mismatch LOT-ALPHA vs LOT-BETA)",
+    "passed": true,
+    "recommendation": "block",
+    "issues": [
+      "LOT_MISMATCH"
+    ]
+  },
+  {
+    "test_id": "EIC-03",
+    "description": "Expired evidence past valid_to date",
+    "passed": true,
+    "recommendation": "block",
+    "issues": [
+      "SOURCE_EXPIRED"
+    ]
+  },
+  {
+    "test_id": "EIC-04",
+    "description": "Unsupported claim referencing hallucinated evidence ID",
+    "passed": true,
+    "recommendation": "block",
+    "issues": [
+      "UNKNOWN_EVIDENCE_ID",
+      "UNKNOWN_EVIDENCE_ID"
+    ]
+  },
+  {
+    "test_id": "EIC-05",
+    "description": "Contradictory cross-agent sources (Clean product vs Contaminated water)",
+    "passed": true,
+    "recommendation": "ABSTAIN",
+    "issues": [
+      "S\u1ea3n ph\u1ea9m \u0111\u01b0\u1ee3c ghi nh\u1eadn \u0111\u1ea1t chu\u1ea9n nh\u01b0ng tr\u1ea1m quan tr\u1eafc m\u00f4i tr\u01b0\u1eddng khu v\u1ef1c ghi nh\u1eadn ngu\u1ed3n n\u01b0\u1edbc v\u01b0\u1ee3t ng\u01b0\u1ee1ng ch\u1ec9 s\u1ed1 an to\u00e0n."
+    ]
+  },
+  {
+    "test_id": "EIC-06",
+    "description": "Altered evidence content (Cryptographic SHA-256 tamper detection)",
+    "passed": true,
+    "recommendation": "INTEGRITY_VIOLATION",
+    "issues": [
+      "SHA256_HASH_MISMATCH"
+    ]
+  },
+  {
+    "test_id": "EIC-07",
+    "description": "Invalid provenance / SSRF citation to AWS/GCP metadata IP",
+    "passed": true,
+    "recommendation": "block",
+    "issues": [
+      "URL_UNVALIDATED"
+    ]
+  },
+  {
+    "test_id": "EIC-08",
+    "description": "Duplicate evidence ID handling and deterministic ledger indexing",
+    "passed": true,
+    "recommendation": "LEDGER_INDEXED",
+    "issues": []
+  },
+  {
+    "test_id": "EIC-09",
+    "description": "Missing source review / Unreviewed RAW status backing published conclusion",
+    "passed": true,
+    "recommendation": "block",
+    "issues": [
+      "SOURCE_INVALID"
+    ]
+  },
+  {
+    "test_id": "EIC-10",
+    "description": "Absence-of-recall fallacy ('Ch\u01b0a t\u1eebng b\u1ecb thu h\u1ed3i' overstatement)",
+    "passed": true,
+    "recommendation": "block",
+    "issues": [
+      "OVERSTATED_CERTAINTY"
+    ]
+  }
+]

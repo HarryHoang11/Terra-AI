@@ -1,0 +1,268 @@
+{
+  "summary": {
+    "total_tests_collected": 592,
+    "total_tests_passed": 592,
+    "total_tests_failed": 0,
+    "total_tests_skipped": 0,
+    "pass_rate_percentage": 100.0,
+    "execution_duration_seconds": 55.0
+  },
+  "benchmarks": {
+    "phase11c_verification_benchmark": {
+      "scenarios_total": 20,
+      "scenarios_passed": 20,
+      "pass_rate": 1.0,
+      "far": 0.0,
+      "frr": 0.0
+    },
+    "phase12c_cross_domain_benchmark": {
+      "scenarios_total": 20,
+      "scenarios_passed": 20,
+      "pass_rate": 1.0,
+      "far": 0.0,
+      "frr": 0.0
+    },
+    "phase12e_exposure_benchmark": {
+      "scenarios_total": 40,
+      "scenarios_passed": 40,
+      "pass_rate": 1.0,
+      "far": 0.0,
+      "frr": 0.0,
+      "avg_latency_ms": 0.024
+    },
+    "phase12e2_verifier_confusion_matrix": {
+      "scenarios_total": 12,
+      "true_positives": 4,
+      "true_negatives": 8,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "specificity": 1.0,
+      "f1_score": 1.0,
+      "far": 0.0,
+      "frr": 0.0
+    },
+    "total_benchmark_scenarios": 92,
+    "total_benchmark_passed": 92,
+    "overall_benchmark_pass_rate": 1.0
+  },
+  "database_integration": {
+    "engine": "PostgreSQL 18.6 with pgvector 0.8.6",
+    "tests_passed": 8,
+    "tests_failed": 0,
+    "port": 2402,
+    "status": "HEALTHY"
+  },
+  "test_suites": {
+    "tests/security/test_phase13_crypto_security.py": {
+      "passed": 21,
+      "failed": 0
+    },
+    "tests/test_postgres_integration.py": {
+      "passed": 8,
+      "failed": 0
+    },
+    "tests/test_phase12e2_adversarial_suite.py": {
+      "passed": 24,
+      "failed": 0
+    },
+    "tests/test_phase12e1_scientific_validation.py": {
+      "passed": 11,
+      "failed": 0
+    },
+    "tests/test_phase12e_exposure_assessment.py": {
+      "passed": 17,
+      "failed": 0
+    },
+    "tests/test_phase12d_benchmark.py": {
+      "passed": 10,
+      "failed": 0
+    },
+    "tests/test_phase12c_reasoning_benchmark.py": {
+      "passed": 21,
+      "failed": 0
+    },
+    "tests/test_phase12b_unified_foundation.py": {
+      "passed": 15,
+      "failed": 0
+    },
+    "tests/test_phase10_reasoning_benchmark.py": {
+      "passed": 10,
+      "failed": 0
+    },
+    "tests/test_persistent_audit_ledger.py": {
+      "passed": 13,
+      "failed": 0
+    },
+    "tests/test_audit_integrity.py": {
+      "passed": 10,
+      "failed": 0
+    },
+    "tests/test_audit_ledger_adversarial.py": {
+      "passed": 9,
+      "failed": 0
+    },
+    "tests/test_audit_privacy.py": {
+      "passed": 6,
+      "failed": 0
+    },
+    "tests/test_backup_restore.py": {
+      "passed": 11,
+      "failed": 0
+    },
+    "tests/test_adaptive_replanning.py": {
+      "passed": 12,
+      "failed": 0
+    },
+    "tests/test_concurrent_executor.py": {
+      "passed": 12,
+      "failed": 0
+    },
+    "tests/test_compound_system.py": {
+      "passed": 13,
+      "failed": 0
+    },
+    "tests/test_dual_verification.py": {
+      "passed": 14,
+      "failed": 0
+    },
+    "tests/test_embedding_service.py": {
+      "passed": 22,
+      "failed": 0
+    },
+    "tests/test_end_to_end_pipeline.py": {
+      "passed": 15,
+      "failed": 0
+    },
+    "tests/test_evidence_integrity_hardening.py": {
+      "passed": 11,
+      "failed": 0
+    },
+    "tests/test_evidence_overwrite_protection.py": {
+      "passed": 19,
+      "failed": 0
+    },
+    "tests/test_ingestion_security_audit.py": {
+      "passed": 8,
+      "failed": 0
+    },
+    "tests/test_llm_provider_adapter.py": {
+      "passed": 19,
+      "failed": 0
+    },
+    "tests/test_master_audit_bug_fixes.py": {
+      "passed": 16,
+      "failed": 0
+    },
+    "tests/test_ocr_evaluation_workflow.py": {
+      "passed": 16,
+      "failed": 0
+    },
+    "tests/test_ocr_harness.py": {
+      "passed": 10,
+      "failed": 0
+    },
+    "tests/test_onboarding_pipeline.py": {
+      "passed": 16,
+      "failed": 0
+    },
+    "tests/test_policy_gate.py": {
+      "passed": 2,
+      "failed": 0
+    },
+    "tests/test_prompt_injection.py": {
+      "passed": 6,
+      "failed": 0
+    },
+    "tests/test_prompt_registry.py": {
+      "passed": 3,
+      "failed": 0
+    },
+    "tests/test_reasoning_benchmark.py": {
+      "passed": 7,
+      "failed": 0
+    },
+    "tests/test_recall_semantics.py": {
+      "passed": 10,
+      "failed": 0
+    },
+    "tests/test_release_gate.py": {
+      "passed": 8,
+      "failed": 0
+    },
+    "tests/test_repository_contract.py": {
+      "passed": 3,
+      "failed": 0
+    },
+    "tests/test_retrieval_evaluation.py": {
+      "passed": 11,
+      "failed": 0
+    },
+    "tests/test_safe_parser.py": {
+      "passed": 4,
+      "failed": 0
+    },
+    "tests/test_schema_contracts.py": {
+      "passed": 5,
+      "failed": 0
+    },
+    "tests/test_ssrf_advanced.py": {
+      "passed": 16,
+      "failed": 0
+    },
+    "tests/test_task_executor.py": {
+      "passed": 10,
+      "failed": 0
+    },
+    "tests/test_task_planner.py": {
+      "passed": 10,
+      "failed": 0
+    },
+    "tests/test_url_validator.py": {
+      "passed": 7,
+      "failed": 0
+    },
+    "tests/test_vision_extraction.py": {
+      "passed": 15,
+      "failed": 0
+    },
+    "tests/test_vision_ingestion.py": {
+      "passed": 10,
+      "failed": 0
+    },
+    "tests/test_cer_wer_metrics.py": {
+      "passed": 17,
+      "failed": 0
+    },
+    "tests/test_dataset_ground_truth_readiness.py": {
+      "passed": 12,
+      "failed": 0
+    },
+    "tests/test_benchmark_baseline.py": {
+      "passed": 5,
+      "failed": 0
+    },
+    "tests/test_benchmark_mutation.py": {
+      "passed": 14,
+      "failed": 0
+    },
+    "tests/prompts/test_grounded_synthesizer.py": {
+      "passed": 4,
+      "failed": 0
+    },
+    "tests/prompts/test_ocr_extractor.py": {
+      "passed": 8,
+      "failed": 0
+    },
+    "tests/prompts/test_router.py": {
+      "passed": 9,
+      "failed": 0
+    },
+    "tests/prompts/test_verifier.py": {
+      "passed": 7,
+      "failed": 0
+    }
+  }
+}

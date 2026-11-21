@@ -1,0 +1,97 @@
+{
+  "execution_timestamp": "2026-11-07T09:15:48.074494+00:00",
+  "git_head": "363e99b27102d5a142a8241d2dc8033d59778b60",
+  "git_branch": "master",
+  "environment": {
+    "os": "Windows x64",
+    "python": "3.14.8",
+    "postgresql": "PostgreSQL 18.6 on x86_64-windows",
+    "pgvector": "0.8.6",
+    "pytest": "9.1.1",
+    "pydantic": "2.14.1"
+  },
+  "scientific_calculations": {
+    "oral_ingestion_add": {
+      "equation": "ADD = (C * IR * EF * ED) / (BW * AT)",
+      "reference_standard": "US EPA Superfund / WHO Guidelines",
+      "independent_decimal_verification": "PASSED (tolerance < 1e-5)",
+      "test_cases": [
+        {
+          "name": "Adult E211 Beverage",
+          "calculated": 1.25,
+          "reference_decimal": 1.25,
+          "unit": "mg/kg_bw/day",
+          "status": "VERIFIED"
+        },
+        {
+          "name": "Child Lead Solid",
+          "calculated": 0.002667,
+          "reference_decimal": 0.002667,
+          "unit": "mg/kg_bw/day",
+          "status": "VERIFIED"
+        }
+      ]
+    },
+    "inhalation_ec": {
+      "equation": "EC = C_air * (EF * ED / AT)",
+      "reference_standard": "US EPA RAGS Part F / WHO Air Quality",
+      "independent_decimal_verification": "PASSED (tolerance < 1e-4)",
+      "test_cases": [
+        {
+          "name": "Continuous Ambient Benzene",
+          "calculated": 8.5,
+          "reference_decimal": 8.5,
+          "unit": "ug/m3",
+          "status": "VERIFIED"
+        },
+        {
+          "name": "Occupational VOC Exposure",
+          "calculated": 17.1233,
+          "reference_decimal": 17.1233,
+          "unit": "ug/m3",
+          "status": "VERIFIED"
+        }
+      ]
+    },
+    "dermal_pathway": {
+      "status": "FAIL_CLOSED_VERIFIED",
+      "rule": "Returns INSUFFICIENT_DATA unless chemical-specific skin permeability coefficients (Kp) and contact areas are provided.",
+      "test_evidence": "test_dermal_strictly_fails_closed_without_absorption_constants PASSED"
+    },
+    "hazard_quotient_and_index": {
+      "hq_equation": "HQ = Exposure / Reference_Threshold",
+      "hi_equation": "HI = sum(HQ_i) for common toxicological endpoint",
+      "status": "VERIFIED",
+      "test_cases": [
+        {
+          "case": "HQ Acceptable (HQ <= 1.0)",
+          "hq": 0.25,
+          "verdict": "ACCEPTABLE_RISK",
+          "status": "VERIFIED"
+        },
+        {
+          "case": "HQ Elevated (HQ > 5.0)",
+          "hq": 6250.0,
+          "verdict": "ELEVATED_RISK",
+          "status": "VERIFIED"
+        },
+        {
+          "case": "Cumulative HI (Phthalates)",
+          "hi": 1.2,
+          "verdict": "POTENTIAL_RISK",
+          "status": "VERIFIED"
+        }
+      ]
+    },
+    "hazard_vs_exposure_risk_decoupling": {
+      "status": "VERIFIED",
+      "principle": "High intrinsic chemical hazard with negligible exposure yields NEGLIGIBLE_RISK.",
+      "test_evidence": "test_high_hazard_chemical_with_negligible_exposure_is_acceptable PASSED"
+    },
+    "route_compatibility": {
+      "status": "VERIFIED",
+      "rule": "Ingestion dose cannot be compared to inhalation concentration. Incompatible routes yield NOT_ASSESSABLE.",
+      "test_evidence": "test_route_mismatch_prevents_risk_characterization PASSED"
+    }
+  }
+}

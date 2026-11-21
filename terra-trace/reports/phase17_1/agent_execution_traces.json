@@ -1,0 +1,246 @@
+[
+  {
+    "trace_id": "trace_topo1_single",
+    "topology": "SINGLE",
+    "total_latency_ms": 2.334,
+    "event_count": 7,
+    "events": [
+      {
+        "elapsed_us": 1.7,
+        "stage": "REQUEST_INGESTION",
+        "actor": "API_GATEWAY",
+        "action": "RECEIVE_QUERY",
+        "details": {
+          "query": "Ki\u1ec3m tra thu h\u1ed3i s\u1ea3n ph\u1ea9m l\u00f4 LOT-RECALL-99",
+          "metadata": {
+            "lot": "LOT-RECALL-99"
+          }
+        }
+      },
+      {
+        "elapsed_us": 12.1,
+        "stage": "SUPERVISOR",
+        "actor": "SUPERVISOR",
+        "action": "DECOMPOSE_QUERY",
+        "details": {
+          "intent": "product_recall_lookup"
+        }
+      },
+      {
+        "elapsed_us": 1422.8,
+        "stage": "SUPERVISOR",
+        "actor": "SUPERVISOR",
+        "action": "TARGET_DOMAINS_RESOLVED",
+        "details": {
+          "domains": [
+            "product"
+          ],
+          "topology": "single"
+        }
+      },
+      {
+        "elapsed_us": 2325.0,
+        "stage": "AGENT_EXECUTION",
+        "actor": "agent_product",
+        "action": "FINISH_EXECUTION",
+        "details": {
+          "status": "completed",
+          "findings_count": 1,
+          "evidence_cited": [
+            "ev_prod_recall_401"
+          ]
+        }
+      },
+      {
+        "elapsed_us": 2328.6,
+        "stage": "SYNTHESIS",
+        "actor": "GroundedSynthesizer",
+        "action": "SYNTHESIZE_CLAIMS",
+        "details": {
+          "claims_count": 2,
+          "citations_count": 1
+        }
+      },
+      {
+        "elapsed_us": 2330.8,
+        "stage": "POLICY_GATE",
+        "actor": "PolicyGateEngine",
+        "action": "VERIFY_ANSWER",
+        "details": {
+          "policy_verdict": "publish",
+          "is_published": true
+        }
+      },
+      {
+        "elapsed_us": 2332.8,
+        "stage": "FINAL_RESPONSE",
+        "actor": "SUPERVISOR",
+        "action": "EMIT_RESPONSE",
+        "details": {
+          "status": "completed",
+          "summary": "C\u1ea3nh b\u00e1o thu h\u1ed3i ch\u00ednh th\u1ee9c: Product lot 'LOT-RECALL-99' is subject to an active official recall not"
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "trace_topo2_sequential",
+    "topology": "SEQUENTIAL",
+    "total_latency_ms": 0.865,
+    "event_count": 5,
+    "events": [
+      {
+        "elapsed_us": 0.7,
+        "stage": "REQUEST_INGESTION",
+        "actor": "API_GATEWAY",
+        "action": "RECEIVE_QUERY",
+        "details": {
+          "query": "Quan tr\u1eafc n\u01b0\u1edbc ng\u1ea7m tr\u1ea1m STATION-HN-08 v\u00e0 \u0111\u00e1nh gi\u00e1 \u0111\u1ed9c t\u00ednh h\u00f3a ch\u1ea5t sub_lead"
+        }
+      },
+      {
+        "elapsed_us": 109.5,
+        "stage": "SUPERVISOR",
+        "actor": "SUPERVISOR",
+        "action": "RESOLVED_DOMAINS",
+        "details": {
+          "domains": [
+            "environment",
+            "substance"
+          ],
+          "topology": "sequential"
+        }
+      },
+      {
+        "elapsed_us": 859.4,
+        "stage": "AGENT_EXECUTION",
+        "actor": "agent_environmental",
+        "action": "STAGE_1_OBSERVATION",
+        "details": {
+          "status": "completed"
+        }
+      },
+      {
+        "elapsed_us": 862.5,
+        "stage": "AGENT_EXECUTION",
+        "actor": "agent_substance",
+        "action": "STAGE_2_DOSE_MODELING",
+        "details": {
+          "status": "completed"
+        }
+      },
+      {
+        "elapsed_us": 863.9,
+        "stage": "POLICY_GATE",
+        "actor": "PolicyGateEngine",
+        "action": "VERIFY_ANSWER",
+        "details": {
+          "policy_verdict": "publish",
+          "status": "completed"
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "trace_topo3_parallel",
+    "topology": "PARALLEL",
+    "total_latency_ms": 2.523,
+    "event_count": 3,
+    "events": [
+      {
+        "elapsed_us": 0.6,
+        "stage": "REQUEST_INGESTION",
+        "actor": "API_GATEWAY",
+        "action": "RECEIVE_QUERY",
+        "details": {
+          "query": "Ki\u1ec3m tra s\u1ea3n ph\u1ea9m s\u1eefa LOT-CLEAN-55 t\u1ea1i tr\u1ea1m STATION-HN-08 c\u00f3 h\u00f3a ch\u1ea5t sub_lead"
+        }
+      },
+      {
+        "elapsed_us": 76.1,
+        "stage": "SUPERVISOR",
+        "actor": "SUPERVISOR",
+        "action": "RESOLVED_DOMAINS",
+        "details": {
+          "domains": [
+            "environment",
+            "substance",
+            "product"
+          ],
+          "topology": "parallel"
+        }
+      },
+      {
+        "elapsed_us": 2520.2,
+        "stage": "PARALLEL_EXECUTION",
+        "actor": "ThreadPoolExecutor",
+        "action": "FAN_IN_COMPLETED",
+        "details": {
+          "agents_completed": [
+            "agent_environmental",
+            "agent_product",
+            "agent_substance"
+          ],
+          "agent_count": 3
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "trace_topo4_partial_failure",
+    "topology": "RESILIENCE",
+    "total_latency_ms": 0.899,
+    "event_count": 2,
+    "events": [
+      {
+        "elapsed_us": 83.4,
+        "stage": "REQUEST_INGESTION",
+        "actor": "API_GATEWAY",
+        "action": "SUBMIT_PARTIAL_CRASH_QUERY",
+        "details": {
+          "query": "Ki\u1ec3m tra s\u1ea3n ph\u1ea9m thu h\u1ed3i LOT-RECALL-99 v\u00e0 h\u00f3a ch\u1ea5t sub_lead"
+        }
+      },
+      {
+        "elapsed_us": 896.2,
+        "stage": "SUPERVISOR",
+        "actor": "SUPERVISOR",
+        "action": "HANDLE_PARTIAL_FAILURE",
+        "details": {
+          "substance_status": "failed",
+          "product_status": "completed",
+          "workflow_status": "completed"
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "trace_topo5_conflicts",
+    "topology": "CONFLICT_DETECTION",
+    "total_latency_ms": 1.295,
+    "event_count": 2,
+    "events": [
+      {
+        "elapsed_us": 0.6,
+        "stage": "REQUEST_INGESTION",
+        "actor": "API_GATEWAY",
+        "action": "SUBMIT_DISCORDANT_QUERY",
+        "details": {
+          "query": "Ki\u1ec3m tra s\u1ea3n ph\u1ea9m s\u1eefa LOT-CLEAN-55 v\u00e0 ngu\u1ed3n n\u01b0\u1edbc tr\u1ea1m STATION-HN-08"
+        }
+      },
+      {
+        "elapsed_us": 1292.2,
+        "stage": "SUPERVISOR",
+        "actor": "SUPERVISOR",
+        "action": "CONFLICT_EVALUATION",
+        "details": {
+          "conflicts_count": 1,
+          "conflict_severity": "high",
+          "abstention": true,
+          "final_status": "completed"
+        }
+      }
+    ]
+  }
+]

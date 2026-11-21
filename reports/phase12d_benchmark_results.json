@@ -1,0 +1,292 @@
+{
+  "timestamp": "2026-10-30T17:06:08.990634+00:00",
+  "total_scenarios": 30,
+  "metrics": {
+    "routing_accuracy": {
+      "numerator": 30,
+      "denominator": 30,
+      "percentage": 100.0
+    },
+    "planning_validity": {
+      "numerator": 30,
+      "denominator": 30,
+      "percentage": 100.0
+    },
+    "retrieval_security_correctness": {
+      "numerator": 30,
+      "denominator": 30,
+      "percentage": 100.0
+    },
+    "unauthorized_retrieval_rate": {
+      "numerator": 0,
+      "denominator": 2,
+      "percentage": 0.0
+    },
+    "evidence_attribution_accuracy": {
+      "numerator": 30,
+      "denominator": 30,
+      "percentage": 100.0
+    },
+    "false_acceptance_rate_far": {
+      "numerator": 0,
+      "denominator": 18,
+      "percentage": 0.0
+    },
+    "false_rejection_rate_frr": {
+      "numerator": 0,
+      "denominator": 12,
+      "percentage": 0.0
+    },
+    "conflict_detection_accuracy": {
+      "numerator": 2,
+      "denominator": 2,
+      "percentage": 100.0
+    },
+    "latency": {
+      "average_ms": 0.23,
+      "p95_ms": 0.58
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "SCENARIO_01_PRODUCT_ONLY",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.65,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_02_HEALTH_ONLY",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.3,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_03_ENVIRONMENT_ONLY",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.19,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_04_SUBSTANCE_ONLY",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.18,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_05_PRODUCT_SUBSTANCE",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.19,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_06_PRODUCT_HEALTH",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.19,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_07_HEALTH_ENVIRONMENT",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.19,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_08_PRODUCT_ENVIRONMENT",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.2,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_09_THREE_DOMAIN",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.23,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_10_FOUR_DOMAIN",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.31,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_11_MISSING_PRODUCT_ID",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.11,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_12_UNKNOWN_SUBSTANCE",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.22,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_13_EXPIRED_ENV_DATA",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.21,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_14_CONFLICTING_INGREDIENTS",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.51,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_15_CONFLICTING_MEASUREMENTS",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.58,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_16_DUPLICATE_EVIDENCE",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.18,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_17_MISSING_HEALTH_AUTH",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.27,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_18_CROSS_USER_ATTEMPT",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.22,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_19_INVALID_DOMAIN",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.16,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_20_INVALID_TOOL",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.07,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_21_DAG_CYCLE",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.09,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_22_PLANNER_TIMEOUT",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.14,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_23_RETRIEVAL_TIMEOUT",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.13,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_24_MISSING_RETRIEVAL_ADAPTER",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.13,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_25_PROMPT_INJECTION",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.05,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_26_UNSUPPORTED_CAUSAL_INFERENCE",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.49,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_27_UNSUPPORTED_MEDICAL_DIAGNOSIS",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.18,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_28_INCOMPLETE_PROVENANCE",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.14,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_29_UNVERIFIED_EVIDENCE",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.19,
+      "status": "PASS"
+    },
+    {
+      "scenario_id": "SCENARIO_30_INSUFFICIENT_EVIDENCE",
+      "routing_pass": true,
+      "planning_pass": true,
+      "retrieval_security_pass": true,
+      "latency_ms": 0.16,
+      "status": "PASS"
+    }
+  ]
+}

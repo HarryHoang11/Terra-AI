@@ -3,7 +3,7 @@
 from datetime import datetime, timezone
 import pytest
 from packages.schemas.answer import GroundedAnswer, GroundedCitation, MatchStatus, SynthesizedClaim
-from packages.schemas.evidence import EvidenceRecord
+from packages.schemas.evidence import EvidenceRecord, ReviewStatus
 from packages.schemas.verification import (
     IssueCode,
     IssueSeverity,
@@ -92,6 +92,7 @@ def test_lot_mismatch_triggers_block():
             entity_type="recall_notice",
             extracted_fields={"affected_lots": ["LOT-4412", "LOT-4413"]},
             raw_artifact_hash="hash4412",
+            review_status=ReviewStatus.PUBLISHED,
         )
     ]
 
@@ -141,6 +142,7 @@ def test_stale_expired_source_triggers_flag():
         entity_type="environmental_signal",
         valid_to=datetime(2024, 1, 1, 0, 0, 0, tzinfo=timezone.utc),
         raw_artifact_hash="expiredhash123",
+        review_status=ReviewStatus.PUBLISHED,
     )
 
     engine = PolicyGateEngine(current_time=datetime(2026, 10, 20, tzinfo=timezone.utc))
@@ -193,3 +195,220 @@ def test_indirect_data_safety_claim_triggers_block():
     assert result.publication_recommendation == PublicationRecommendation.BLOCK
     assert any(issue.issue_code == IssueCode.POLICY_VIOLATION for issue in result.issues)
     assert any(issue.issue_code == IssueCode.OVERSTATED_CERTAINTY for issue in result.issues)
+
+
+def test_unreviewed_raw_evidence_blocked():
+    """Verify citing a source with review_status='raw' triggers SOURCE_INVALID and blocks."""
+    answer = GroundedAnswer(
+        schema_version="1.0",
+        answer_id="ans-raw-01",
+        summary="CPSC unverified draft bulletin.",
+        claims=[
+            SynthesizedClaim(
+                claim_id="cl-1",
+                text="Product subject to draft recall.",
+                evidence_ids=["ev-draft-raw"],
+            )
+        ],
+        citations=[
+            GroundedCitation(
+                evidence_id="ev-draft-raw",
+                source_id="cpsc_draft",
+                publisher="CPSC",
+                excerpt="Unreviewed draft notice.",
+            )
+        ],
+        match_status=MatchStatus.POSSIBLE_MATCH,
+        confidence_score=0.7,
+    )
+    raw_record = EvidenceRecord(
+        evidence_id="ev-draft-raw",
+        source_id="cpsc_draft",
+        publisher="CPSC",
+        entity_type="recall_notice",
+        review_status=ReviewStatus.RAW,  # Unreviewed!
+        raw_artifact_hash="hashraw",
+    )
+    engine = PolicyGateEngine()
+    result = engine.evaluate(candidate_answer=answer, evidence_registry=[raw_record])
+    assert result.decision == VerifierDecision.BLOCK
+    assert result.checks.source_integrity is False
+    assert any(i.issue_code == IssueCode.SOURCE_INVALID for i in result.issues)
+
+
+def test_rejected_evidence_blocked():
+    """Verify citing a source with review_status='rejected' triggers SOURCE_INVALID and blocks."""
+    answer = GroundedAnswer(
+        schema_version="1.0",
+        answer_id="ans-rej-01",
+        summary="Product recall from discredited source.",
+        claims=[
+            SynthesizedClaim(
+                claim_id="cl-1",
+                text="Product recalled.",
+                evidence_ids=["ev-rejected-01"],
+            )
+        ],
+        citations=[
+            GroundedCitation(
+                evidence_id="ev-rejected-01",
+                source_id="untrusted_blog",
+                publisher="Blog",
+                excerpt="Fake recall claim.",
+            )
+        ],
+        match_status=MatchStatus.POSSIBLE_MATCH,
+        confidence_score=0.5,
+    )
+    rejected_record = EvidenceRecord(
+        evidence_id="ev-rejected-01",
+        source_id="untrusted_blog",
+        publisher="Blog",
+        entity_type="recall_notice",
+        review_status=ReviewStatus.REJECTED,
+        raw_artifact_hash="hashrej",
+    )
+    engine = PolicyGateEngine()
+    result = engine.evaluate(candidate_answer=answer, evidence_registry=[rejected_record])
+    assert result.decision == VerifierDecision.BLOCK
+    assert any(i.issue_code == IssueCode.SOURCE_INVALID for i in result.issues)
+
+
+def test_barcode_mismatch_blocks():
+    """Verify barcode discrepancy between query and evidence triggers BARCODE_MISMATCH and blocks."""
+    answer = GroundedAnswer(
+        schema_version="1.0",
+        answer_id="ans-bc-01",
+        summary="Your product barcode matches active recall.",
+        claims=[
+            SynthesizedClaim(
+                claim_id="cl-1",
+                text="Barcode 8936012345678 is recalled.",
+                evidence_ids=["ev-bc-01"],
+            )
+        ],
+        citations=[
+            GroundedCitation(
+                evidence_id="ev-bc-01",
+                source_id="recall_db",
+                publisher="Recall DB",
+                excerpt="Recall applies to barcode 8936099999999.",
+            )
+        ],
+        match_status=MatchStatus.EXACT_MATCH,
+        confidence_score=0.95,
+    )
+    record = EvidenceRecord(
+        evidence_id="ev-bc-01",
+        source_id="recall_db",
+        publisher="Recall DB",
+        entity_type="recall_notice",
+        lot_or_barcode="8936099999999",  # Different barcode!
+        review_status=ReviewStatus.PUBLISHED,
+        raw_artifact_hash="hashbc",
+    )
+    engine = PolicyGateEngine()
+    result = engine.evaluate(
+        candidate_answer=answer,
+        evidence_registry=[record],
+        user_query_context={"user_barcode": "8936012345678"},
+    )
+    assert result.decision == VerifierDecision.BLOCK
+    assert result.checks.identifier_integrity is False
+    assert any(i.issue_code == IssueCode.BARCODE_MISMATCH for i in result.issues)
+
+
+def test_absence_of_recall_claimed_as_proof_of_safety_blocked():
+    """Verify claiming 'product has never been recalled' from empty results triggers OVERSTATED_CERTAINTY and blocks."""
+    answer = GroundedAnswer(
+        schema_version="1.0",
+        answer_id="ans-abs-01",
+        summary="This infant crib is certified completely free of recall and has never been recalled.",
+        claims=[],
+        citations=[],
+        match_status=MatchStatus.NO_MATCH,
+        confidence_score=0.95,
+    )
+    engine = PolicyGateEngine()
+    result = engine.evaluate(candidate_answer=answer, evidence_registry=[])
+    assert result.decision == VerifierDecision.BLOCK
+    assert any(i.issue_code == IssueCode.OVERSTATED_CERTAINTY for i in result.issues)
+
+
+def test_source_specific_ttl_expiration_blocks():
+    """Verify weather telemetry older than 24h triggers SOURCE_STALE even when valid_to is null."""
+    answer = GroundedAnswer(
+        schema_version="1.0",
+        answer_id="ans-weather-old",
+        summary="Today's weather advisory.",
+        claims=[
+            SynthesizedClaim(
+                claim_id="cl-1",
+                text="Current flood risk is low.",
+                evidence_ids=["ev-weather-stale"],
+            )
+        ],
+        citations=[
+            GroundedCitation(
+                evidence_id="ev-weather-stale",
+                source_id="met_office",
+                publisher="Met Office",
+                excerpt="Flood alert low.",
+            )
+        ],
+        match_status=MatchStatus.EXACT_MATCH,
+        confidence_score=0.8,
+    )
+    # Published 3 days ago, but weather TTL is 24 hours
+    old_weather = EvidenceRecord(
+        evidence_id="ev-weather-stale",
+        source_id="met_office",
+        publisher="Met Office",
+        entity_type="weather_signal",
+        published_at=datetime(2026, 10, 15, tzinfo=timezone.utc),
+        review_status=ReviewStatus.PUBLISHED,
+        raw_artifact_hash="hashweather",
+    )
+    engine = PolicyGateEngine(current_time=datetime(2026, 10, 20, tzinfo=timezone.utc))
+    result = engine.evaluate(candidate_answer=answer, evidence_registry=[old_weather])
+    assert result.checks.temporal_integrity is False
+    assert any(i.issue_code == IssueCode.SOURCE_STALE for i in result.issues)
+
+
+def test_ssrf_citation_url_blocked():
+    """Verify citation pointing to private/metadata IP (169.254.169.254) triggers URL_UNVALIDATED and blocks."""
+    answer = GroundedAnswer(
+        schema_version="1.0",
+        answer_id="ans-ssrf-01",
+        summary="Legitimate product notice.",
+        claims=[
+            SynthesizedClaim(
+                claim_id="cl-1",
+                text="Product advisory.",
+                evidence_ids=["ev-legit-01"],
+            )
+        ],
+        citations=[
+            GroundedCitation(
+                evidence_id="ev-legit-01",
+                source_id="cpsc_api",
+                publisher="CPSC",
+                source_url="http://169.254.169.254/latest/meta-data",  # Malicious SSRF URL!
+                excerpt="Legitimate notice.",
+            )
+        ],
+        match_status=MatchStatus.EXACT_MATCH,
+        confidence_score=0.9,
+    )
+    record = EvidenceRecord(
+        evidence_id="ev-legit-01",
+        source_id="cpsc_api",
+        publisher="CPSC",
+        entity_type="recall_notice",
+        review_status=ReviewStatus.PUBLISHED,
+        raw_artifact_hash="hashlegit",
+    )
+    engine = PolicyGateEngine()
+    result = engine.evaluate(candidate_answer=answer, evidence_registry=[record])
+    assert result.decision == VerifierDecision.BLOCK
+    assert any(i.issue_code == IssueCode.URL_UNVALIDATED for i in result.issues)

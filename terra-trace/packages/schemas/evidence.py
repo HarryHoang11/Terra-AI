@@ -1,7 +1,7 @@
 """Evidence schema definitions for Terra AI (terra-trace).
 
 Standard data contracts for source ingestion, normalized evidence records,
-provenance tracking, and verification ledgers.
+provenance tracking, review lifecycle transitions, and verification ledgers.
 """
 
 from __future__ import annotations
@@ -17,8 +17,32 @@ class ReviewStatus(str, Enum):
     RAW = "raw"
     NORMALIZED = "normalized"
     REVIEWED = "reviewed"
+    VERIFIED = "verified"
     PUBLISHED = "published"
     REJECTED = "rejected"
+
+
+ALLOWED_STATUS_TRANSITIONS: Dict[ReviewStatus, List[ReviewStatus]] = {
+    ReviewStatus.RAW: [ReviewStatus.NORMALIZED, ReviewStatus.REJECTED],
+    ReviewStatus.NORMALIZED: [ReviewStatus.REVIEWED, ReviewStatus.VERIFIED, ReviewStatus.REJECTED],
+    ReviewStatus.REVIEWED: [ReviewStatus.VERIFIED, ReviewStatus.PUBLISHED, ReviewStatus.REJECTED],
+    ReviewStatus.VERIFIED: [ReviewStatus.PUBLISHED, ReviewStatus.REJECTED],
+    ReviewStatus.PUBLISHED: [ReviewStatus.REJECTED],
+    ReviewStatus.REJECTED: [ReviewStatus.RAW],  # Requires re-ingestion & re-normalization
+}
+
+
+def validate_review_status_transition(current: ReviewStatus, target: ReviewStatus) -> bool:
+    """Validate that moving from current to target status obeys data governance lifecycle rules."""
+    if current == target:
+        return True
+    allowed = ALLOWED_STATUS_TRANSITIONS.get(current, [])
+    if target not in allowed:
+        raise ValueError(
+            f"Invalid review status transition from '{current.value}' to '{target.value}'. "
+            f"Allowed targets: {[s.value for s in allowed]}."
+        )
+    return True
 
 
 class ExtractionMethod(str, Enum):
@@ -94,6 +118,10 @@ class EvidenceRecord(BaseModel):
     entity_type: str = Field(
         ...,
         description="Type of entity: 'product', 'recall_notice', 'chemical_hazard', 'water_quality', etc.",
+    )
+    tenant_id: Optional[str] = Field(
+        default=None,
+        description="Tenant identifier for multi-tenant isolation and security scoping.",
     )
     entity_id: Optional[str] = Field(
         default=None,

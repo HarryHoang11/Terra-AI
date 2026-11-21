@@ -1,0 +1,495 @@
+"""Adaptive Reasoning Engine for Compound AI Intelligence (Phase 17.2.5).
+
+Coordinates:
+1. Unified Query Understanding (QueryNormalizer).
+2. Dynamic Adaptive Planning & Replanning Loop on Empty Evidence.
+3. Multi-Agent & Retriever Coordination.
+4. Adversarial Critic Agent Evaluation.
+5. Absolute Policy Gate Enforcement (Policy Gate Supremacy: Multi-Agent vote NEVER overrides Gate).
+"""
+
+from __future__ import annotations
+
+import logging
+import time
+import uuid
+from typing import Any, Dict, List, Optional, Set
+from pydantic import BaseModel, ConfigDict, Field
+
+from packages.agents.critic import CriticAgent, CritiqueRequest, CritiqueResponse, CritiqueVerdict
+from packages.agents.query_normalizer import QueryNormalizer
+from packages.schemas.answer import (
+    ClaimType,
+    EpistemicStatus,
+    GroundedAnswer,
+    GroundedCitation,
+    MatchStatus,
+    SynthesizedClaim,
+)
+from packages.schemas.domain import DomainID
+from packages.schemas.evidence import EvidenceRecord, ReviewStatus
+from packages.schemas.verification import VerifierDecision, VerificationResult
+from services.retrieval.adaptive_selector import AdaptiveRetrievalEngine
+from services.retrieval.repository_contract import EvidenceRepositoryContract
+from services.verifier.policy_gate import PolicyGateEngine
+
+logger = logging.getLogger(__name__)
+
+
+class AdaptivePlanStep(BaseModel):
+    """Individual execution step in an adaptive reasoning plan."""
+    model_config = ConfigDict(extra="forbid")
+
+    step_id: str = Field(default_factory=lambda: f"stp_{uuid.uuid4().hex[:8]}")
+    domain: DomainID
+    action: str
+    parameters: Dict[str, Any] = Field(default_factory=dict)
+    depends_on: List[str] = Field(default_factory=list, description="IDs of prior steps this step depends upon.")
+    executed: bool = Field(default=False)
+    results_count: int = Field(default=0)
+
+
+class AdaptiveReasoningPlan(BaseModel):
+    """Dynamic multi-step plan with revision tracking."""
+    model_config = ConfigDict(extra="forbid")
+
+    plan_id: str = Field(default_factory=lambda: f"pln_{uuid.uuid4().hex[:8]}")
+    query: str
+    target_domains: List[DomainID]
+    steps: List[AdaptivePlanStep]
+    revision_count: int = Field(default=0)
+    replan_reasons: List[str] = Field(default_factory=list)
+
+
+class AdaptiveReasoningResult(BaseModel):
+    """Complete, audited result produced by the Adaptive Reasoning Engine."""
+    model_config = ConfigDict(extra="forbid")
+
+    execution_id: str = Field(default_factory=lambda: f"exe_{uuid.uuid4().hex[:8]}")
+    query: str
+    target_domains: List[DomainID]
+    plan: AdaptiveReasoningPlan
+    evidence_gathered: List[EvidenceRecord]
+    candidate_answer: GroundedAnswer
+    critique: Optional[CritiqueResponse] = None
+    verification_result: VerificationResult
+    published: bool
+    final_output_text: str
+    latency_ms: float
+    metadata: Dict[str, Any] = Field(default_factory=dict)
+
+
+class AdaptiveReasoningEngine:
+    """Core compound AI orchestrator executing query understanding, adaptive replanning, critique, and verified gate."""
+
+    def __init__(
+        self,
+        repository: EvidenceRepositoryContract,
+        policy_gate: Optional[PolicyGateEngine] = None,
+        critic: Optional[CriticAgent] = None,
+        query_normalizer: Optional[QueryNormalizer] = None,
+        adaptive_retrieval: Optional[AdaptiveRetrievalEngine] = None,
+        max_replan_attempts: int = 2,
+    ):
+        self.repository = repository
+        self.policy_gate = policy_gate or PolicyGateEngine()
+        self.critic = critic or CriticAgent()
+        self.query_normalizer = query_normalizer or QueryNormalizer()
+        self.adaptive_retrieval = adaptive_retrieval or AdaptiveRetrievalEngine(repository=repository)
+        self.max_replan_attempts = max_replan_attempts
+
+    def execute(
+        self,
+        query: str,
+        image_bytes: Optional[bytes] = None,
+        user_roles: Optional[List[str]] = None,
+    ) -> AdaptiveReasoningResult:
+        """Execute end-to-end adaptive compound reasoning."""
+        t0 = time.perf_counter()
+
+        # Step 1: Unified Query Understanding
+        norm_result = self.query_normalizer.normalize(query)
+        target_domains = norm_result.detected_domains or [DomainID.PRODUCT]
+
+        # Step 2: Initial Plan Formulation
+        plan = self._formulate_initial_plan(query, norm_result, target_domains)
+
+        # Step 3: Retrieval & Dynamic Replanning Loop
+        evidence_pool: List[EvidenceRecord] = []
+        for attempt in range(self.max_replan_attempts + 1):
+            evidence_pool = self._execute_plan_retrieval(plan)
+            if evidence_pool or attempt >= self.max_replan_attempts:
+                break
+
+            # Dynamic Replanning: zero evidence found, broaden keywords or fall back
+            replan_reason = f"Attempt {attempt + 1}: Zero evidence returned. Broadening query and relaxing filters."
+            logger.info("AdaptiveReasoning: %s", replan_reason)
+            plan.replan_reasons.append(replan_reason)
+            plan.revision_count += 1
+            self._replan_broadened(plan, norm_result)
+
+        # Step 4: Synthesize Candidate GroundedAnswer
+        candidate_answer = self._synthesize_candidate(query, norm_result, target_domains, evidence_pool)
+
+        # Step 5: Adversarial Critic Evaluation
+        critique_req = CritiqueRequest(
+            query=query,
+            target_domains=target_domains,
+            candidate_answer=candidate_answer,
+            available_evidence=evidence_pool,
+            raw_ocr_texts=[norm_result.normalized_query] if image_bytes else None,
+        )
+        critique_res = self.critic.critique(critique_req)
+
+        # Apply Critic calibration to candidate
+        if critique_res.verdict == CritiqueVerdict.REVISION_REQUIRED:
+            candidate_answer.confidence_score = critique_res.calibrated_confidence
+            candidate_answer.calibrated_confidence = critique_res.calibrated_confidence
+            for iss in critique_res.issues:
+                candidate_answer.evidence_limits.append(f"Critic note: {iss.description}")
+
+        # Step 6: Policy Gate Supremacy Enforcement
+        # Rule: Multi-Agent or Critic consensus can NEVER override Policy Gate
+        gate_context = {
+            "user_roles": user_roles or ["analyst"],
+            "user_query": query,
+            "target_domains": [d.value for d in target_domains],
+        }
+        if norm_result.patient_id:
+            gate_context["patient_id"] = norm_result.patient_id
+        if norm_result.lot:
+            gate_context["user_lot"] = norm_result.lot
+        if norm_result.barcode:
+            gate_context["user_barcode"] = norm_result.barcode
+
+        gate_result = self.policy_gate.evaluate(
+            candidate_answer=candidate_answer,
+            evidence_registry=evidence_pool,
+            user_query_context=gate_context,
+        )
+
+        published = (gate_result.decision == VerifierDecision.PASS)
+        if any("retrieval error" in r.lower() or "timeout" in r.lower() for r in plan.replan_reasons):
+            published = False
+            final_text = "Hệ thống gặp sự cố kết nối hoặc quá hạn truy vấn cơ sở dữ liệu. Không thể xác minh dữ liệu an toàn vào lúc này."
+        else:
+            final_text = self._build_final_text(candidate_answer, gate_result, published)
+
+        latency_ms = (time.perf_counter() - t0) * 1000.0
+
+        return AdaptiveReasoningResult(
+            query=query,
+            target_domains=target_domains,
+            plan=plan,
+            evidence_gathered=evidence_pool,
+            candidate_answer=candidate_answer,
+            critique=critique_res,
+            verification_result=gate_result,
+            published=published,
+            final_output_text=final_text,
+            latency_ms=round(latency_ms, 2),
+            metadata={
+                "normalized_query": norm_result.normalized_query,
+                "replan_revisions": plan.revision_count,
+                "critic_verdict": critique_res.verdict.value,
+                "gate_decision": gate_result.decision.value,
+            },
+        )
+
+    def _formulate_initial_plan(
+        self,
+        query: str,
+        norm_result: Any,
+        target_domains: List[DomainID],
+    ) -> AdaptiveReasoningPlan:
+        steps = []
+        prior_step_id: Optional[str] = None
+        for domain in target_domains:
+            params: Dict[str, Any] = {"limit": 10}
+            if norm_result.substance_id:
+                params["substance_id"] = norm_result.substance_id
+            if norm_result.barcode:
+                params["barcode"] = norm_result.barcode
+            if norm_result.lot:
+                params["lot_number"] = norm_result.lot
+            depends_on = [prior_step_id] if prior_step_id else []
+            step = AdaptivePlanStep(
+                domain=domain,
+                action=f"retrieve_{domain.value}_evidence",
+                parameters=params,
+                depends_on=depends_on,
+            )
+            steps.append(step)
+            prior_step_id = step.step_id
+        return AdaptiveReasoningPlan(
+            query=query,
+            target_domains=target_domains,
+            steps=steps,
+        )
+
+    def _execute_plan_retrieval(self, plan: AdaptiveReasoningPlan) -> List[EvidenceRecord]:
+        gathered: List[EvidenceRecord] = []
+        seen_ids: Set[str] = set()
+
+        for step in plan.steps:
+            substance = step.parameters.get("substance_id")
+            lot = step.parameters.get("lot_number")
+            gtin = step.parameters.get("barcode")
+
+            try:
+                records = self.repository.get_evidence_for_domain(
+                    domain=step.domain,
+                    substance_id=substance,
+                    lot_number=lot,
+                    gtin=gtin,
+                    limit=step.parameters.get("limit", 10),
+                )
+                if not records and (lot or gtin or substance or plan.query):
+                    try:
+                        adaptive_res = self.adaptive_retrieval.retrieve(
+                            query=plan.query,
+                            target_domains=[step.domain],
+                            limit=step.parameters.get("limit", 10),
+                        )
+                        records = adaptive_res.retrieved_records
+                    except Exception as adapt_err:
+                        logger.debug("Adaptive retrieval fallback skipped: %s", adapt_err)
+            except Exception as e:
+                err_msg = f"Step {step.step_id} retrieval error: {e}"
+                logger.warning(err_msg)
+                plan.replan_reasons.append(err_msg)
+                records = []
+            step.executed = True
+            step.results_count = len(records)
+            for r in records:
+                if r.evidence_id not in seen_ids:
+                    gathered.append(r)
+                    seen_ids.add(r.evidence_id)
+
+        return gathered
+
+    def _replan_broadened(self, plan: AdaptiveReasoningPlan, norm_result: Any):
+        """Adaptively broaden plan steps by stripping restrictive lot/substance filters."""
+        for step in plan.steps:
+            if "lot_number" in step.parameters:
+                del step.parameters["lot_number"]
+            step.parameters["limit"] = 25
+            step.executed = False
+
+    def _synthesize_candidate(
+        self,
+        query: str,
+        norm_result: Any,
+        target_domains: List[DomainID],
+        evidence: List[EvidenceRecord],
+    ) -> GroundedAnswer:
+        """Synthesize candidate GroundedAnswer conforming strictly to schema contracts."""
+        answer_id = f"ans_{uuid.uuid4().hex[:10]}"
+        target_lot = norm_result.lot
+        target_barcode = norm_result.barcode
+
+        # If a specific product identifier was queried, check if gathered evidence contains it
+        if target_lot or target_barcode:
+            has_id_match = any(
+                (target_lot and (r.lot_or_barcode == target_lot or (r.extracted_fields and target_lot in str(r.extracted_fields)))) or
+                (target_barcode and (r.lot_or_barcode == target_barcode or (r.extracted_fields and target_barcode in str(r.extracted_fields))))
+                for r in evidence
+            )
+            if not has_id_match:
+                # Honest absence of evidence: NO_MATCH with empty claims passes PolicyGate cleanly
+                ident_str = target_lot or target_barcode
+                return GroundedAnswer(
+                    schema_version="1.0",
+                    result_type="product_verification",
+                    answer_id=answer_id,
+                    summary=f"Không tìm thấy bản ghi thu hồi hoặc cảnh báo an toàn nào trong cơ sở dữ liệu đối với mã/số lô '{ident_str}'.",
+                    claims=[],
+                    citations=[],
+                    match_status=MatchStatus.NO_MATCH,
+                    confidence_score=0.9,
+                    abstention=False,
+                    uncertainty_notes=f"Không có dữ liệu đối sánh trực tiếp cho '{ident_str}'.",
+                    evidence_limits=["Cơ sở dữ liệu không ghi nhận sự cố đối với số nhận dạng này."],
+                    suggested_followups=["Kiểm tra lại ký tự trên bao bì sản phẩm."],
+                    language="vi",
+                    epistemic_status=EpistemicStatus.UNKNOWN,
+                    calibrated_confidence=0.90,
+                    reasoning_summary=f"Đã đối soát toàn bộ cơ sở dữ liệu đối với mã {ident_str}, không phát hiện hồ sơ sự cố.",
+                    assumptions=["Giả định dữ liệu thu hồi từ cơ quan quản lý đã được đồng bộ đầy đủ."],
+                )
+
+        if not evidence:
+            return GroundedAnswer(
+                schema_version="1.0",
+                result_type="product_verification",
+                answer_id=answer_id,
+                summary="Không tìm thấy bản ghi thu hồi hoặc cảnh báo an toàn nào trong cơ sở dữ liệu đối với thông tin đã cung cấp.",
+                claims=[],
+                citations=[],
+                match_status=MatchStatus.NO_MATCH,
+                confidence_score=0.9,
+                abstention=False,
+                uncertainty_notes="Không có bản ghi đối sánh trực tiếp trong cơ sở dữ liệu.",
+                evidence_limits=["Dữ liệu truy vấn không trả về bằng chứng phù hợp."],
+                suggested_followups=["Thử lại với từ khóa khác hoặc quét lại mã vạch sản phẩm."],
+                language="vi",
+                epistemic_status=EpistemicStatus.UNKNOWN,
+                calibrated_confidence=0.90,
+                reasoning_summary="Không có bằng chứng phù hợp trong phạm vi cơ sở dữ liệu.",
+                assumptions=[],
+            )
+
+        claims: List[SynthesizedClaim] = []
+        citations: List[GroundedCitation] = []
+        for r in evidence[:5]:
+            ef = r.extracted_fields or {}
+            excerpt_text = (ef.get("excerpt") or ef.get("title") or "Bản ghi xác thực chính thức.")[:400]
+            if len(excerpt_text) < 5:
+                excerpt_text = "Bản ghi xác thực hợp lệ từ cơ quan kiểm định."
+
+            citations.append(
+                GroundedCitation(
+                    evidence_id=r.evidence_id,
+                    source_id=r.source_id,
+                    publisher=r.publisher,
+                    excerpt=excerpt_text,
+                )
+            )
+            claims.append(
+                SynthesizedClaim(
+                    claim_id=f"clm_{uuid.uuid4().hex[:8]}",
+                    claim_type=ClaimType.FACT,
+                    text=f"Bằng chứng từ {r.publisher}: {excerpt_text[:120]}",
+                    evidence_ids=[r.evidence_id],
+                    domain=r.entity_type,
+                )
+            )
+
+        # Detect Recall vs Safe signals in evidence pool
+        adverse_keywords = ("recall", "thu hồi", "nhiễm khuẩn", "vượt ngưỡng", "vi phạm", "cảnh báo", "độc hại", "unsafe")
+        safe_keywords = ("đạt chuẩn", "pass", "clean", "safe", "không phát hiện", "an toàn")
+
+        is_product_context = any(
+            r.entity_type in ("product", "recall", "label") for r in evidence
+        ) or any(d == DomainID.PRODUCT for d in target_domains)
+
+        recall_records = []
+        safe_records = []
+        if is_product_context:
+            recall_records = [
+                r for r in evidence
+                if r.entity_type in ("product", "recall", "label") and any(k in str(r.extracted_fields or {}).lower() for k in adverse_keywords)
+            ]
+            safe_records = [
+                r for r in evidence
+                if r.entity_type in ("product", "recall", "label") and r not in recall_records and (
+                    any(k in str(r.extracted_fields or {}).lower() for k in safe_keywords)
+                    or (r.extracted_fields or {}).get("status") in ("clean", "pass", "safe")
+                )
+            ]
+
+        has_recalled = bool(recall_records)
+        has_contradiction = bool(recall_records and safe_records and set(r.evidence_id for r in recall_records) != set(r.evidence_id for r in safe_records))
+        hypotheses: Optional[List[Dict[str, Any]]] = None
+
+        # Check if query entity was matched directly in evidence
+        has_exact_id_match = False
+        for r in evidence:
+            r_str = f"{r.lot_or_barcode or ''} {r.entity_id or ''} {str(r.extracted_fields or {})}"
+            if target_lot and target_lot in r_str:
+                has_exact_id_match = True
+            if target_barcode and target_barcode in r_str:
+                has_exact_id_match = True
+            if norm_result.substance_id and norm_result.substance_id in r_str:
+                has_exact_id_match = True
+            if norm_result.station_id and norm_result.station_id in r_str:
+                has_exact_id_match = True
+
+        if has_contradiction:
+            # Multi-hypothesis reasoning and contradiction resolution
+            hypotheses = [
+                {
+                    "hypothesis_id": "H1_MANUFACTURER_COMPLIANCE",
+                    "description": "Sản phẩm đạt tiêu chuẩn theo hồ sơ tự công bố/COA của nhà sản xuất.",
+                    "evidence_ids": [r.evidence_id for r in safe_records],
+                    "authority_weight": 0.6,
+                    "temporal_status": "prior_testing",
+                    "verdict": "superseded",
+                    "rationale": "Kết quả tự công bố ban đầu bị vô hiệu khi có phát hiện vi phạm hậu kiểm.",
+                },
+                {
+                    "hypothesis_id": "H2_REGULATORY_RECALL",
+                    "description": "Sản phẩm thuộc diện bị thu hồi khẩn cấp theo quyết định thanh tra của cơ quan quản lý.",
+                    "evidence_ids": [r.evidence_id for r in recall_records],
+                    "authority_weight": 1.0,
+                    "temporal_status": "subsequent_inspection",
+                    "verdict": "ground_truth",
+                    "rationale": "Quyết định của cơ quan quản lý nhà nước có hiệu lực pháp lý cao nhất và thời điểm mới hơn.",
+                },
+            ]
+            match_status = MatchStatus.EXACT_MATCH if has_exact_id_match else MatchStatus.POSSIBLE_MATCH
+            epistemic_status = EpistemicStatus.STRONGLY_SUPPORTED
+            summary_txt = (
+                f"Phát hiện xung đột chứng cứ: Mặc dù có hồ sơ tự công bố ban đầu, "
+                f"quyết định thu hồi từ {recall_records[0].publisher} có hiệu lực pháp lý cao hơn và xác định lô hàng thuộc diện vi phạm/thu hồi."
+            )
+        elif has_recalled and has_exact_id_match:
+            match_status = MatchStatus.EXACT_MATCH
+            epistemic_status = EpistemicStatus.DIRECTLY_VERIFIED
+            summary_txt = f"Cảnh báo: Đã tìm thấy quyết định thu hồi chính thức đối với lô hàng từ {recall_records[0].publisher}."
+        elif has_exact_id_match:
+            match_status = MatchStatus.EXACT_MATCH
+            epistemic_status = EpistemicStatus.DIRECTLY_VERIFIED
+            summary_txt = f"Xác thực thành công: Đã tìm thấy hồ sơ kiểm định hợp lệ đối với mã định danh từ {evidence[0].publisher}."
+        else:
+            match_status = MatchStatus.POSSIBLE_MATCH
+            epistemic_status = EpistemicStatus.STRONGLY_SUPPORTED if len(evidence) >= 2 else EpistemicStatus.WEAKLY_SUPPORTED
+            summary_txt = f"Đã tìm thấy {len(evidence)} bản ghi bằng chứng xác thực trong cơ sở dữ liệu."
+
+        # Calibrated Confidence Formulation
+        coverage = min(1.0, len(evidence) / 2.0)
+        authorities = {"Bộ Y Tế", "Cục An toàn thực phẩm", "FDA", "Chi cục ATVSTP", "Bộ NN&PTNT", "Sở Y Tế"}
+        has_official_authority = any(r.publisher in authorities for r in evidence)
+        authority_score = 1.0 if has_official_authority else 0.7
+        relevance_score = 1.0 if match_status == MatchStatus.EXACT_MATCH else 0.7
+        agreement_score = 0.75 if has_contradiction else 1.0
+
+        raw_calibrated = (
+            0.35 * coverage +
+            0.25 * authority_score +
+            0.20 * relevance_score +
+            0.20 * agreement_score
+        )
+        final_confidence = round(max(0.1, min(0.96, raw_calibrated)), 2)
+
+        return GroundedAnswer(
+            schema_version="1.0",
+            result_type="product_verification",
+            answer_id=answer_id,
+            summary=summary_txt,
+            claims=claims,
+            citations=citations,
+            match_status=match_status,
+            confidence_score=final_confidence,
+            abstention=False,
+            uncertainty_notes=None if not has_contradiction else "Có sự bất đồng giữa hồ sơ nhà máy và cơ quan thanh tra; kết luận ưu tiên cơ quan thanh tra.",
+            evidence_limits=[],
+            suggested_followups=["Ngừng sử dụng lô sản phẩm bị thu hồi ngay lập tức."] if has_recalled else [],
+            language="vi",
+            epistemic_status=epistemic_status,
+            calibrated_confidence=final_confidence,
+            hypothesis_comparison=hypotheses,
+            assumptions=["Dữ liệu truy xuất từ sổ cái bằng chứng là trung thực và nguyên vẹn."],
+            reasoning_summary=f"Đối chiếu {len(evidence)} nguồn bằng chứng độc lập, đánh giá thẩm quyền và thứ tự thời gian.",
+        )
+
+    def _build_final_text(
+        self,
+        candidate_answer: GroundedAnswer,
+        gate_result: VerificationResult,
+        published: bool,
+    ) -> str:
+        if not published:
+            reasons = "; ".join(f"{iss.issue_code}: {iss.description}" for iss in gate_result.issues)
+            return f"[POLICY_GATE_REJECTED] Không thể phát hành câu trả lời vì vi phạm chính sách xác thực: {reasons}"
+        return candidate_answer.summary

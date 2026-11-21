@@ -1,0 +1,289 @@
+"""Query Parameter Normalization Engine (Phase 17.2).
+
+Performs robust extraction, normalization, and disambiguation of product identifiers
+(lot numbers, barcodes, GTINs) and domain entity IDs from natural-language user queries
+in both English and Vietnamese.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Any, Dict, List, Optional, Set, Tuple
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class NormalizedQueryParams(BaseModel):
+    """Structured result of query parameter normalization."""
+    model_config = ConfigDict(extra="forbid")
+
+    lot: Optional[str] = Field(default=None, description="Primary resolved lot identifier.")
+    barcode: Optional[str] = Field(default=None, description="Primary resolved barcode identifier.")
+    substance_id: Optional[str] = Field(default=None, description="Chemical or substance identifier.")
+    station_id: Optional[str] = Field(default=None, description="Environmental monitoring station identifier.")
+    all_lots: List[str] = Field(default_factory=list, description="All valid lot identifiers extracted.")
+    all_barcodes: List[str] = Field(default_factory=list, description="All valid barcodes extracted.")
+    negated_lots: List[str] = Field(default_factory=list, description="Lot identifiers explicitly negated or excluded.")
+    negated_barcodes: List[str] = Field(default_factory=list, description="Barcodes explicitly negated or excluded.")
+    has_conflict: bool = Field(default=False, description="True if structured metadata conflicts with query extraction.")
+    conflict_details: List[Dict[str, Any]] = Field(default_factory=list, description="Explanations of detected metadata conflicts.")
+    is_ambiguous: bool = Field(default=False, description="True if query identifiers are ambiguous.")
+    ambiguity_reason: Optional[str] = Field(default=None, description="Explanation if query is ambiguous.")
+
+
+# Regex patterns for negative contexts in Vietnamese and English
+NEGATION_PREFIX_PATTERN = re.compile(
+    r"(?:"
+    r"(?:không\s+phải|chẳng\s+phải|đừng\s+kiểm\s+tra|loại\s+trừ|bỏ\s+qua|trừ|không\s+kiểm\s+tra)\s+"
+    r"|"
+    r"(?:not\s+(?:the\s+)?|do\s+not\s+check\s+|ignore\s+|exclude\s+|except\s+(?:for\s+)?|isn['’]t\s+)"
+    r")"
+    r"(?:lô|lot|mã\s+vạch|barcode|số\s+lô|batch)?[\s:#-]*"
+    r"['\"]?([A-Za-z0-9_-]{2,32})['\"]?",
+    re.IGNORECASE,
+)
+
+# Standalone canonical lot pattern: LOT-XXXX or LÔ-XXXX
+CANONICAL_STANDALONE_LOT = re.compile(
+    r"\b(LOT-[A-Za-z0-9_-]{2,32}|L[OÔ]-[A-Za-z0-9_-]{2,32})\b",
+    re.IGNORECASE,
+)
+
+# Barcode keywords in queries
+BARCODE_KEYWORDS_PATTERN = re.compile(
+    r"\b(?:mã\s+vạch|ma\s+vach|barcode|gtin|ean|upc)\b[\s:#-]*['\"]?(\d{8,14})['\"]?",
+    re.IGNORECASE,
+)
+
+# Standalone barcode pattern: 8, 12, 13, 14 digits with boundary
+STANDALONE_BARCODE_PATTERN = re.compile(
+    r"\b(\d{8}|\d{12}|\d{13}|\d{14})\b"
+)
+
+# Common words following "lô" / "lot" that are NOT identifiers
+COMMON_SKIP_WORDS = {
+    "kiểm", "tra", "hàng", "sản", "phẩm", "này", "đó", "của", "được", "nào",
+    "các", "mới", "cũ", "check", "inspect", "the", "a", "this", "that", "number", "no"
+}
+
+# False-positive / Unrelated text patterns to exclude
+EXCLUDED_PATTERNS = [
+    re.compile(r"\b(?:iso\s*\d{4,5}(?::\d{4})?)\b", re.IGNORECASE),          # ISO 9001:2015
+    re.compile(r"\b(?:qcvn\s*\d{2}[-0-9:/A-Z]+)\b", re.IGNORECASE),          # QCVN standards
+    re.compile(r"\b(?:\d{1,2}[/-]\d{1,2}[/-]\d{4})\b"),                       # Dates like 20/11/2026
+    re.compile(r"\b(?:\d{1,3}(?:\.\d{3})+(?:\s*(?:đ|vnd|dong)))\b", re.I),   # Currency like 150.000 đ
+    re.compile(r"\b(?:0\d{9,10})\b"),                                         # Vietnam phone numbers
+    re.compile(r"\b(?:nghị\s+định\s+\d+/\d+/[A-ZĐ-]+)\b", re.IGNORECASE),    # Legal decrees
+    re.compile(r"\b(?:thông\s+tư\s+\d+/\d+/[A-ZĐ-]+)\b", re.IGNORECASE),     # Circulars
+]
+
+
+def extract_negated_identifiers(query: str) -> Tuple[Set[str], Set[str]]:
+    """Extract identifiers that are explicitly negated or instructed to be ignored."""
+    neg_lots: Set[str] = set()
+    neg_barcodes: Set[str] = set()
+
+    for match in NEGATION_PREFIX_PATTERN.finditer(query):
+        raw_val = match.group(1).strip("'\"").strip()
+        if not raw_val:
+            continue
+        if raw_val.isdigit() and len(raw_val) in (8, 12, 13, 14):
+            neg_barcodes.add(raw_val)
+        else:
+            clean_lot = raw_val.upper()
+            if not clean_lot.startswith("LOT-") and not clean_lot.startswith("LÔ-"):
+                clean_lot = f"LOT-{clean_lot.lstrip('-')}"
+            neg_lots.add(clean_lot)
+
+    return neg_lots, neg_barcodes
+
+
+def is_unrelated_or_excluded(token: str, query: str) -> bool:
+    """Check if token matches common false-positive patterns."""
+    t_clean = token.strip().lower()
+    # Pure numbers that look like dates or years
+    if t_clean.isdigit() and len(t_clean) == 4 and 1900 <= int(t_clean) <= 2099:
+        return True
+    
+    # Phone numbers
+    if t_clean.isdigit() and (len(t_clean) in (10, 11) and t_clean.startswith("0")):
+        return True
+
+    # Check query substrings around token
+    for pat in EXCLUDED_PATTERNS:
+        m = pat.search(token) or pat.search(query)
+        if m and token in m.group(0):
+            return True
+
+    return False
+
+
+def extract_lots_from_text(query: str, neg_lots: Set[str]) -> List[str]:
+    """Carefully extract valid lot identifiers avoiding sub-string and grammar collisions."""
+    extracted: List[str] = []
+
+    # 1. Canonical standalone lots: LOT-XXXX
+    for m in CANONICAL_STANDALONE_LOT.finditer(query):
+        val = m.group(1).strip().upper()
+        if val not in neg_lots and not is_unrelated_or_excluded(val, query):
+            if val not in extracted:
+                extracted.append(val)
+
+    # 2. Keyword-prefixed lots: "số lô X", "lô Y", "batch Z"
+    # Match keyword followed by tokens
+    kw_regex = re.compile(
+        r"\b(?:số\s+lô|so\s+lo|lô|lo|batch\s+no|batch|lot\s+no|lot\s+number)\b"
+        r"(?:[\s:#-]+(?:hàng|kiểm\s+tra|sản\s+phẩm|number|no))?"
+        r"[\s:#-]*"
+        r"['\"]?([A-Za-z0-9_-]{2,32})['\"]?",
+        re.IGNORECASE,
+    )
+    for m in kw_regex.finditer(query):
+        token = m.group(1).strip()
+        t_lower = token.lower()
+        if t_lower in COMMON_SKIP_WORDS:
+            continue
+        # Avoid barcodes
+        if token.isdigit() and len(token) in (8, 12, 13, 14):
+            continue
+        if is_unrelated_or_excluded(token, query):
+            continue
+
+        clean_lot = token.upper()
+        if not clean_lot.startswith("LOT-") and not clean_lot.startswith("LÔ-"):
+            clean_lot = f"LOT-{clean_lot.lstrip('-')}"
+
+        if clean_lot not in neg_lots and clean_lot not in extracted:
+            extracted.append(clean_lot)
+
+    return extracted
+
+
+def normalize_query_parameters(
+    query: str,
+    metadata: Optional[Dict[str, Any]] = None,
+) -> NormalizedQueryParams:
+    """Analyze query and metadata, extract valid identifiers, and resolve conflicts."""
+    meta = dict(metadata or {})
+    q_text = query.strip()
+
+    # Step 1: Detect Negations
+    neg_lots, neg_barcodes = extract_negated_identifiers(q_text)
+
+    # Step 2: Extract Barcodes
+    extracted_barcodes: List[str] = []
+    for m in BARCODE_KEYWORDS_PATTERN.finditer(q_text):
+        val = m.group(1).strip()
+        if val not in neg_barcodes and not is_unrelated_or_excluded(val, q_text):
+            if val not in extracted_barcodes:
+                extracted_barcodes.append(val)
+
+    for m in STANDALONE_BARCODE_PATTERN.finditer(q_text):
+        val = m.group(1).strip()
+        if val not in extracted_barcodes and val not in neg_barcodes and not is_unrelated_or_excluded(val, q_text):
+            extracted_barcodes.append(val)
+
+    # Step 3: Extract Lots
+    extracted_lots = extract_lots_from_text(q_text, neg_lots)
+
+    # Step 4: Extract Domain Entities
+    station_id = meta.get("station_id") or meta.get("station")
+    if not station_id:
+        m_st = re.search(r"\b(STATION-[A-Za-z0-9_-]+|TRAM-[A-Za-z0-9_-]+|TRẠM-[A-Za-z0-9_-]+)\b", q_text, re.I)
+        if m_st:
+            station_id = m_st.group(1).upper()
+
+    substance_id = meta.get("substance_id") or meta.get("cas") or meta.get("chemical_name")
+    if not substance_id:
+        m_sub = re.search(r"\b(sub_[a-z0-9_-]+|cas[\s:#-]*\d{2,7}-\d{2}-\d)\b", q_text, re.I)
+        if m_sub:
+            substance_id = m_sub.group(1).lower()
+
+    # Step 5: Metadata Reconciliation & Conflict Detection
+    conflicts: List[Dict[str, Any]] = []
+    has_conflict = False
+
+    meta_lot: Optional[str] = None
+    if meta.get("lot"):
+        meta_lot = str(meta["lot"]).strip()
+    elif meta.get("lot_or_barcode"):
+        val_str = str(meta["lot_or_barcode"]).strip()
+        if not val_str.isdigit() or len(val_str) not in (8, 12, 13, 14):
+            meta_lot = val_str
+
+    meta_barcode: Optional[str] = None
+    if meta.get("barcode"):
+        meta_barcode = str(meta["barcode"]).strip()
+    elif meta.get("lot_or_barcode"):
+        val_str = str(meta["lot_or_barcode"]).strip()
+        if val_str.isdigit() and len(val_str) in (8, 12, 13, 14):
+            meta_barcode = val_str
+
+    resolved_lot: Optional[str] = None
+    resolved_barcode: Optional[str] = None
+
+    # Lot Resolution
+    if meta_lot:
+        clean_meta_lot = meta_lot.upper()
+        if not clean_meta_lot.startswith("LOT-") and not clean_meta_lot.startswith("LÔ-"):
+            clean_meta_lot = f"LOT-{clean_meta_lot.lstrip('-')}"
+        resolved_lot = clean_meta_lot
+        if clean_meta_lot not in extracted_lots:
+            extracted_lots.insert(0, clean_meta_lot)
+
+        # Conflict check: metadata specifies Lot X, but query extracted Lot Y
+        conflicting_query_lots = [l for l in extracted_lots if l != clean_meta_lot and l not in neg_lots]
+        if conflicting_query_lots:
+            has_conflict = True
+            conflicts.append({
+                "field": "lot",
+                "metadata_value": clean_meta_lot,
+                "query_extracted": conflicting_query_lots,
+                "message": f"Conflict detected: Metadata lot '{clean_meta_lot}' differs from query lot(s) {conflicting_query_lots}.",
+            })
+    elif extracted_lots:
+        resolved_lot = extracted_lots[0]
+
+    # Barcode Resolution
+    if meta_barcode:
+        clean_meta_barcode = meta_barcode
+        resolved_barcode = clean_meta_barcode
+        if clean_meta_barcode not in extracted_barcodes:
+            extracted_barcodes.insert(0, clean_meta_barcode)
+
+        conflicting_query_barcodes = [b for b in extracted_barcodes if b != clean_meta_barcode and b not in neg_barcodes]
+        if conflicting_query_barcodes:
+            has_conflict = True
+            conflicts.append({
+                "field": "barcode",
+                "metadata_value": clean_meta_barcode,
+                "query_extracted": conflicting_query_barcodes,
+                "message": f"Conflict detected: Metadata barcode '{clean_meta_barcode}' differs from query barcode(s) {conflicting_query_barcodes}.",
+            })
+    elif extracted_barcodes:
+        resolved_barcode = extracted_barcodes[0]
+
+    # Ambiguity check
+    is_ambiguous = False
+    ambiguity_reason = None
+    if len(extracted_lots) > 2:
+        is_ambiguous = True
+        ambiguity_reason = f"Multiple distinct lots found ({extracted_lots}); clarification recommended."
+    elif not resolved_lot and not resolved_barcode and not substance_id and not station_id:
+        if len(q_text) > 20 and any(w in q_text.lower() for w in ["thu hồi", "recall", "sản phẩm", "kiểm tra", "an toàn"]):
+            is_ambiguous = True
+            ambiguity_reason = "Product safety query lacks any verifiable lot code, barcode, or entity identifier."
+
+    return NormalizedQueryParams(
+        lot=resolved_lot,
+        barcode=resolved_barcode,
+        substance_id=substance_id,
+        station_id=station_id,
+        all_lots=extracted_lots,
+        all_barcodes=extracted_barcodes,
+        negated_lots=list(neg_lots),
+        negated_barcodes=list(neg_barcodes),
+        has_conflict=has_conflict,
+        conflict_details=conflicts,
+        is_ambiguous=is_ambiguous,
+        ambiguity_reason=ambiguity_reason,
+    )

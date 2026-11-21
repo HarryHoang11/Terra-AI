@@ -62,3 +62,20 @@ def test_audit_event_immutability_and_hashing():
     assert len(entry.payload_sha256) == 64  # SHA-256 hex string
     assert len(logger.log_sink) == 1
 
+
+
+def test_audit_hash_chain_tamper_detection():
+    """Verify that altering or deleting an audit log entry breaks the hash chain."""
+    logger = PrivacyAuditLogger()
+    e1 = logger.record_event("req-1", "router", "Query 1 about recycling")
+    e2 = logger.record_event("req-2", "vision", "Tag inspection on shirt")
+    e3 = logger.record_event("req-3", "verifier", "Audit completed")
+
+    # Chain is intact
+    assert logger.verify_chain_integrity() is True
+    assert e2.prev_hash == e1.payload_sha256
+    assert e3.prev_hash == e2.payload_sha256
+
+    # Tamper with entry 2 sanitized text
+    e2.sanitized_text = "TAMPERED TEXT BY ADVERSARY"
+    assert logger.verify_chain_integrity() is False

@@ -1,0 +1,112 @@
+{
+  "metric_evaluation": {
+    "total_samples": 150,
+    "expected_calibration_error_ece": 0.2397,
+    "brier_score": 0.0815,
+    "log_loss": 1.3865,
+    "reliability_diagram_bins": [
+      {
+        "bin_range": "[0.0, 0.1]",
+        "count": 5,
+        "mean_confidence": 0.0,
+        "mean_accuracy": 1.0,
+        "calibration_gap": 1.0
+      },
+      {
+        "bin_range": "[0.1, 0.2]",
+        "count": 0,
+        "mean_confidence": 0.0,
+        "mean_accuracy": 0.0,
+        "calibration_gap": 0.0
+      },
+      {
+        "bin_range": "[0.2, 0.3]",
+        "count": 0,
+        "mean_confidence": 0.0,
+        "mean_accuracy": 0.0,
+        "calibration_gap": 0.0
+      },
+      {
+        "bin_range": "[0.3, 0.4]",
+        "count": 0,
+        "mean_confidence": 0.0,
+        "mean_accuracy": 0.0,
+        "calibration_gap": 0.0
+      },
+      {
+        "bin_range": "[0.4, 0.5]",
+        "count": 0,
+        "mean_confidence": 0.0,
+        "mean_accuracy": 0.0,
+        "calibration_gap": 0.0
+      },
+      {
+        "bin_range": "[0.5, 0.6]",
+        "count": 0,
+        "mean_confidence": 0.0,
+        "mean_accuracy": 0.0,
+        "calibration_gap": 0.0
+      },
+      {
+        "bin_range": "[0.6, 0.7]",
+        "count": 0,
+        "mean_confidence": 0.0,
+        "mean_accuracy": 0.0,
+        "calibration_gap": 0.0
+      },
+      {
+        "bin_range": "[0.7, 0.8]",
+        "count": 105,
+        "mean_confidence": 0.75,
+        "mean_accuracy": 1.0,
+        "calibration_gap": 0.25
+      },
+      {
+        "bin_range": "[0.8, 0.9]",
+        "count": 15,
+        "mean_confidence": 0.82,
+        "mean_accuracy": 1.0,
+        "calibration_gap": 0.18
+      },
+      {
+        "bin_range": "[0.9, 1.0]",
+        "count": 25,
+        "mean_confidence": 0.92,
+        "mean_accuracy": 1.0,
+        "calibration_gap": 0.08
+      }
+    ]
+  },
+  "holdout_evaluation": {
+    "independent_holdout_set_present": false,
+    "status": "PARTIALLY_VERIFIED",
+    "reason": "No independent held-out validation set exists. Evaluation was performed entirely on the same 150 synthetic cases used to design the rules."
+  },
+  "formula_implementation_verification": {
+    "linear_factors_implemented": {
+      "coverage_weight_0_35": true,
+      "authority_weight_0_25": true,
+      "relevance_weight_0_20": true,
+      "agreement_weight_0_20": true
+    },
+    "claimed_penalties_in_report_07": {
+      "contradiction_penalty_minus_0_30": false,
+      "missing_field_penalty_minus_0_15": false,
+      "status": "FAILED",
+      "finding": "Report 07 claimed explicit subtraction penalties (-0.30, -0.15). Actual code implements only a damped agreement_score (0.75 instead of 1.0, yielding a 0.05 delta)."
+    },
+    "claimed_bounds_in_report_07": {
+      "unknown_bounded_at_0_20": false,
+      "contradicted_bounded_at_0_45": false,
+      "policy_gate_reject_bounded_at_0_50": false,
+      "status": "FAILED",
+      "finding": "Report 07 claimed epistemic caps (<= 0.20 for UNKNOWN, <= 0.45 for CONTRADICTED, <= 0.50 for gate rejection). In actual code, UNKNOWN is hardcoded to 0.90, CONTRADICTED produces 0.95, and gate rejection does not alter candidate_answer confidence."
+    },
+    "temporal_and_jurisdiction_evaluation": {
+      "evaluates_effective_dates": false,
+      "evaluates_jurisdiction": false,
+      "status": "FAILED",
+      "finding": "Hypothesis evaluation uses hardcoded string dictionaries without comparing published_at or effective dates between records."
+    }
+  }
+}

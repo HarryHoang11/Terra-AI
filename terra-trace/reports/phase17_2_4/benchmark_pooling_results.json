@@ -1,0 +1,132 @@
+{
+  "iterations": 100,
+  "connections": {
+    "initial": 1,
+    "during_pooled": 4,
+    "after_close": 1
+  },
+  "connection_acquisition": {
+    "direct": {
+      "stats": {
+        "mean": 95.871,
+        "std": 45.66,
+        "p50": 72.343,
+        "p95": 185.805,
+        "p99": 189.657,
+        "min": 63.287,
+        "max": 189.657
+      },
+      "errors": 0
+    },
+    "pooled": {
+      "stats": {
+        "mean": 0.855,
+        "std": 8.476,
+        "p50": 0.007,
+        "p95": 0.009,
+        "p99": 84.769,
+        "min": 0.007,
+        "max": 84.769
+      },
+      "errors": 0
+    },
+    "speedup_mean": 112.13,
+    "speedup_p95": 20645.0
+  },
+  "raw_sql_select1": {
+    "direct": {
+      "stats": {
+        "mean": 85.337,
+        "std": 39.546,
+        "p50": 67.74,
+        "p95": 176.948,
+        "p99": 200.545,
+        "min": 63.363,
+        "max": 200.545
+      },
+      "errors": 0
+    },
+    "pooled": {
+      "stats": {
+        "mean": 0.336,
+        "std": 0.082,
+        "p50": 0.304,
+        "p95": 0.508,
+        "p99": 0.625,
+        "min": 0.261,
+        "max": 0.625
+      },
+      "errors": 0
+    },
+    "speedup_mean": 253.98,
+    "speedup_p95": 348.32
+  },
+  "vector_search_1536dim": {
+    "direct": {
+      "stats": {
+        "mean": 100.697,
+        "std": 39.745,
+        "p50": 83.223,
+        "p95": 195.402,
+        "p99": 232.292,
+        "min": 78.006,
+        "max": 232.292
+      },
+      "errors": 0
+    },
+    "pooled": {
+      "stats": {
+        "mean": 5.383,
+        "std": 1.473,
+        "p50": 5.017,
+        "p95": 9.469,
+        "p99": 14.324,
+        "min": 4.455,
+        "max": 14.324
+      },
+      "errors": 0
+    },
+    "speedup_mean": 18.71,
+    "speedup_p95": 20.64
+  },
+  "result_mapping": {
+    "iterations": 1000,
+    "stats": {
+      "mean": 0.01,
+      "std": 0.006,
+      "p50": 0.009,
+      "p95": 0.013,
+      "p99": 0.022,
+      "min": 0.008,
+      "max": 0.117
+    }
+  },
+  "end_to_end_find_by_id": {
+    "direct": {
+      "stats": {
+        "mean": 103.344,
+        "std": 44.771,
+        "p50": 80.622,
+        "p95": 193.539,
+        "p99": 227.202,
+        "min": 72.695,
+        "max": 227.202
+      },
+      "errors": 0
+    },
+    "pooled": {
+      "stats": {
+        "mean": 1.043,
+        "std": 0.279,
+        "p50": 0.965,
+        "p95": 1.643,
+        "p99": 2.727,
+        "min": 0.832,
+        "max": 2.727
+      },
+      "errors": 0
+    },
+    "speedup_mean": 99.08,
+    "speedup_p95": 117.8
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "dataset_path": "D:\\Terra_ai\\terra-trace\\tests\\fixtures\\images",
+  "evaluation_state": "NO_IMAGES",
+  "total_images_found": 0,
+  "evaluated_samples_count": 0,
+  "is_blocked": true,
+  "block_reason": "BLOCKED: No physical image assets (.jpg, .jpeg, .png, .webp, .tiff) found in repository. Real vision pipeline evaluation requires image files.",
+  "character_error_rate": null,
+  "word_error_rate": null,
+  "corpus_character_error_rate": null,
+  "corpus_word_error_rate": null,
+  "barcode_decode_rate": null,
+  "lot_decode_rate": null,
+  "engine_name": "TesseractOCREngine",
+  "engine_version": "tesseract v5.4.0.20240606",
+  "ocr_config": {
+    "timeout_seconds": 10.0,
+    "tessdata_dir": "C:\\Users\\Admin\\AppData\\Local\\tessdata",
+    "tesseract_cmd": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe"
+  },
+  "evaluation_timestamp": "2026-10-29T11:17:01.058042+00:00",
+  "total_processing_time_ms": 11.925900000278489,
+  "is_ground_truth_baseline": false,
+  "tested_files": [],
+  "is_synthetic_dataset": false,
+  "per_sample_results": [],
+  "invalid_samples": [],
+  "missing_samples": [],
+  "excluded_samples": [],
+  "ocr_errors": [],
+  "duplicate_samples": [],
+  "unreferenced_samples": []
+}

@@ -1,0 +1,74 @@
+{
+  "$schema_description": "Terra AI Physical Packaging Label Ground-Truth Annotation Template (Phase 8.2)",
+  "instructions": [
+    "1. Save original, uncompressed camera photographs in tests/fixtures/images/ or ingestion drop-folder.",
+    "2. Transcribe text exactly as printed on packaging using UTF-8 Unicode NFC.",
+    "3. Never guess ambiguous characters (e.g. 0 vs O, 1 vs I, 8 vs B); transcribe observed glyph and flag has_character_ambiguities.",
+    "4. Do NOT include personal identifiable information (PII) such as personal phone numbers, emails, citizen IDs, or individual names.",
+    "5. Use 'benchmark' split exclusively for the final immutable evaluation set; use 'train' or 'validation' for model development."
+  ],
+  "sample_manifest_entry_template": {
+    "image_file": "sample_category_NN_descriptor.jpg",
+    "ground_truth_text": "TÊN THƯƠNG HIỆU\nTên sản phẩm: Sản phẩm mẫu\nLô SX: LOT-2026-001\nNSX: 2026-01-01\nHSD: 2028-01-01\nMã vạch: 8935012345010\nThành phần: Thành phần hoạt chất chính",
+    "ground_truth_lot": "LOT-2026-001",
+    "ground_truth_barcode": "8935012345010",
+    "category": "carton",
+    "language": "vi",
+    "is_synthetic": false,
+    "license": "In-house Photography / Fair Use Physical Packaging Benchmark",
+    "quality_status": "benchmark_ready",
+    "exclude_from_scoring": false
+  },
+  "ingestion_package_template": {
+    "metadata": {
+      "sample_id": "PKG-2026-0001",
+      "batch_id": "CAMPAIGN-2026-VN-Q1",
+      "device_info": "Studio Camera / 50mm Prime Lens (No personal serial numbers)",
+      "lighting_condition": "diffuse_indoor_softbox",
+      "angle_degrees": 0.0,
+      "split": "benchmark",
+      "category": "carton",
+      "quality_flags": ["clear"],
+      "source_provenance": "Commercial retail supermarket acquisition (Vietnam)",
+      "consent_and_rights": "Commercial packaging publicly distributed; no private personal data.",
+      "retention_policy": "Retained indefinitely for deterministic QA benchmarking."
+    },
+    "ground_truth": {
+      "product_name": "Tên sản phẩm mẫu",
+      "brand": "Thương hiệu mẫu",
+      "lot_number": "LOT-2026-001",
+      "barcode": "8935012345010",
+      "expiration_date": "2028-01-01",
+      "manufacture_date": "2026-01-01",
+      "ingredients_summary": "Thành phần mẫu",
+      "full_transcription": "TÊN THƯƠNG HIỆU\nTên sản phẩm: Tên sản phẩm mẫu\nLô SX: LOT-2026-001\nNSX: 2026-01-01\nHSD: 2028-01-01\nMã vạch: 8935012345010",
+      "has_character_ambiguities": false,
+      "ambiguity_notes": []
+    }
+  },
+  "allowed_categories": [
+    "carton",
+    "curved_bottle",
+    "reflective_foil",
+    "blister_pack",
+    "sachet",
+    "tin_can",
+    "general_label"
+  ],
+  "allowed_quality_flags": [
+    "clear",
+    "blurred",
+    "glare",
+    "rotated",
+    "unreadable",
+    "damaged",
+    "low_resolution"
+  ],
+  "allowed_splits": [
+    "train",
+    "validation",
+    "test",
+    "benchmark"
+  ]
+}
+

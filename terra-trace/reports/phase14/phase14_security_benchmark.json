@@ -1,0 +1,43 @@
+{
+  "benchmark_timestamp": "2026-11-17T21:58:00Z",
+  "phase": "Phase 14: Production Security, Cloud KMS/HSM & Independent Validation",
+  "environment": {
+    "os": "Windows 11 (AMD64)",
+    "python_version": "3.14.8",
+    "cryptography_version": "50.0.2",
+    "boto3_version": "1.44.4",
+    "hvac_version": "2.4.0",
+    "cipher": "AES-256-GCM",
+    "aad_hash": "SHA-256 (Canonical JSON)",
+    "iterations": 1000
+  },
+  "performance_metrics": {
+    "encryption_latency_with_iam_ms": 0.05,
+    "decryption_latency_with_iam_ms": 0.0326,
+    "combined_roundtrip_latency_ms": 0.0826,
+    "dek_rewrap_latency_ms": 0.0346,
+    "dek_rewrap_throughput_ops_sec": 28881.28,
+    "aad_hashing_latency_ms": 0.00564
+  },
+  "disaster_recovery_metrics": {
+    "measured_rpo_hours": 0.0,
+    "measured_rto_seconds": 0.079,
+    "target_cold_rto_minutes": 5.0,
+    "target_rpo_minutes": 15.0,
+    "backup_duration_ms": 2.35,
+    "restore_duration_ms": 79.05,
+    "records_evaluated": 200,
+    "all_keys_intact_success_rate": 1.0,
+    "unrecoverable_purged_keys_handled_safe": 100
+  },
+  "security_invariants": {
+    "nonce_length_bits": 96,
+    "nonce_collision_bound": "P < 2^-96 per DEK",
+    "key_length_bits": 256,
+    "tag_length_bits": 128,
+    "tenant_binding_enforced": true,
+    "zero_trust_iam_enforced": true,
+    "zeroization_enforced": true,
+    "cloud_kms_adapters_implemented": true
+  }
+}

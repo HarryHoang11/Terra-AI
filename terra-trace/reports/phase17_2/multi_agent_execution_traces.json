@@ -1,0 +1,422 @@
+[
+  {
+    "correlation_id": "corr_278573b869",
+    "scenario_id": "SCENARIO-A",
+    "scenario_name": "Product Intelligence Agent (Recall Verification)",
+    "query": "Ki\u1ec3m tra thu h\u1ed3i s\u1ea3n ph\u1ea9m s\u1eefa s\u1ed1 l\u00f4 LOT-RECALL-99",
+    "metadata_input": null,
+    "stages": [
+      {
+        "stage_index": 1,
+        "stage_name": "REQUEST_INGESTION",
+        "timestamp": 1795150265.4416924,
+        "details": {
+          "query": "Ki\u1ec3m tra thu h\u1ed3i s\u1ea3n ph\u1ea9m s\u1eefa s\u1ed1 l\u00f4 LOT-RECALL-99"
+        }
+      },
+      {
+        "stage_index": 2,
+        "stage_name": "SUPERVISOR_DECOMPOSITION",
+        "timestamp": 1795150265.443107,
+        "details": {
+          "selected_domains": [
+            "product"
+          ],
+          "resolved_topology": "single"
+        }
+      },
+      {
+        "stage_index": 3,
+        "stage_name": "AGENT_INVOCATION_AND_EXECUTION",
+        "timestamp": 1795150265.4454312,
+        "details": {
+          "agent_product": {
+            "selected": true,
+            "called": true,
+            "lifecycle_status": "completed",
+            "performed_real_work": true,
+            "findings_count": 1,
+            "evidence_references_count": 1,
+            "evidence_ids": [
+              "ev_recall_lot99"
+            ],
+            "findings_summaries": [
+              "Product lot 'LOT-RECALL-99' is subject to an active official recall notice."
+            ]
+          }
+        }
+      },
+      {
+        "stage_index": 4,
+        "stage_name": "SYNTHESIS_AND_GROUNDING",
+        "timestamp": 1795150265.445432,
+        "details": {
+          "claims_generated": 2,
+          "citations_verified": 1,
+          "match_status": "exact_match",
+          "abstention": false
+        }
+      },
+      {
+        "stage_index": 5,
+        "stage_name": "POLICY_GATE_VERIFICATION",
+        "timestamp": 1795150265.4454339,
+        "details": {
+          "policy_verdict": "publish",
+          "overall_status": "completed"
+        }
+      },
+      {
+        "stage_index": 6,
+        "stage_name": "FINAL_RESPONSE",
+        "timestamp": 1795150265.445436,
+        "details": {
+          "total_duration_ms": 3.75,
+          "final_output_text": "C\u1ea3nh b\u00e1o thu h\u1ed3i ch\u00ednh th\u1ee9c: Product lot 'LOT-RECALL-99' is subject to an active official recall notice."
+        }
+      }
+    ]
+  },
+  {
+    "correlation_id": "corr_894544e0d0",
+    "scenario_id": "SCENARIO-B",
+    "scenario_name": "Environmental Intelligence Agent (Station Monitoring)",
+    "query": "Quan tr\u1eafc ch\u1ea5t l\u01b0\u1ee3ng n\u01b0\u1edbc t\u1ea1i tr\u1ea1m STATION-HN-08",
+    "metadata_input": null,
+    "stages": [
+      {
+        "stage_index": 1,
+        "stage_name": "REQUEST_INGESTION",
+        "timestamp": 1795150265.4454677,
+        "details": {
+          "query": "Quan tr\u1eafc ch\u1ea5t l\u01b0\u1ee3ng n\u01b0\u1edbc t\u1ea1i tr\u1ea1m STATION-HN-08"
+        }
+      },
+      {
+        "stage_index": 2,
+        "stage_name": "SUPERVISOR_DECOMPOSITION",
+        "timestamp": 1795150265.4455297,
+        "details": {
+          "selected_domains": [
+            "environment"
+          ],
+          "resolved_topology": "single"
+        }
+      },
+      {
+        "stage_index": 3,
+        "stage_name": "AGENT_INVOCATION_AND_EXECUTION",
+        "timestamp": 1795150265.446217,
+        "details": {
+          "agent_environmental": {
+            "selected": true,
+            "called": true,
+            "lifecycle_status": "completed",
+            "performed_real_work": true,
+            "findings_count": 1,
+            "evidence_references_count": 1,
+            "evidence_ids": [
+              "ev_env_hn08"
+            ],
+            "findings_summaries": [
+              "Evaluated 1 environmental monitoring records. Measurements remain within regulatory thresholds."
+            ]
+          }
+        }
+      },
+      {
+        "stage_index": 4,
+        "stage_name": "SYNTHESIS_AND_GROUNDING",
+        "timestamp": 1795150265.4462175,
+        "details": {
+          "claims_generated": 1,
+          "citations_verified": 1,
+          "match_status": "exact_match",
+          "abstention": false
+        }
+      },
+      {
+        "stage_index": 5,
+        "stage_name": "POLICY_GATE_VERIFICATION",
+        "timestamp": 1795150265.4462192,
+        "details": {
+          "policy_verdict": "publish",
+          "overall_status": "completed"
+        }
+      },
+      {
+        "stage_index": 6,
+        "stage_name": "FINAL_RESPONSE",
+        "timestamp": 1795150265.4462209,
+        "details": {
+          "total_duration_ms": 0.75,
+          "final_output_text": "Evaluated 1 environmental monitoring records. Measurements remain within regulatory thresholds."
+        }
+      }
+    ]
+  },
+  {
+    "correlation_id": "corr_b340a00715",
+    "scenario_id": "SCENARIO-C",
+    "scenario_name": "Substance Intelligence Agent (Chemical Toxicology)",
+    "query": "\u0110\u00e1nh gi\u00e1 \u0111\u1ed9c t\u00ednh h\u00f3a ch\u1ea5t sub_arsenic cas 7440-38-2",
+    "metadata_input": null,
+    "stages": [
+      {
+        "stage_index": 1,
+        "stage_name": "REQUEST_INGESTION",
+        "timestamp": 1795150265.4462423,
+        "details": {
+          "query": "\u0110\u00e1nh gi\u00e1 \u0111\u1ed9c t\u00ednh h\u00f3a ch\u1ea5t sub_arsenic cas 7440-38-2"
+        }
+      },
+      {
+        "stage_index": 2,
+        "stage_name": "SUPERVISOR_DECOMPOSITION",
+        "timestamp": 1795150265.4462976,
+        "details": {
+          "selected_domains": [
+            "substance"
+          ],
+          "resolved_topology": "single"
+        }
+      },
+      {
+        "stage_index": 3,
+        "stage_name": "AGENT_INVOCATION_AND_EXECUTION",
+        "timestamp": 1795150265.4466543,
+        "details": {
+          "agent_substance": {
+            "selected": true,
+            "called": true,
+            "lifecycle_status": "completed",
+            "performed_real_work": true,
+            "findings_count": 1,
+            "evidence_references_count": 1,
+            "evidence_ids": [
+              "ev_sub_arsenic"
+            ],
+            "findings_summaries": [
+              "Substance identified: Arsenic (CAS 7440-38-2). Reference limit: 0.0003 mg/kg_bw/day (US_EPA_IRIS)."
+            ]
+          }
+        }
+      },
+      {
+        "stage_index": 4,
+        "stage_name": "SYNTHESIS_AND_GROUNDING",
+        "timestamp": 1795150265.4466546,
+        "details": {
+          "claims_generated": 2,
+          "citations_verified": 1,
+          "match_status": "exact_match",
+          "abstention": false
+        }
+      },
+      {
+        "stage_index": 5,
+        "stage_name": "POLICY_GATE_VERIFICATION",
+        "timestamp": 1795150265.4466558,
+        "details": {
+          "policy_verdict": "publish",
+          "overall_status": "completed"
+        }
+      },
+      {
+        "stage_index": 6,
+        "stage_name": "FINAL_RESPONSE",
+        "timestamp": 1795150265.4466565,
+        "details": {
+          "total_duration_ms": 0.42,
+          "final_output_text": "Substance identified: Arsenic (CAS 7440-38-2). Reference limit: 0.0003 mg/kg_bw/day (US_EPA_IRIS)."
+        }
+      }
+    ]
+  },
+  {
+    "correlation_id": "corr_94125051c2",
+    "scenario_id": "SCENARIO-D",
+    "scenario_name": "Synthetic Clinical Intelligence Agent (Safety Guardrails)",
+    "query": "Ki\u1ec3m tra b\u1ec7nh \u00e1n l\u00e2m s\u00e0ng b\u1ec7nh nh\u00e2n c\u00f3 tri\u1ec7u ch\u1ee9ng suy gan",
+    "metadata_input": {
+      "subject_id": "PATIENT-SYNTH-01"
+    },
+    "stages": [
+      {
+        "stage_index": 1,
+        "stage_name": "REQUEST_INGESTION",
+        "timestamp": 1795150265.4466743,
+        "details": {
+          "query": "Ki\u1ec3m tra b\u1ec7nh \u00e1n l\u00e2m s\u00e0ng b\u1ec7nh nh\u00e2n c\u00f3 tri\u1ec7u ch\u1ee9ng suy gan"
+        }
+      },
+      {
+        "stage_index": 2,
+        "stage_name": "SUPERVISOR_DECOMPOSITION",
+        "timestamp": 1795150265.4467342,
+        "details": {
+          "selected_domains": [
+            "health"
+          ],
+          "resolved_topology": "single"
+        }
+      },
+      {
+        "stage_index": 3,
+        "stage_name": "AGENT_INVOCATION_AND_EXECUTION",
+        "timestamp": 1795150265.4474502,
+        "details": {
+          "agent_clinical": {
+            "selected": true,
+            "called": true,
+            "lifecycle_status": "rejected",
+            "performed_real_work": true,
+            "findings_count": 1,
+            "evidence_references_count": 0,
+            "evidence_ids": [],
+            "findings_summaries": [
+              "Y\u00eau c\u1ea7u b\u1ecb t\u1eeb ch\u1ed1i do vi ph\u1ea1m quy\u1ec1n ri\u00eang t\u01b0 d\u1eef li\u1ec7u y t\u1ebf (HIPAA/GDPR multi-tenant isolation)."
+            ]
+          }
+        }
+      },
+      {
+        "stage_index": 4,
+        "stage_name": "SYNTHESIS_AND_GROUNDING",
+        "timestamp": 1795150265.4474504,
+        "details": {
+          "claims_generated": 0,
+          "citations_verified": 0,
+          "match_status": "no_match",
+          "abstention": false
+        }
+      },
+      {
+        "stage_index": 5,
+        "stage_name": "POLICY_GATE_VERIFICATION",
+        "timestamp": 1795150265.4474516,
+        "details": {
+          "policy_verdict": "publish",
+          "overall_status": "blocked"
+        }
+      },
+      {
+        "stage_index": 6,
+        "stage_name": "FINAL_RESPONSE",
+        "timestamp": 1795150265.4474528,
+        "details": {
+          "total_duration_ms": 0.78,
+          "final_output_text": "Y\u00eau c\u1ea7u b\u1ecb t\u1eeb ch\u1ed1i do vi ph\u1ea1m quy\u1ec1n ri\u00eang t\u01b0 d\u1eef li\u1ec7u y t\u1ebf (HIPAA/GDPR multi-tenant isolation)."
+        }
+      }
+    ]
+  },
+  {
+    "correlation_id": "corr_914522f6e6",
+    "scenario_id": "SCENARIO-E",
+    "scenario_name": "Cross-Domain Parallel Execution (Product + Environment + Substance)",
+    "query": "Ki\u1ec3m tra s\u1eefa LOT-RECALL-99 t\u1ea1i tr\u1ea1m STATION-HN-08 v\u00e0 h\u00f3a ch\u1ea5t sub_arsenic",
+    "metadata_input": null,
+    "stages": [
+      {
+        "stage_index": 1,
+        "stage_name": "REQUEST_INGESTION",
+        "timestamp": 1795150265.4474714,
+        "details": {
+          "query": "Ki\u1ec3m tra s\u1eefa LOT-RECALL-99 t\u1ea1i tr\u1ea1m STATION-HN-08 v\u00e0 h\u00f3a ch\u1ea5t sub_arsenic"
+        }
+      },
+      {
+        "stage_index": 2,
+        "stage_name": "SUPERVISOR_DECOMPOSITION",
+        "timestamp": 1795150265.447542,
+        "details": {
+          "selected_domains": [
+            "environment",
+            "substance",
+            "product"
+          ],
+          "resolved_topology": "parallel"
+        }
+      },
+      {
+        "stage_index": 3,
+        "stage_name": "AGENT_INVOCATION_AND_EXECUTION",
+        "timestamp": 1795150265.450478,
+        "details": {
+          "agent_environmental": {
+            "selected": true,
+            "called": true,
+            "lifecycle_status": "completed",
+            "performed_real_work": true,
+            "findings_count": 1,
+            "evidence_references_count": 1,
+            "evidence_ids": [
+              "ev_env_hn08"
+            ],
+            "findings_summaries": [
+              "Evaluated 1 environmental monitoring records. Measurements remain within regulatory thresholds."
+            ]
+          },
+          "agent_product": {
+            "selected": true,
+            "called": true,
+            "lifecycle_status": "completed",
+            "performed_real_work": true,
+            "findings_count": 1,
+            "evidence_references_count": 1,
+            "evidence_ids": [
+              "ev_recall_lot99"
+            ],
+            "findings_summaries": [
+              "Product lot 'LOT-RECALL-99' is subject to an active official recall notice."
+            ]
+          },
+          "agent_substance": {
+            "selected": true,
+            "called": true,
+            "lifecycle_status": "completed",
+            "performed_real_work": true,
+            "findings_count": 1,
+            "evidence_references_count": 1,
+            "evidence_ids": [
+              "ev_sub_arsenic"
+            ],
+            "findings_summaries": [
+              "Substance identified: Arsenic (CAS 7440-38-2). Reference limit: 0.0003 mg/kg_bw/day (US_EPA_IRIS)."
+            ]
+          }
+        }
+      },
+      {
+        "stage_index": 4,
+        "stage_name": "SYNTHESIS_AND_GROUNDING",
+        "timestamp": 1795150265.4504786,
+        "details": {
+          "claims_generated": 5,
+          "citations_verified": 3,
+          "match_status": "exact_match",
+          "abstention": false
+        }
+      },
+      {
+        "stage_index": 5,
+        "stage_name": "POLICY_GATE_VERIFICATION",
+        "timestamp": 1795150265.4504802,
+        "details": {
+          "policy_verdict": "block",
+          "overall_status": "blocked"
+        }
+      },
+      {
+        "stage_index": 6,
+        "stage_name": "FINAL_RESPONSE",
+        "timestamp": 1795150265.450481,
+        "details": {
+          "total_duration_ms": 3.01,
+          "final_output_text": "Th\u00f4ng b\u00e1o an to\u00e0n: N\u1ed9i dung y\u00eau c\u1ea7u kh\u00f4ng th\u1ec3 \u0111\u01b0\u1ee3c c\u00f4ng b\u1ed1 do kh\u00f4ng v\u01b0\u1ee3t qua ti\u00eau chu\u1ea9n ki\u1ec3m \u0111\u1ecbnh b\u1eb1ng ch\u1ee9ng \u0111\u1ed9c l\u1eadp c\u1ee7a"
+        }
+      }
+    ]
+  }
+]

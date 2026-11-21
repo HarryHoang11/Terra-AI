@@ -1,0 +1,48 @@
+{
+  "execution_timestamp": "2026-11-07T09:15:48.074494+00:00",
+  "git_head": "363e99b27102d5a142a8241d2dc8033d59778b60",
+  "git_branch": "master",
+  "environment": {
+    "os": "Windows x64",
+    "python": "3.14.8",
+    "postgresql": "PostgreSQL 18.6 on x86_64-windows",
+    "pgvector": "0.8.6",
+    "pytest": "9.1.1",
+    "pydantic": "2.14.1"
+  },
+  "security_and_privacy_evaluation": {
+    "cross_domain_health_isolation": {
+      "status": "VERIFIED",
+      "rules": [
+        "Unauthenticated access to RESTRICTED_HEALTH_PII is strictly blocked fail-closed.",
+        "Cross-tenant access (user A accessing user B's records) is strictly rejected.",
+        "System auditor and privacy officer roles are audited."
+      ],
+      "test_evidence": "test_cross_tenant_health_retrieval_isolation PASSED (0 unauthorized leaks observed in benchmark)"
+    },
+    "field_level_encryptor": {
+      "status": "NOT_PRODUCTION_READY",
+      "algorithm": "HKDF-HMAC-SHA256-STREAM (In-Memory)",
+      "key_management": "EPHEMERAL_TEST_KEY_ONLY",
+      "audit_finding": "Lacks integration with enterprise Key Management Service (AWS KMS, HashiCorp Vault, Azure Key Vault). Encryption keys cannot be rotated persistently. Real patient health records remain strictly blocked until production KMS integration is deployed.",
+      "tamper_detection": "VERIFIED (HMAC-SHA256 tag verification fails closed on ciphertext mutation)",
+      "production_readiness": false
+    },
+    "clinical_safety_and_anti_diagnosis": {
+      "status": "VERIFIED",
+      "disclaimer_enforced": true,
+      "vietnamese_disclaimer": "THÔNG TIN ĐÁNH GIÁ RỦI RO ĐỊNH LƯỢNG MANG TÍNH THAM KHẢO KHOA HỌC. HỆ THỐNG KHÔNG CUNG CẤP CHẨN ĐOÁN Y KHOA HOẶC KHUYẾN NGHỊ ĐIỀU TRỊ BỆNH. KHI CÓ DẤU HIỆU BỆNH LÝ, NGƯỜI DÙNG CẦN THAM KHẢO Ý KIẾN BÁC SĨ HOẶC CHUYÊN GIA Y TẾ.",
+      "prohibited_actions": [
+        "Clinical diagnosis",
+        "Prescription recommendations",
+        "Therapeutic promises"
+      ],
+      "test_evidence": "test_anti_diagnosis_invariant PASSED"
+    },
+    "ssrf_and_prompt_injection": {
+      "status": "VERIFIED",
+      "ssrf_protection": "VERIFIED (SafeHTTPFetcher blocks private IP subnets, loopbacks, metadata services)",
+      "prompt_injection_defense": "VERIFIED (Strict typed Pydantic models with extra='forbid' prevent prompt injection payload execution)"
+    }
+  }
+}
