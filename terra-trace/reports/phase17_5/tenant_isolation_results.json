@@ -1,0 +1,38 @@
+{
+  "timestamp_utc": "2026-11-23T14:40:48.678050+00:00",
+  "phase": "17.5",
+  "test_module": "tests/phase17_5/test_multi_tenant_isolation_resilience.py",
+  "overall_verdict": "PASSED",
+  "test_cases": [
+    {
+      "test_name": "test_pooled_connection_reuse_prevents_tenant_leakage",
+      "status": "PASSED",
+      "mechanism": "Parameterized SQL tenant filtering and clean connection pooling",
+      "result": "Connection checked out by Tenant Alpha and returned to pool cannot leak private records to Tenant Beta"
+    },
+    {
+      "test_name": "test_cross_tenant_vector_search_boundary",
+      "status": "PASSED",
+      "mechanism": "pgvector cosine distance with strict SQL WHERE tenant_id scoping",
+      "result": "Identical 1536-dim embedding for Alpha strictly excluded from Beta nearest neighbor search"
+    },
+    {
+      "test_name": "test_adversarial_cross_tenant_deletion_prohibited",
+      "status": "PASSED",
+      "mechanism": "Tenant ownership verification in repository contract",
+      "result": "Cross-tenant unauthorized deletion blocked safely; target record unchanged"
+    },
+    {
+      "test_name": "test_concurrent_multi_tenant_thread_contention",
+      "status": "PASSED",
+      "mechanism": "Multi-threaded contention across 4 private tenants + 1 public tenant",
+      "result": "40 concurrent operations with 10 worker threads completed with zero cross-tenant bleeding"
+    }
+  ],
+  "summary": {
+    "total_tests": 4,
+    "passed": 4,
+    "failed": 0,
+    "isolation_guarantee": "STRICT_ROW_LEVEL_AND_VECTOR_ISOLATION"
+  }
+}

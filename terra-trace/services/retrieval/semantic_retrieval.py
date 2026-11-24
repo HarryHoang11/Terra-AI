@@ -81,6 +81,7 @@ class SemanticRetrievalService:
         top_k: int = 5,
         min_similarity: Optional[float] = None,
         request_id: Optional[str] = None,
+        tenant_id: Optional[str] = None,
     ) -> List[SemanticSearchResult]:
         """Perform semantic nearest-neighbor search across stored evidence vectors.
         
@@ -109,6 +110,7 @@ class SemanticRetrievalService:
         raw_matches: List[Tuple[EvidenceRecord, float]] = self.repository.search_by_vector(
             query_embedding=query_vector.values,
             top_k=top_k,
+            tenant_id=tenant_id,
         )
 
         # 4. Enrich into SemanticSearchResult models

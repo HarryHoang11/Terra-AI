@@ -1,0 +1,54 @@
+{
+  "test_run_metadata": {
+    "framework": "pytest 9.1.1",
+    "python_version": "3.14.8",
+    "database": "PostgreSQL 18.6 Port 2402 (terra_ai_test)",
+    "timestamp": "2026-11-23T12:58:04Z",
+    "duration_seconds": 112.78,
+    "exit_code": 0
+  },
+  "summary": {
+    "total_collected": 1064,
+    "total_passed": 1064,
+    "total_failed": 0,
+    "total_skipped": 0,
+    "pass_rate_pct": 100.0
+  },
+  "modules_breakdown": {
+    "tests/agents": 48,
+    "tests/phase17_2_10": 13,
+    "tests/phase17_2_16": 10,
+    "tests/phase17_2_17": 28,
+    "tests/phase17_2_18": 9,
+    "tests/phase17_2_2": 84,
+    "tests/phase17_2_4": 48,
+    "tests/phase17_2_5": 27,
+    "tests/phase17_2_6": 18,
+    "tests/phase17_2_7": 24,
+    "tests/phase17_2_8": 5,
+    "tests/phase17_2_9": 42,
+    "tests/phase17_3": 9,
+    "tests/phase17_4": 16,
+    "tests/prompts": 28,
+    "tests/security": 68,
+    "tests/core_suites": 615
+  },
+  "phase17_4_adversarial_suite": {
+    "test_adv_01_missing_authentication": "PASSED",
+    "test_adv_02_invalid_credentials": "PASSED",
+    "test_adv_03_expired_or_revoked_credentials": "PASSED",
+    "test_adv_04_cross_tenant_data_access": "PASSED",
+    "test_adv_05_cross_tenant_audit_visibility": "PASSED",
+    "test_adv_06_invalid_tenant_identifiers": "PASSED",
+    "test_adv_07_oversized_requests": "PASSED",
+    "test_adv_08_malformed_json_payload": "PASSED",
+    "test_adv_09_empty_payloads": "PASSED",
+    "test_adv_10_invalid_content_types": "PASSED",
+    "test_adv_11_database_unavailable_health_probe": "PASSED",
+    "test_adv_16_audit_persistence_failure_fails_closed": "PASSED",
+    "test_adv_12_connection_pool_exhaustion_behavior": "PASSED",
+    "test_adv_13_slow_database_timeout_handling": "PASSED",
+    "test_adv_14_llm_provider_unavailable_mode": "PASSED",
+    "test_adv_15_unexpected_internal_exception_sanitization": "PASSED"
+  }
+}

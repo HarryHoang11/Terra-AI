@@ -49,7 +49,7 @@ class CritiqueIssue(BaseModel):
     severity: str = Field(..., description="Severity level: low, medium, high, critical.")
     description: str = Field(..., description="Detailed description of the issue.")
     affected_claims: List[str] = Field(default_factory=list, description="Claim texts or IDs affected.")
-    remediation_suggestion: str = Field(..., description="Recommended fix for the synthesizer.")
+    remediation_suggestion: str = Field(default="", description="Recommended fix for the synthesizer.")
 
 
 class CritiqueRequest(BaseModel):

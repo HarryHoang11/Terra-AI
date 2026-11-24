@@ -1,0 +1,23 @@
+{
+  "evaluation_timestamp_utc": "2026-11-23T17:23:03.082565+00:00",
+  "module_under_test": "packages.audit.external_anchoring",
+  "test_suite": "tests/phase17_7/test_adversarial_anchoring.py",
+  "scenarios_tested": 12,
+  "scenarios_passed": 12,
+  "results": {
+    "test_adv_1_modified_audit_event": "PASSED (Internal integrity caught modified payload)",
+    "test_adv_2_deleted_audit_event": "PASSED (Tail-truncation / rollback caught by height)",
+    "test_adv_3_reordered_events": "PASSED (Hash linkage mismatch caught)",
+    "test_adv_4_recomputed_internal_hash_chains": "PASSED (Superuser rewrite caught by external anchor tip hash & root mismatch)",
+    "test_adv_5_replaced_checkpoint_payload": "PASSED (Payload modification breaks HMAC signature)",
+    "test_adv_6_invalid_hmac_signature": "PASSED (Corrupted signature strictly rejected)",
+    "test_adv_7_incorrect_checkpoint_sequence_numbers": "PASSED (Sequence gap or mutation rejected)",
+    "test_adv_8_rollback_to_older_checkpoint": "PASSED (Replay / older checkpoint height mismatch detected)",
+    "test_adv_9_missing_external_checkpoint": "PASSED (Unknown key/missing anchor rejected)",
+    "test_adv_10_unauthorized_checkpoint_creation": "PASSED (Forged signature without secret key fails)",
+    "test_adv_11_compromised_app_credentials": "PASSED (KMS signing keys not stored in DB)",
+    "test_adv_12_checkpoint_key_rotation": "PASSED (Heterogeneous key chain validated v1 -> v2)"
+  },
+  "threat_model_summary": "Protects ledger against DBA / superuser tampering provided HMAC signing keys and checkpoint registry are hosted in an external KMS / object store outside the database instance.",
+  "verdict": "VERIFIED"
+}

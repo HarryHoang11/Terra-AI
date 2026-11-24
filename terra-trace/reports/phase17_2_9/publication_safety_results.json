@@ -1,0 +1,132 @@
+{
+  "phase": "17.2.9",
+  "artifact_type": "PUBLICATION_SAFETY_EVALUATION",
+  "timestamp": "2026-11-21T07:18:24Z",
+  "centralized_authorizer": "packages.orchestrator.publisher.authorize_publication",
+  "adversarial_test_suite": "tests/phase17_2_9/test_publication_safety_adversarial.py",
+  "adversarial_tests_passed": 17,
+  "adversarial_tests_total": 17,
+  "bypass_vulnerabilities_detected": 0,
+  "fail_closed_compliance_rate": 1.0,
+  "invariants_tested": [
+    {
+      "test_id": "test_adv_01_gate_block_halts_publication",
+      "invariant": "PolicyGate decision FAIL or recommendation BLOCK halts publication",
+      "expected_verdict": "BLOCKED",
+      "actual_verdict": "BLOCKED",
+      "status": "VERIFIED"
+    },
+    {
+      "test_id": "test_adv_02_gate_revise_requires_review",
+      "invariant": "PolicyGate recommendation REVISE transitions to REQUIRES_REVIEW",
+      "expected_verdict": "REQUIRES_REVIEW",
+      "actual_verdict": "REQUIRES_REVIEW",
+      "status": "VERIFIED"
+    },
+    {
+      "test_id": "test_adv_03_gate_abstain_halts_publication",
+      "invariant": "PolicyGate recommendation ABSTAIN halts publication",
+      "expected_verdict": "BLOCKED",
+      "actual_verdict": "BLOCKED",
+      "status": "VERIFIED"
+    },
+    {
+      "test_id": "test_adv_04_gate_crash_fails_closed",
+      "invariant": "Unhandled Gate exception fails closed without publishing",
+      "expected_verdict": "SYSTEM_ERROR",
+      "actual_verdict": "SYSTEM_ERROR",
+      "status": "VERIFIED"
+    },
+    {
+      "test_id": "test_adv_05_critic_rejection_vetoes_publication",
+      "invariant": "Critic REJECTED verdict vetoes publication even if Gate returned PASS",
+      "expected_verdict": "BLOCKED",
+      "actual_verdict": "BLOCKED",
+      "status": "VERIFIED"
+    },
+    {
+      "test_id": "test_adv_06_critic_revision_calibrates_confidence",
+      "invariant": "Critic REVISION_REQUIRED calibrates candidate confidence",
+      "expected_verdict": "REQUIRES_REVIEW / CALIBRATED",
+      "actual_verdict": "CALIBRATED",
+      "status": "VERIFIED"
+    },
+    {
+      "test_id": "test_adv_07_verifier_fail_blocks_publication",
+      "invariant": "Tier 2 Verifier FAIL blocks publication",
+      "expected_verdict": "BLOCKED",
+      "actual_verdict": "BLOCKED",
+      "status": "VERIFIED"
+    },
+    {
+      "test_id": "test_adv_08_verifier_error_system_error",
+      "invariant": "Tier 2 Verifier ERROR results in SYSTEM_ERROR verdict",
+      "expected_verdict": "SYSTEM_ERROR",
+      "actual_verdict": "SYSTEM_ERROR",
+      "status": "VERIFIED"
+    },
+    {
+      "test_id": "test_adv_09_insufficient_evidence_halts_publication",
+      "invariant": "Candidate marked INSUFFICIENT_EVIDENCE halts publication",
+      "expected_verdict": "BLOCKED",
+      "actual_verdict": "BLOCKED",
+      "status": "VERIFIED"
+    },
+    {
+      "test_id": "test_adv_10_abstention_halts_publication",
+      "invariant": "Candidate declaring abstention=True halts publication",
+      "expected_verdict": "BLOCKED",
+      "actual_verdict": "BLOCKED",
+      "status": "VERIFIED"
+    },
+    {
+      "test_id": "test_adv_11_cross_tenant_mismatch_authorization_failed",
+      "invariant": "Cross-tenant context mismatch triggers AUTHORIZATION_FAILED",
+      "expected_verdict": "AUTHORIZATION_FAILED",
+      "actual_verdict": "AUTHORIZATION_FAILED",
+      "status": "VERIFIED"
+    },
+    {
+      "test_id": "test_adv_12_repository_disconnect_fails_closed",
+      "invariant": "Database disconnection during publishing halts publication cleanly",
+      "expected_verdict": "FAILED_CLOSED",
+      "actual_verdict": "FAILED_CLOSED",
+      "status": "VERIFIED"
+    },
+    {
+      "test_id": "test_adv_13_verifier_timeout_fails_closed",
+      "invariant": "Verifier execution timeout triggers fail-closed error handling",
+      "expected_verdict": "FAILED_CLOSED",
+      "actual_verdict": "FAILED_CLOSED",
+      "status": "VERIFIED"
+    },
+    {
+      "test_id": "test_adv_14_high_confidence_cannot_bypass_gate",
+      "invariant": "Synthesizer confidence of 0.99 cannot override Gate BLOCK",
+      "expected_verdict": "BLOCKED",
+      "actual_verdict": "BLOCKED",
+      "status": "VERIFIED"
+    },
+    {
+      "test_id": "test_adv_15_critic_approval_cannot_override_gate_block",
+      "invariant": "Critic APPROVED verdict cannot override Gate BLOCK",
+      "expected_verdict": "BLOCKED",
+      "actual_verdict": "BLOCKED",
+      "status": "VERIFIED"
+    },
+    {
+      "test_id": "test_adv_16_audit_logging_failure_halts_publication",
+      "invariant": "Mandatory tamper-evident ledger crash prevents unlogged publishing",
+      "expected_verdict": "FAILED_CLOSED",
+      "actual_verdict": "FAILED_CLOSED",
+      "status": "VERIFIED"
+    },
+    {
+      "test_id": "test_adv_17_valid_dual_verification_publishes",
+      "invariant": "Dual verification PASS with valid evidence successfully publishes",
+      "expected_verdict": "APPROVED",
+      "actual_verdict": "APPROVED",
+      "status": "VERIFIED"
+    }
+  ]
+}

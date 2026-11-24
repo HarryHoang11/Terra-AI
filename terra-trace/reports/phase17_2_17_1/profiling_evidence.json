@@ -1,0 +1,66 @@
+{
+  "trials": 30,
+  "normalization_ms": {
+    "mean": 0.18,
+    "median": 0.16,
+    "p95": 0.32,
+    "min": 0.14,
+    "max": 0.33
+  },
+  "evidence_retrieval_ms": {
+    "mean": 1.04,
+    "median": 0.95,
+    "p95": 1.63,
+    "min": 0.78,
+    "max": 1.78
+  },
+  "vector_search_ms": {
+    "mean": 3.79,
+    "median": 3.26,
+    "p95": 7.56,
+    "min": 2.89,
+    "max": 9.23
+  },
+  "policy_gate_ms": {
+    "mean": 0.08,
+    "median": 0.08,
+    "p95": 0.12,
+    "min": 0.08,
+    "max": 0.12
+  },
+  "reasoning_engine_total_ms": {
+    "mean": 1.77,
+    "median": 1.41,
+    "p95": 5.06,
+    "min": 1.26,
+    "max": 6.48
+  },
+  "in_memory_audit_hash_ms": {
+    "mean": 0.06,
+    "median": 0.06,
+    "p95": 0.12,
+    "min": 0.05,
+    "max": 0.14
+  },
+  "database_audit_write_ms": {
+    "mean": 88.55,
+    "median": 72.78,
+    "p95": 215.93,
+    "min": 65.44,
+    "max": 256.81
+  },
+  "total_request_without_audit_ms": {
+    "mean": 1.77,
+    "median": 1.41,
+    "p95": 5.06,
+    "min": 1.26,
+    "max": 6.48
+  },
+  "total_request_with_db_audit_ms": {
+    "mean": 90.32,
+    "median": 74.72,
+    "p95": 217.4,
+    "min": 66.7,
+    "max": 258.36
+  }
+}

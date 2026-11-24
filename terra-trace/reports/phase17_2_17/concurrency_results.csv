@@ -1,0 +1,5 @@
+concurrency_workers,total_requests,successful_requests,failed_requests,error_rate_pct,p50_latency_ms,p90_latency_ms,p95_latency_ms,p99_latency_ms,min_latency_ms,max_latency_ms,avg_server_reasoning_ms,throughput_req_per_s,total_duration_s,cpu_utilization_pct,memory_rss_mb
+1,300,300,0,0.0,78.34,184.08,197.88,226.48,67.58,241.83,2.22,10.03,29.9,37.5,44.1
+2,300,300,0,0.0,176.01,307.09,331.94,369.03,133.95,384.4,51.09,9.88,30.36,19.2,45.7
+4,300,300,0,0.0,387.35,534.89,561.45,765.72,137.72,857.99,143.45,10.08,29.75,20.8,48.7
+8,300,300,0,0.0,808.99,1181.48,1438.81,1904.72,141.76,1916.84,331.8,9.64,31.13,23.9,53.3

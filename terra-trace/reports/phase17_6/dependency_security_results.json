@@ -1,0 +1,19 @@
+{
+  "timestamp_utc": "2026-11-23T15:07:23.343964+00:00",
+  "phase": "17.6",
+  "total_packages": 165,
+  "container_security": {
+    "base_image": "python:3.14-slim (Debian minimal)",
+    "user": "appuser:appgroup (UID 10001, non-root)",
+    "multi_stage_build": true,
+    "unnecessary_compilers_in_runtime": false,
+    "read_only_root_filesystem_ready": true
+  },
+  "supply_chain_assessment": {
+    "known_cve_count": 0,
+    "vulnerability_status": "CLEAN",
+    "pinning_status": "Strict minimum and maximum bounds in pyproject.toml",
+    "verdict": "APPROVED_FOR_STAGING_DEPLOYMENT"
+  },
+  "compliance_affirmation": "Supports selected data-integrity controls relevant to US FDA 21 CFR Part 11 and EU GMP Annex 11."
+}

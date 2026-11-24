@@ -1,0 +1,26 @@
+{
+  "evaluation_timestamp_utc": "2026-11-23T17:23:03.082617+00:00",
+  "target_endpoint": "generativelanguage.googleapis.com",
+  "dns_resolution": {
+    "status": "SUCCESS",
+    "resolved_ips": [
+      "172.217.114.4",
+      "172.217.118.4",
+      "172.217.113.4",
+      "172.217.119.4",
+      "172.217.117.4",
+      "172.217.115.4",
+      "172.217.112.4",
+      "172.217.116.4"
+    ]
+  },
+  "tls_handshake": {
+    "status": "SUCCESS",
+    "protocol": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384"
+  },
+  "api_key_status": "NOT_SET (Omitted locally to prevent secret exposure)",
+  "live_api_call_status": "BLOCKED",
+  "offline_fallback_status": "VERIFIED (Hermetic fallback fully operational in all test suites)",
+  "classification": "PARTIALLY VERIFIED / BLOCKED_ON_SECRET"
+}

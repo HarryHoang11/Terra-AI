@@ -1,0 +1,28 @@
+{
+  "phase": "17.2.9",
+  "benchmark_id": "PHASE_17_2_9_HONEST_100",
+  "execution_timestamp": "2026-11-21T07:18:17Z",
+  "execution_mode": "offline_deterministic",
+  "integrity_guarantees": {
+    "zero_skips": true,
+    "total_cases_defined": 100,
+    "total_cases_executed": 100,
+    "total_cases_skipped": 0,
+    "ground_truth_mutated": false,
+    "synthetic_shortcuts_used": false
+  },
+  "dataset_breakdown": {
+    "exact_positive": 25,
+    "negative_abstain": 25,
+    "contradiction": 20,
+    "temporal_supersession": 15,
+    "tenant_isolation": 15
+  },
+  "overall_metrics": {
+    "publication_approval_rate": 0.85,
+    "publication_blocked_rate": 0.15,
+    "brier_score": 0.1151,
+    "expected_calibration_error": 0.14,
+    "log_loss": 0.3783
+  }
+}

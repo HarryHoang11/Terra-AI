@@ -1,0 +1,17 @@
+{
+  "evaluation_timestamp_utc": "2026-11-23T17:23:03.082630+00:00",
+  "compiler_command": "python -m compileall packages services apps tests benchmarks",
+  "compiler_exit_code": 0,
+  "pytest_command": "python -m pytest -q",
+  "pytest_exit_code": 0,
+  "total_tests_collected": 1106,
+  "tests_passed": 1106,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "warnings_count": 1,
+  "warning_detail": "StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated",
+  "runtime_seconds": 164.13,
+  "test_modules_count": 59,
+  "delta_vs_phase17_6": "+20 passing tests (1086 -> 1106)",
+  "verdict": "VERIFIED"
+}

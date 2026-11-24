@@ -1,0 +1,26 @@
+{
+  "drill_id": "drill-493a5973",
+  "timestamp_utc": "2026-11-23T14:37:39Z",
+  "source_db": "terra_ai_test",
+  "target_db": "terra_ai_restore_drill_17_5",
+  "metrics": {
+    "rto_seconds": 0.4878,
+    "rpo_records_lost": 0,
+    "rpo_zero_loss_achieved": true,
+    "overall_duration_seconds": 1.9577
+  },
+  "inventory": {
+    "source_evidence_count": 16,
+    "restored_evidence_count": 16,
+    "source_audit_count": 4,
+    "restored_audit_count": 4,
+    "pgvector_version": "0.8.6"
+  },
+  "verification": {
+    "canary_evidence_verified": true,
+    "canary_audit_verified": true,
+    "hash_chain_integrity_valid": true,
+    "hash_chain_message": "PostgreSQL audit ledger verified successfully (4 entries)."
+  },
+  "regulatory_statement": "Supports selected data-integrity controls relevant to US FDA 21 CFR Part 11 and EU GMP Annex 11."
+}

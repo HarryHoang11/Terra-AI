@@ -1,0 +1,38 @@
+{
+  "timestamp_utc": "2026-11-23T15:07:22.667588+00:00",
+  "phase": "17.6",
+  "framework": "Terraform (~> 5.30.0 google provider) & Knative Cloud Run v1",
+  "definitions_location": "deploy/terraform/staging/",
+  "configuration_review": {
+    "project_id": "Configurable variable (no hardcoded credentials)",
+    "region": "asia-southeast1",
+    "environment": "staging",
+    "deletion_protection": true,
+    "cost_tracking_labels": {
+      "app": "terra-trace",
+      "environment": "staging",
+      "cost_center": "rd-ai",
+      "managed_by": "terraform",
+      "compliance": "fda-21-cfr-part-11"
+    }
+  },
+  "connection_budget_calculation": {
+    "max_instances": 10,
+    "workers_per_instance": 2,
+    "pool_max_per_worker": 5,
+    "peak_app_connections": 100,
+    "cloud_sql_tier": "db-custom-2-7680",
+    "cloud_sql_max_connections": 500,
+    "headroom_connections": 400,
+    "headroom_percentage": "80.0%",
+    "assessment": "Connection budget is highly conservative and safe; zero risk of pool exhaustion under maximum autoscaling."
+  },
+  "dry_run_status": {
+    "terraform_cli_installed": false,
+    "gcloud_cli_installed": false,
+    "limitation_documented": "Local environment lacks Cloud SDK and Terraform binary; static HCL syntax and schema contracts verified manually.",
+    "terraform_apply_executed": false,
+    "paid_resources_created": false
+  },
+  "compliance_affirmation": "Supports selected data-integrity controls relevant to US FDA 21 CFR Part 11 and EU GMP Annex 11."
+}

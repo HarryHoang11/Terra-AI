@@ -1,0 +1,51 @@
+{
+  "evaluation_timestamp_utc": "2026-11-23T17:23:03.082641+00:00",
+  "matrix": [
+    {
+      "claim": "Protected Baseline linear ancestry",
+      "status": "VERIFIED",
+      "notes": "git merge-base confirms 363e99b2 ancestry"
+    },
+    {
+      "claim": "External Cryptographic Audit Anchoring",
+      "status": "VERIFIED",
+      "notes": "12/12 adversarial scenarios verified including superuser rewrite"
+    },
+    {
+      "claim": "PostgreSQL least-privilege role security",
+      "status": "VERIFIED",
+      "notes": "8/8 checks passed; non-owner denied UPDATE, DELETE, TRUNCATE, DISABLE TRIGGER"
+    },
+    {
+      "claim": "Extended Disaster Recovery (RTO < 5s, RPO = 0)",
+      "status": "VERIFIED",
+      "notes": "Local drill measured RTO = 1.7537s, RPO = 0 lost records"
+    },
+    {
+      "claim": "Connection Budget bounding (200 connections)",
+      "status": "PARTIALLY VERIFIED / REMEDIATED",
+      "notes": "Terraform main.tf was 5 (200 conns), but staging_service.yaml was 10 (400 conns). Fixed to 5."
+    },
+    {
+      "claim": "Terraform IaC dry-run validation",
+      "status": "NOT VERIFIED / TOOL_UNAVAILABLE",
+      "notes": "Terraform CLI not installed on host. Syntactic code review performed."
+    },
+    {
+      "claim": "Container Supply Chain & Non-Root user",
+      "status": "PARTIALLY VERIFIED",
+      "notes": "Dockerfile specifies USER 10001:10001. Docker CLI/scanners unavailable on host."
+    },
+    {
+      "claim": "Live Gemini API Connectivity",
+      "status": "BLOCKED",
+      "notes": "DNS/TLSv1.3 verified. Live API call blocked by absence of local GEMINI_API_KEY."
+    },
+    {
+      "claim": "Full Regression Test Suite Pass",
+      "status": "VERIFIED",
+      "notes": "1106/1106 passed in 164.13s (Phase 17.6 had 1086 passed)"
+    }
+  ],
+  "verdict": "CRITICAL CLAIMS VERIFIED WITH NON-CRITICAL TOOLING GAPS"
+}

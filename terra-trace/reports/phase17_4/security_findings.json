@@ -1,0 +1,74 @@
+[
+  {
+    "finding_id": "FINDING-17-4-01",
+    "severity": "HIGH",
+    "affected_file": "apps/staging_app.py",
+    "line": 242,
+    "category": "Regulatory Compliance & Audit Integrity",
+    "title": "Audit Persistence Exception Swallowing (Fail-Open)",
+    "description": "In staging_app.py, audit_logger.record_event was wrapped in a broad try-except block that logged error but proceeded to return 200 OK with verification verdict. Violates 21 CFR Part 11 and EU GMP Annex 11.",
+    "remediation": "Updated staging_app.py to fail closed: on audit write failure, returns HTTP 503 Service Unavailable and withholds verification verdict.",
+    "status": "REMEDIATED",
+    "verified_by_test": "test_adv_16_audit_persistence_failure_fails_closed"
+  },
+  {
+    "finding_id": "FINDING-17-4-02",
+    "severity": "MEDIUM",
+    "affected_file": "apps/staging_app.py",
+    "line": 128,
+    "category": "Input Validation & DoS Resilience",
+    "title": "Uncaught ValueError on Non-Integer Content-Length Header",
+    "description": "Passing non-numeric Content-Length caused unhandled ValueError in middleware, returning 500 Internal Server Error rather than 400 Bad Request.",
+    "remediation": "Added try/except block around int(content_length), returning HTTP 400 Bad Request on invalid format.",
+    "status": "REMEDIATED",
+    "verified_by_test": "test_adv_07_oversized_requests"
+  },
+  {
+    "finding_id": "FINDING-17-4-03",
+    "severity": "MEDIUM",
+    "affected_file": "apps/staging_app.py",
+    "line": 175,
+    "category": "Reliability & Observability",
+    "title": "Readiness Probe Bypassed Connection Pool",
+    "description": "/health/ready established a fresh direct TCP connection on each probe call rather than testing checkout from the pre-warmed connection pool. Could report READY even if connection pool was exhausted or deadlocked.",
+    "remediation": "Refactored /health/ready to acquire a connection directly from audit_backend._get_connection(timeout=3.0), validating true pool health.",
+    "status": "REMEDIATED",
+    "verified_by_test": "test_adv_11_database_unavailable_health_probe"
+  },
+  {
+    "finding_id": "FINDING-17-4-04",
+    "severity": "LOW",
+    "affected_file": "Dockerfile",
+    "line": 68,
+    "category": "Capacity Planning & Sizing",
+    "title": "Multi-Worker Concurrency Multiplies Database Connections",
+    "description": "Dockerfile sets '--workers 2'. Each worker process initializes an independent connection pool (DB_POOL_MAX=10), requiring up to 20 connections per container instance instead of 10. Across 10 max containers, peak connections reach 200.",
+    "remediation": "Documented in capacity budget. Confirmed Cloud SQL db-custom-2-7680 default limit (500 connections) safely accommodates 200 peak connections (40% utilization, 60% headroom).",
+    "status": "DOCUMENTED_AND_VERIFIED",
+    "verified_by_test": "Capacity calculation"
+  },
+  {
+    "finding_id": "FINDING-17-4-05",
+    "severity": "INFORMATIONAL",
+    "affected_file": "deploy/staging_service.yaml",
+    "line": 21,
+    "category": "FinOps Cost Governance",
+    "title": "Cloud Run cpu-throttling: false Increases Baseline Monthly Spend",
+    "description": "Setting cpu-throttling: false with minScale: 1 bills 2 vCPU and 2 GiB constantly, resulting in ~$186.62/month compute cost. If budget optimization is required, setting cpu-throttling: true or minScale: 0 drops compute to <$36/month.",
+    "remediation": "Clearly distinguished in FinOps reassessment between Standard HA staging ($212.16/mo) and Minimal dev staging ($60.88/mo).",
+    "status": "DOCUMENTED_FOR_OWNER_DECISION",
+    "verified_by_test": "FinOps model"
+  },
+  {
+    "finding_id": "FINDING-17-4-06",
+    "severity": "INFORMATIONAL",
+    "affected_file": "packages/providers/llm.py",
+    "line": 1,
+    "category": "Live Cloud Integration",
+    "title": "Gemini API Verification Operates in Hermetic Fallback Mode",
+    "description": "In the absence of a production GEMINI_API_KEY injected via Secret Manager, all Gemini model tasks safely execute via the verified offline rule-based fallback provider. Live API latency and external rate limits remain unverified against live Google endpoints.",
+    "remediation": "Documented in cloud authorization checklist. Requires key injection upon owner approval.",
+    "status": "DOCUMENTED_PENDING_APPROVAL",
+    "verified_by_test": "test_adv_14_llm_provider_unavailable_mode"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "evaluation_timestamp_utc": "2026-11-23T17:23:03.082581+00:00",
+  "test_suite": "tests/phase17_7/test_privilege_security.py",
+  "tests_run": 8,
+  "tests_passed": 8,
+  "database_target": "PostgreSQL 18.6 (local)",
+  "verified_controls": {
+    "cannot_update_audit_entries": "VERIFIED (psycopg.errors.InsufficientPrivilege)",
+    "cannot_delete_audit_entries": "VERIFIED (psycopg.errors.InsufficientPrivilege)",
+    "cannot_truncate_audit_table": "VERIFIED (psycopg.errors.InsufficientPrivilege)",
+    "cannot_drop_audit_table": "VERIFIED (psycopg.errors.InsufficientPrivilege: must be owner)",
+    "cannot_disable_triggers": "VERIFIED (psycopg.errors.InsufficientPrivilege: must be owner)",
+    "cannot_alter_schema": "VERIFIED (psycopg.errors.InsufficientPrivilege)",
+    "cannot_escalate_privileges": "VERIFIED (psycopg.errors.InsufficientPrivilege)",
+    "zero_security_definer_functions_in_public": "VERIFIED (0 found across 183 public functions)"
+  },
+  "verdict": "VERIFIED"
+}

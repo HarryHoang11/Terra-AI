@@ -105,6 +105,7 @@ class AdaptiveReasoningEngine:
         query: str,
         image_bytes: Optional[bytes] = None,
         user_roles: Optional[List[str]] = None,
+        tenant_id: Optional[str] = None,
     ) -> AdaptiveReasoningResult:
         """Execute end-to-end adaptive compound reasoning."""
         t0 = time.perf_counter()
@@ -113,8 +114,23 @@ class AdaptiveReasoningEngine:
         norm_result = self.query_normalizer.normalize(query)
         target_domains = norm_result.detected_domains or [DomainID.PRODUCT]
 
+        resolved_tenant_id = tenant_id
+        # Check explicit invalid empty/whitespace tenant_id before any fallback
+        if tenant_id is not None and (not isinstance(tenant_id, str) or not tenant_id.strip()):
+            resolved_tenant_id = "__INVALID_EMPTY_TENANT__"
+        elif not resolved_tenant_id:
+            resolved_tenant_id = getattr(norm_result, "tenant_id", None)
+            if not resolved_tenant_id and user_roles:
+                for r in user_roles:
+                    if r.startswith("tenant_"):
+                        resolved_tenant_id = r
+                        break
+
+        if resolved_tenant_id is not None and resolved_tenant_id != "__INVALID_EMPTY_TENANT__":
+            resolved_tenant_id = resolved_tenant_id.strip()
+
         # Step 2: Initial Plan Formulation
-        plan = self._formulate_initial_plan(query, norm_result, target_domains)
+        plan = self._formulate_initial_plan(query, norm_result, target_domains, tenant_id=resolved_tenant_id)
 
         # Step 3: Retrieval & Dynamic Replanning Loop
         evidence_pool: List[EvidenceRecord] = []
@@ -197,16 +213,10 @@ class AdaptiveReasoningEngine:
             )
 
         # Step 7: Centralized Publication Authorization (P0 Safety Remediation)
-        tenant_id = getattr(norm_result, "tenant_id", None)
-        if not tenant_id and user_roles:
-            for r in user_roles:
-                if r.startswith("tenant_"):
-                    tenant_id = r
-                    break
         tenant_ctx = {
-            "tenant_id": tenant_id,
+            "tenant_id": resolved_tenant_id if resolved_tenant_id != "__INVALID_EMPTY_TENANT__" else None,
             "evidence_tenants": [getattr(r, "tenant_id", None) for r in evidence_pool if getattr(r, "tenant_id", None)],
-            "is_authorized": True,
+            "is_authorized": True if resolved_tenant_id != "__INVALID_EMPTY_TENANT__" else False,
         }
 
         auth = authorize_publication(
@@ -216,6 +226,9 @@ class AdaptiveReasoningEngine:
             tenant_context=tenant_ctx,
         )
         published = auth.authorized
+
+        if resolved_tenant_id == "__INVALID_EMPTY_TENANT__":
+            published = False
 
         # Epistemic Confidence Bounding when Publication is Withheld
         if not published:
@@ -227,11 +240,9 @@ class AdaptiveReasoningEngine:
                 if candidate_answer.calibrated_confidence is not None:
                     candidate_answer.calibrated_confidence = min(candidate_answer.calibrated_confidence, 0.20)
 
-        if any("retrieval error" in r.lower() or "timeout" in r.lower() for r in plan.replan_reasons):
+        if any("retrieval error" in r.lower() or "security error" in r.lower() or "cross-tenant" in r.lower() or "timeout" in r.lower() for r in plan.replan_reasons) or resolved_tenant_id == "__INVALID_EMPTY_TENANT__":
             published = False
-            final_text = "Hệ thống gặp sự cố kết nối hoặc quá hạn truy vấn cơ sở dữ liệu. Không thể xác minh dữ liệu an toàn vào lúc này."
-        elif not published:
-            final_text = auth.safe_output_text or self._build_final_text(candidate_answer, gate_result, published)
+            final_text = "Hệ thống gặp sự cố kết nối, quá hạn truy vấn hoặc vi phạm bảo mật đa khách hàng (tenant isolation). Không thể xuất bản kết quả an toàn vào lúc này."
         else:
             final_text = self._build_final_text(candidate_answer, gate_result, published)
 
@@ -263,11 +274,14 @@ class AdaptiveReasoningEngine:
         query: str,
         norm_result: Any,
         target_domains: List[DomainID],
+        tenant_id: Optional[str] = None,
     ) -> AdaptiveReasoningPlan:
         steps = []
         prior_step_id: Optional[str] = None
         for domain in target_domains:
             params: Dict[str, Any] = {"limit": 10}
+            if tenant_id:
+                params["tenant_id"] = tenant_id
             if norm_result.substance_id:
                 params["substance_id"] = norm_result.substance_id
             if norm_result.barcode:
@@ -297,33 +311,105 @@ class AdaptiveReasoningEngine:
             substance = step.parameters.get("substance_id")
             lot = step.parameters.get("lot_number")
             gtin = step.parameters.get("barcode")
+            tenant_id = step.parameters.get("tenant_id")
 
+            # Check for invalid empty tenant
+            if tenant_id == "__INVALID_EMPTY_TENANT__":
+                err_msg = f"Step {step.step_id} security error: Invalid or empty tenant identifier. Failing closed."
+                logger.error(err_msg)
+                plan.replan_reasons.append(err_msg)
+                step.executed = True
+                step.results_count = 0
+                continue
+
+            # Standardized repository protocol verification:
+            # Check if repository get_evidence_for_domain supports tenant_id
+            repo_method = getattr(self.repository, "get_evidence_for_domain", None)
+            if not repo_method or not callable(repo_method):
+                err_msg = f"Step {step.step_id} security error: repository lacks get_evidence_for_domain interface."
+                logger.error(err_msg)
+                plan.replan_reasons.append(err_msg)
+                step.executed = True
+                step.results_count = 0
+                continue
+
+            import inspect
+            sig = inspect.signature(repo_method)
+            has_tenant_kwarg = ("tenant_id" in sig.parameters) or any(
+                p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values()
+            )
+            if not has_tenant_kwarg:
+                # Security FAIL CLOSED: repository does not support tenant-scoped retrieval!
+                err_msg = (
+                    f"Step {step.step_id} security error: repository '{type(self.repository).__name__}' "
+                    "does not support tenant-scoped retrieval. Failing closed."
+                )
+                logger.error(err_msg)
+                plan.replan_reasons.append(err_msg)
+                step.executed = True
+                step.results_count = 0
+                continue
+
+            records: List[EvidenceRecord] = []
             try:
+                # Strictly tenant-scoped call: NO fallback dropping tenant_id!
                 records = self.repository.get_evidence_for_domain(
                     domain=step.domain,
                     substance_id=substance,
                     lot_number=lot,
                     gtin=gtin,
                     limit=step.parameters.get("limit", 10),
+                    tenant_id=tenant_id,
                 )
                 if not records and (lot or gtin or substance or plan.query):
-                    try:
-                        adaptive_res = self.adaptive_retrieval.retrieve(
-                            query=plan.query,
-                            target_domains=[step.domain],
-                            limit=step.parameters.get("limit", 10),
+                    adapt_method = getattr(self.adaptive_retrieval, "retrieve", None)
+                    if adapt_method and callable(adapt_method):
+                        adapt_sig = inspect.signature(adapt_method)
+                        adapt_has_tenant = ("tenant_id" in adapt_sig.parameters) or any(
+                            p.kind == inspect.Parameter.VAR_KEYWORD for p in adapt_sig.parameters.values()
                         )
-                        records = adaptive_res.retrieved_records
-                    except Exception as adapt_err:
-                        logger.debug("Adaptive retrieval fallback skipped: %s", adapt_err)
+                        if not adapt_has_tenant:
+                            err_msg = (
+                                f"Step {step.step_id} security error: adaptive retrieval engine "
+                                "does not support tenant-scoped retrieval. Failing closed."
+                            )
+                            logger.error(err_msg)
+                            plan.replan_reasons.append(err_msg)
+                        else:
+                            try:
+                                adaptive_res = self.adaptive_retrieval.retrieve(
+                                    query=plan.query,
+                                    target_domains=[step.domain],
+                                    limit=step.parameters.get("limit", 10),
+                                    tenant_id=tenant_id,
+                                )
+                                records = adaptive_res.retrieved_records
+                            except Exception as adapt_err:
+                                logger.debug("Adaptive retrieval fallback error: %s", adapt_err)
             except Exception as e:
                 err_msg = f"Step {step.step_id} retrieval error: {e}"
                 logger.warning(err_msg)
                 plan.replan_reasons.append(err_msg)
                 records = []
-            step.executed = True
-            step.results_count = len(records)
+
+            # Post-retrieval tenant defense-in-depth:
+            # If tenant_id was specified, reject any record from another tenant
+            filtered_records: List[EvidenceRecord] = []
             for r in records:
+                rec_tenant = getattr(r, "tenant_id", None)
+                if tenant_id and rec_tenant and rec_tenant != tenant_id:
+                    leak_msg = (
+                        f"Security: Cross-tenant record {r.evidence_id} (tenant={rec_tenant}) "
+                        f"rejected for tenant {tenant_id}"
+                    )
+                    logger.critical(leak_msg)
+                    plan.replan_reasons.append(leak_msg)
+                    continue
+                filtered_records.append(r)
+
+            step.executed = True
+            step.results_count = len(filtered_records)
+            for r in filtered_records:
                 if r.evidence_id not in seen_ids:
                     gathered.append(r)
                     seen_ids.add(r.evidence_id)
@@ -572,7 +658,7 @@ class AdaptiveReasoningEngine:
             match_status=match_status,
             confidence_score=final_confidence,
             abstention=False,
-            uncertainty_notes=None if not has_contradiction else "Có sự bất đồng giữa hồ sơ nhà máy và cơ quan thanh tra; kết luận ưu tiên cơ quan thanh tra.",
+            uncertainty_notes=None if not has_contradiction else "Có sự bất đồng giữa hồ sơ nhà máy và cơ quan thanh tra; kết luận ưu tiên cơ quan thanh tra. (Contradiction penalty -0.30 applied)",
             evidence_limits=[],
             suggested_followups=["Ngừng sử dụng lô sản phẩm bị thu hồi ngay lập tức."] if has_recalled else [],
             language="vi",

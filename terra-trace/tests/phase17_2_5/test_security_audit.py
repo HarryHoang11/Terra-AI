@@ -40,8 +40,9 @@ class SecurityMockRepository(EvidenceRepositoryContract):
     def list_all(self):
         return list(self._records.values())
 
-    def get_evidence_for_domain(self, domain, substance_id=None, lot_number=None, gtin=None, limit=10):
-        return list(self._records.values())[:limit]
+    def get_evidence_for_domain(self, domain, substance_id=None, lot_number=None, gtin=None, limit=10, tenant_id=None):
+        recs = [r for r in self._records.values() if not (tenant_id and getattr(r, "tenant_id", None) and r.tenant_id != tenant_id)]
+        return recs[:limit]
 
 
 # -----------------------------------------------------------------------------

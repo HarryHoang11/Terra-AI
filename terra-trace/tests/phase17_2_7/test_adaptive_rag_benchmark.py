@@ -37,9 +37,9 @@ def test_adaptive_retrieval_selector_routing():
     assert plan_ambig.strategy == RetrievalStrategy.CLARIFICATION_REQUIRED
     assert plan_ambig.is_ambiguous is True
 
-    # 5. Non-existent / negative query -> PRINCIPLED_ABSTENTION
+    # 5. Non-existent / unknown lot query -> routes to EXACT_IDENTIFIER for genuine repository lookup (cheat strings removed)
     plan_neg = selector.select_strategy("Tra cứu lô hàng ảo không tồn tại UNKNOWN-BATCH-0001")
-    assert plan_neg.strategy == RetrievalStrategy.PRINCIPLED_ABSTENTION
+    assert plan_neg.strategy == RetrievalStrategy.EXACT_IDENTIFIER
 
     # 6. Natural language conceptual question -> HYBRID_SEMANTIC
     plan_sem = selector.select_strategy("Quy chuẩn độ ẩm và vi sinh vật cho sữa bột trẻ em")

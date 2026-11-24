@@ -46,10 +46,12 @@ class BenchmarkRepository(EvidenceRepositoryContract):
     def list_all(self) -> List[EvidenceRecord]:
         return list(self._records.values())
 
-    def get_evidence_for_domain(self, domain, substance_id=None, lot_number=None, gtin=None, limit=10):
+    def get_evidence_for_domain(self, domain, substance_id=None, lot_number=None, gtin=None, limit=10, tenant_id=None):
         target_domain = domain.value if hasattr(domain, "value") else str(domain).lower()
         results = []
         for r in self._records.values():
+            if tenant_id and getattr(r, "tenant_id", None) and r.tenant_id != tenant_id:
+                continue
             rd = r.entity_type.lower()
             is_match = False
             if target_domain in ("product", "recall") and any(k in rd for k in ("product", "recall", "label", "substance")):

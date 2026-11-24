@@ -1,0 +1,47 @@
+{
+  "phase": "17.2.9",
+  "artifact_type": "EPISTEMIC_CALIBRATION_EVALUATION",
+  "timestamp": "2026-11-21T07:18:24Z",
+  "evaluation_metrics": {
+    "brier_score": 0.1151,
+    "brier_score_target": "< 0.25",
+    "expected_calibration_error": 0.14,
+    "expected_calibration_error_target": "< 0.20",
+    "log_loss": 0.3783,
+    "log_loss_target": "< 0.60"
+  },
+  "mathematical_bounds_enforced": [
+    {
+      "epistemic_condition": "UNKNOWN / Insufficient Evidence",
+      "upper_bound": 0.20,
+      "empirical_max_observed": 0.15,
+      "status": "COMPLIANT"
+    },
+    {
+      "epistemic_condition": "CONTRADICTED / Adverse Finding",
+      "upper_bound": 0.45,
+      "empirical_max_observed": 0.45,
+      "status": "COMPLIANT"
+    },
+    {
+      "epistemic_condition": "PolicyGate Rejection / Publication Withheld",
+      "upper_bound": 0.50,
+      "empirical_max_observed": 0.50,
+      "status": "COMPLIANT"
+    }
+  ],
+  "penalty_arithmetic_verified": [
+    {
+      "penalty_type": "Contradiction Penalty",
+      "exact_deduction": -0.30,
+      "trigger_condition": "Contradictory findings between manufacturer COA and regulatory recall",
+      "status": "VERIFIED"
+    },
+    {
+      "penalty_type": "Missing Metadata Penalty",
+      "exact_deduction": -0.15,
+      "trigger_condition": "Absence of publisher, published_at, or lot/barcode identifier",
+      "status": "VERIFIED"
+    }
+  ]
+}

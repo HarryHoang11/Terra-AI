@@ -1,0 +1,33 @@
+{
+  "drill_id": "ext-dr-ed8be542",
+  "timestamp_utc": "2026-11-23T15:04:05.907218+00:00",
+  "phase": "17.6",
+  "scope": "Extended Disaster Recovery & Full Subsystem Restoration",
+  "source_db": "terra_ai_test",
+  "target_db": "terra_ai_dr_phase17_6",
+  "metrics": {
+    "rto_seconds": 0.7453,
+    "rpo_records_lost": 0,
+    "rpo_zero_loss_achieved": true,
+    "target_sla_rto": "< 3600s (1 hour)",
+    "target_sla_rpo": "0 records lost"
+  },
+  "inventory": {
+    "source_evidence_count": 13,
+    "restored_evidence_count": 13,
+    "source_audit_count": 1,
+    "restored_audit_count": 1,
+    "pgvector_version": "0.8.6"
+  },
+  "verification": {
+    "schema_restoration": "PASSED",
+    "index_restoration": "PASSED",
+    "trigger_restoration": "PASSED",
+    "sequence_synchronization": "PASSED",
+    "canary_evidence_verified": true,
+    "canary_audit_verified": true,
+    "hash_chain_integrity": true,
+    "live_application_read_write": "PASSED"
+  },
+  "compliance_affirmation": "Supports selected data-integrity controls relevant to US FDA 21 CFR Part 11 and EU GMP Annex 11."
+}

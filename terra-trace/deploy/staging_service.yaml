@@ -1,0 +1,85 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: terra-trace-staging
+  namespace: default
+  labels:
+    cloud.googleapis.com/location: asia-southeast1
+    app.kubernetes.io/name: terra-trace
+    app.kubernetes.io/environment: staging
+    app.kubernetes.io/part-of: terra-ai
+  annotations:
+    run.googleapis.com/ingress: all
+    run.googleapis.com/description: "Terra Trace Staging API Service"
+spec:
+  template:
+    metadata:
+      annotations:
+        # Minimum instances 1 prevents cold start latency for compliance probes
+        autoscaling.knative.dev/minScale: "1"
+        autoscaling.knative.dev/maxScale: "10"
+        run.googleapis.com/cpu-throttling: "false"
+        # Connect to Cloud SQL via Serverless VPC Access connector
+        run.googleapis.com/vpc-access-connector: projects/PROJECT_ID/locations/asia-southeast1/connectors/terra-staging-vpc-conn
+        run.googleapis.com/vpc-access-egress: private-ranges-only
+        run.googleapis.com/execution-environment: gen2
+    spec:
+      containerConcurrency: 80
+      timeoutSeconds: 60
+      serviceAccountName: terra-trace-staging-sa@PROJECT_ID.iam.gserviceaccount.com
+      containers:
+      - name: terra-trace-api
+        image: asia-southeast1-docker.pkg.dev/PROJECT_ID/terra-trace-repo/terra-trace:staging-v0.1.0
+        resources:
+          limits:
+            cpu: "2000m"
+            memory: "2Gi"
+        ports:
+        - name: http1
+          containerPort: 8080
+        env:
+        - name: ENVIRONMENT
+          value: "staging"
+        - name: LOG_LEVEL
+          value: "INFO"
+        - name: DB_POOL_MIN
+          value: "2"
+        - name: DB_POOL_MAX
+          value: "5"
+        - name: DB_POOL_TIMEOUT
+          value: "5.0"
+        # Secret Injection from Google Cloud Secret Manager
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: terra-trace-staging-db-url
+              key: latest
+        - name: GEMINI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: terra-trace-gemini-api-key
+              key: latest
+        - name: STAGING_API_KEYS
+          valueFrom:
+            secretKeyRef:
+              name: terra-trace-staging-api-tokens
+              key: latest
+        startupProbe:
+          httpGet:
+            path: /health/live
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          failureThreshold: 6
+        livenessProbe:
+          httpGet:
+            path: /health/live
+            port: 8080
+          periodSeconds: 15
+          timeoutSeconds: 3
+        readinessProbe:
+          httpGet:
+            path: /health/ready
+            port: 8080
+          periodSeconds: 10
+          timeoutSeconds: 5

@@ -1,0 +1,156 @@
+{
+  "benchmark_suite": "Phase 17.5 Extended Concurrency Benchmark",
+  "timestamp_utc": "2026-11-23T14:34:52Z",
+  "tiers": [
+    {
+      "concurrency": 1,
+      "total_requests": 50,
+      "total_duration_seconds": 0.0671,
+      "throughput_writes_per_sec": 745.5,
+      "latency_ms": {
+        "min": 0.662,
+        "mean": 1.318,
+        "max": 9.228,
+        "p50": 0.942,
+        "p90": 1.653,
+        "p95": 3.238,
+        "p99": 9.228
+      },
+      "resources": {
+        "rss_memory_mb_before": 55.31,
+        "rss_memory_mb_after": 55.63,
+        "rss_delta_mb": 0.32,
+        "cpu_percent": 46.5
+      },
+      "hash_chain_valid": true,
+      "hash_chain_message": "PostgreSQL audit ledger verified successfully (50 entries).",
+      "pool_metrics": {
+        "requests_num": 53,
+        "requests_queued": 1,
+        "connections_num": 3,
+        "connections_ms": 145,
+        "requests_wait_ms": 72,
+        "usage_ms": 58,
+        "pool_min": 2,
+        "pool_max": 15,
+        "pool_size": 3,
+        "pool_available": 2,
+        "requests_waiting": 0
+      }
+    },
+    {
+      "concurrency": 5,
+      "total_requests": 100,
+      "total_duration_seconds": 0.1196,
+      "throughput_writes_per_sec": 836.09,
+      "latency_ms": {
+        "min": 4.087,
+        "mean": 5.805,
+        "max": 16.15,
+        "p50": 5.099,
+        "p90": 11.475,
+        "p95": 12.319,
+        "p99": 16.15
+      },
+      "resources": {
+        "rss_memory_mb_before": 55.66,
+        "rss_memory_mb_after": 55.77,
+        "rss_delta_mb": 0.11,
+        "cpu_percent": 39.2
+      },
+      "hash_chain_valid": true,
+      "hash_chain_message": "PostgreSQL audit ledger verified successfully (100 entries).",
+      "pool_metrics": {
+        "requests_num": 103,
+        "requests_queued": 1,
+        "connections_num": 3,
+        "connections_ms": 251,
+        "requests_wait_ms": 78,
+        "usage_ms": 60,
+        "pool_min": 2,
+        "pool_max": 15,
+        "pool_size": 3,
+        "pool_available": 3,
+        "requests_waiting": 0
+      }
+    },
+    {
+      "concurrency": 10,
+      "total_requests": 200,
+      "total_duration_seconds": 0.2105,
+      "throughput_writes_per_sec": 950.07,
+      "latency_ms": {
+        "min": 7.891,
+        "mean": 10.215,
+        "max": 22.013,
+        "p50": 9.21,
+        "p90": 13.345,
+        "p95": 18.263,
+        "p99": 21.043
+      },
+      "resources": {
+        "rss_memory_mb_before": 55.83,
+        "rss_memory_mb_after": 56.0,
+        "rss_delta_mb": 0.17,
+        "cpu_percent": 37.1
+      },
+      "hash_chain_valid": true,
+      "hash_chain_message": "PostgreSQL audit ledger verified successfully (200 entries).",
+      "pool_metrics": {
+        "requests_num": 203,
+        "requests_queued": 1,
+        "connections_num": 3,
+        "connections_ms": 228,
+        "requests_wait_ms": 72,
+        "usage_ms": 63,
+        "pool_min": 2,
+        "pool_max": 15,
+        "pool_size": 3,
+        "pool_available": 3,
+        "requests_waiting": 0
+      }
+    },
+    {
+      "concurrency": 25,
+      "total_requests": 400,
+      "total_duration_seconds": 0.4171,
+      "throughput_writes_per_sec": 959.05,
+      "latency_ms": {
+        "min": 7.435,
+        "mean": 25.086,
+        "max": 47.346,
+        "p50": 23.965,
+        "p90": 27.566,
+        "p95": 40.299,
+        "p99": 43.709
+      },
+      "resources": {
+        "rss_memory_mb_before": 56.11,
+        "rss_memory_mb_after": 56.59,
+        "rss_delta_mb": 0.48,
+        "cpu_percent": 67.4
+      },
+      "hash_chain_valid": true,
+      "hash_chain_message": "PostgreSQL audit ledger verified successfully (400 entries).",
+      "pool_metrics": {
+        "requests_num": 403,
+        "requests_queued": 1,
+        "connections_num": 3,
+        "connections_ms": 221,
+        "requests_wait_ms": 73,
+        "usage_ms": 135,
+        "pool_min": 2,
+        "pool_max": 15,
+        "pool_size": 3,
+        "pool_available": 3,
+        "requests_waiting": 0
+      }
+    }
+  ],
+  "summary": {
+    "peak_throughput_writes_per_sec": 959.05,
+    "worst_case_p99_latency_ms": 43.709,
+    "all_hash_chains_valid": true,
+    "sla_compliance_p95_under_100ms": true
+  }
+}

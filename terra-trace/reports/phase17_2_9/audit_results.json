@@ -1,0 +1,74 @@
+{
+  "phase": "17.2.9",
+  "phase_name": "Core Reliability Remediation & Evidence-Grounded AI Reconstruction",
+  "audit_timestamp": "2026-11-21T07:18:24Z",
+  "repository": "D:\\Terra_ai\\terra-trace",
+  "git_root": "D:\\Terra_ai",
+  "protected_baseline": "363e99b27102d5a142a8241d2dc8033d59778b60",
+  "baseline_intact": true,
+  "test_suite_results": {
+    "total_tests_collected": 967,
+    "tests_passed": 967,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "execution_time_seconds": 75.71,
+    "pass_rate_percent": 100.0
+  },
+  "remediations_performed": [
+    {
+      "finding_id": "FINDING-PG-01-PUB",
+      "severity": "CRITICAL",
+      "title": "Centralized Publication Authorization Bypass",
+      "status": "REMEDIATED",
+      "components_modified": [
+        "packages/orchestrator/publisher.py",
+        "packages/orchestrator/adaptive_reasoning.py"
+      ],
+      "verification": "17 adversarial publication tests verified; fail-closed on Gate BLOCK, REVISE, ABSTAIN, exception, Critic REJECTED, Verifier FAIL/ERROR, and missing evidence."
+    },
+    {
+      "finding_id": "FINDING-CONF-01",
+      "severity": "CRITICAL",
+      "title": "Epistemic Status and Confidence Decoupling Defect",
+      "status": "REMEDIATED",
+      "components_modified": [
+        "packages/orchestrator/adaptive_reasoning.py"
+      ],
+      "verification": "Confidence bounded to <=0.20 for UNKNOWN, <=0.45 for CONTRADICTED, <=0.50 for Gate Rejection. Exact penalties enforced (-0.30 contradiction, -0.15 missing metadata)."
+    },
+    {
+      "finding_id": "FINDING-TENANT-01",
+      "severity": "HIGH",
+      "title": "Multi-Tenant Isolation Missing from Evidence Repository",
+      "status": "REMEDIATED",
+      "components_modified": [
+        "packages/schemas/evidence.py",
+        "services/retrieval/repository_contract.py",
+        "packages/orchestrator/publisher.py"
+      ],
+      "verification": "Tenant scoping implemented in InMemoryEvidenceRepository, PostgresEvidenceRepository DDL and queries; cross-tenant deletion blocked; publication authorization halts on tenant mismatch."
+    },
+    {
+      "finding_id": "FINDING-GEM-01",
+      "severity": "HIGH",
+      "title": "Invalid Non-Existent Gemini Models in Task Router",
+      "status": "REMEDIATED",
+      "components_modified": [
+        "packages/providers/llm.py"
+      ],
+      "verification": "Router updated to point strictly to real models (gemini-2.0-flash, gemini-1.5-pro, gemini-1.5-flash, gemini-2.0-flash-lite); unconfigured state honestly reports unavailable."
+    },
+    {
+      "finding_id": "FINDING-RAG-01",
+      "severity": "HIGH",
+      "title": "Hardcoded Negative Query Cheat Strings in Adaptive Retrieval",
+      "status": "REMEDIATED",
+      "components_modified": [
+        "services/retrieval/adaptive_selector.py"
+      ],
+      "verification": "Negative string patterns removed; exact identifier retrieval wired to genuine repository lookups; RRF rebalanced (BM25 3.0 vs vector 0.4)."
+    }
+  ],
+  "staging_readiness": "GO",
+  "production_readiness": "NO-GO (Live Gemini API Key absent; execution mode offline_deterministic)"
+}

@@ -66,10 +66,12 @@ class MockEvidenceRepository(EvidenceRepositoryContract):
     def search_evidence(self, query: str, limit: int = 10):
         return list(self._records)[:limit]
 
-    def get_evidence_for_domain(self, domain, substance_id=None, lot_number=None, gtin=None, limit=10):
+    def get_evidence_for_domain(self, domain, substance_id=None, lot_number=None, gtin=None, limit=10, tenant_id=None):
         target_domain = domain.value if hasattr(domain, "value") else str(domain).lower()
         results = []
         for r in self._records:
+            if tenant_id and getattr(r, "tenant_id", None) and r.tenant_id != tenant_id:
+                continue
             rd = r.entity_type.lower()
             if target_domain in ("product", "recall") and not any(k in rd for k in ("product", "recall")):
                 continue

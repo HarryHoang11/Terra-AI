@@ -10,6 +10,7 @@ Provides pluggable, verifiable, append-only storage backends:
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -291,8 +292,13 @@ class JsonlAuditBackend(AuditStorageBackend):
         return True, f"JSONL audit ledger verified successfully ({len(entries)} entries)."
 
 
-POSTGRES_AUDIT_LEDGER_DDL = """
-CREATE TABLE IF NOT EXISTS audit_log_entries (
+def get_audit_ledger_ddl(table_name: str = "audit_log_entries") -> str:
+    """Generate idempotent DDL for the append-only audit ledger with immutability trigger."""
+    fn_name = "prevent_audit_log_modification" if table_name == "audit_log_entries" else f"prevent_{table_name}_modification"
+    trg_name = "trg_prevent_audit_log_modification" if table_name == "audit_log_entries" else f"trg_prevent_{table_name}_modification"
+
+    return f"""
+CREATE TABLE IF NOT EXISTS {table_name} (
     sequence_number BIGSERIAL PRIMARY KEY,
     audit_id VARCHAR(64) UNIQUE NOT NULL,
     timestamp TIMESTAMPTZ NOT NULL,
@@ -303,17 +309,17 @@ CREATE TABLE IF NOT EXISTS audit_log_entries (
     contains_pii BOOLEAN NOT NULL DEFAULT FALSE,
     prev_hash VARCHAR(64) NOT NULL,
     payload_sha256 VARCHAR(64) NOT NULL,
-    metadata JSONB DEFAULT '{}'::jsonb,
+    metadata JSONB DEFAULT '{{}}'::jsonb,
     created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE INDEX IF NOT EXISTS idx_audit_request_id ON audit_log_entries(request_id);
-CREATE INDEX IF NOT EXISTS idx_audit_component ON audit_log_entries(component);
-CREATE INDEX IF NOT EXISTS idx_audit_payload_sha256 ON audit_log_entries(payload_sha256);
-CREATE INDEX IF NOT EXISTS idx_audit_timestamp ON audit_log_entries(timestamp);
+CREATE INDEX IF NOT EXISTS idx_{table_name}_request_id ON {table_name}(request_id);
+CREATE INDEX IF NOT EXISTS idx_{table_name}_component ON {table_name}(component);
+CREATE INDEX IF NOT EXISTS idx_{table_name}_payload_sha256 ON {table_name}(payload_sha256);
+CREATE INDEX IF NOT EXISTS idx_{table_name}_timestamp ON {table_name}(timestamp);
 
 -- Immutability Guard: Trigger strictly blocking UPDATE and DELETE
-CREATE OR REPLACE FUNCTION prevent_audit_log_modification()
+CREATE OR REPLACE FUNCTION {fn_name}()
 RETURNS TRIGGER AS $$
 BEGIN
     RAISE EXCEPTION 'Audit ledger records are strictly append-only: UPDATE and DELETE operations are forbidden.';
@@ -323,19 +329,21 @@ $$ LANGUAGE plpgsql;
 DO $$
 BEGIN
     IF NOT EXISTS (
-        SELECT 1 FROM pg_trigger WHERE tgname = 'trg_prevent_audit_log_modification'
+        SELECT 1 FROM pg_trigger WHERE tgname = '{trg_name}'
     ) THEN
-        CREATE TRIGGER trg_prevent_audit_log_modification
-        BEFORE UPDATE OR DELETE ON audit_log_entries
+        CREATE TRIGGER {trg_name}
+        BEFORE UPDATE OR DELETE ON {table_name}
         FOR EACH ROW
-        EXECUTE FUNCTION prevent_audit_log_modification();
+        EXECUTE FUNCTION {fn_name}();
     END IF;
 END $$;
 """
 
+POSTGRES_AUDIT_LEDGER_DDL = get_audit_ledger_ddl("audit_log_entries")
+
 
 class PostgresAuditBackend(AuditStorageBackend):
-    """Production-grade PostgreSQL append-only audit ledger backend."""
+    """Production-grade PostgreSQL append-only audit ledger backend with connection pooling."""
 
     def __init__(
         self,
@@ -343,11 +351,22 @@ class PostgresAuditBackend(AuditStorageBackend):
         table_name: str = "audit_log_entries",
         connect_timeout: int = 5,
         auto_init: bool = True,
+        use_pool: bool = True,
+        pool_min_size: int = 2,
+        pool_max_size: int = 10,
+        pool_timeout: float = 5.0,
+        pool: Optional[Any] = None,
     ):
         from services.retrieval.repository_contract import get_test_database_url
         self.db_url = db_url or os.environ.get("TERRA_AUDIT_DB_URL") or get_test_database_url()
         self.table_name = table_name
         self.connect_timeout = connect_timeout
+        self.use_pool = use_pool
+        self.pool_min_size = pool_min_size
+        self.pool_max_size = pool_max_size
+        self.pool_timeout = pool_timeout
+        self._pool = pool
+        self._pool_lock = threading.RLock()
 
         if not self.db_url:
             raise AuditPersistenceError(
@@ -357,20 +376,84 @@ class PostgresAuditBackend(AuditStorageBackend):
         if auto_init:
             self.init_schema()
 
-    def _get_connection(self):
+    def _get_or_create_pool(self):
+        if self._pool is None:
+            with self._pool_lock:
+                if self._pool is None:
+                    try:
+                        from psycopg_pool import ConnectionPool
+                        self._pool = ConnectionPool(
+                            conninfo=self.db_url,
+                            min_size=self.pool_min_size,
+                            max_size=self.pool_max_size,
+                            timeout=self.pool_timeout,
+                            open=True,
+                        )
+                    except Exception as exc:
+                        clean_err = sanitize_db_credentials(exc)
+                        raise AuditPersistenceError(f"Database connection pool initialization failed: {clean_err}") from exc
+        return self._pool
+
+    @contextmanager
+    def _get_connection(self, timeout: Optional[float] = None):
+        t_val = timeout if timeout is not None else self.pool_timeout
+        if self.use_pool:
+            try:
+                pool = self._get_or_create_pool()
+                with pool.connection(timeout=t_val) as conn:
+                    yield conn
+                return
+            except Exception as exc:
+                clean_err = sanitize_db_credentials(exc)
+                raise AuditPersistenceError(f"Database connection pool error ({type(exc).__name__}): {clean_err}") from exc
+
+        # Unpooled direct TCP connection fallback
         try:
             import psycopg
-            return psycopg.connect(self.db_url, connect_timeout=self.connect_timeout)
+            conn = psycopg.connect(self.db_url, connect_timeout=int(t_val or self.connect_timeout))
         except Exception as exc:
             clean_err = sanitize_db_credentials(exc)
             raise AuditPersistenceError(f"Database connection failed: {clean_err}") from exc
 
+        try:
+            yield conn
+        finally:
+            try:
+                conn.close()
+            except Exception:
+                pass
+
+    def close(self) -> None:
+        """Release connection pool sockets and terminate background threads."""
+        with self._pool_lock:
+            if self._pool is not None:
+                try:
+                    self._pool.close()
+                except Exception:
+                    pass
+                self._pool = None
+
+    def get_pool_status(self) -> Dict[str, Any]:
+        """Inspect operational metrics and health of the audit connection pool."""
+        if not self.use_pool or self._pool is None:
+            return {"use_pool": self.use_pool, "status": "uninitialized"}
+        stats_fn = getattr(self._pool, "get_stats", None)
+        stats = stats_fn() if callable(stats_fn) else {}
+        return {
+            "use_pool": True,
+            "min_size": self.pool_min_size,
+            "max_size": self.pool_max_size,
+            "timeout": self.pool_timeout,
+            "stats": stats,
+        }
+
     def init_schema(self) -> None:
         """Create audit_log_entries table, indexes, and immutability trigger idempotently."""
         try:
-            with self._get_connection() as conn:
+            ddl = get_audit_ledger_ddl(self.table_name)
+            with self._get_connection(timeout=max(5.0, self.pool_timeout)) as conn:
                 with conn.cursor() as cur:
-                    cur.execute(POSTGRES_AUDIT_LEDGER_DDL)
+                    cur.execute(ddl)
                 conn.commit()
         except Exception as exc:
             clean_err = sanitize_db_credentials(exc)

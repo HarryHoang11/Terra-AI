@@ -1,0 +1,47 @@
+{
+  "timestamp_utc": "2026-11-23T15:07:22.662592+00:00",
+  "phase": "17.6",
+  "test_module": "tests/phase17_6/test_audit_anchoring.py",
+  "subsystem": "packages/audit/external_anchoring.py",
+  "overall_status": "PASSED (6/6 tests)",
+  "capabilities_verified": [
+    {
+      "capability": "Periodic Chain-Head Checkpointing",
+      "status": "VERIFIED",
+      "mechanism": "ExternalCheckpoint with monotonic sequence, entry count, tip hash, and Merkle root"
+    },
+    {
+      "capability": "Cryptographic Signing & Key Rotation",
+      "status": "VERIFIED",
+      "mechanism": "HMAC-SHA256 signature with key_id versioning; clean transition from v1 to v2"
+    },
+    {
+      "capability": "Chained Checkpoint Continuity",
+      "status": "VERIFIED",
+      "mechanism": "prev_checkpoint_hash linking checkpoint N to checkpoint N-1"
+    },
+    {
+      "capability": "Superuser Threat Mitigation",
+      "status": "VERIFIED",
+      "mechanism": "Catches full database recomputation attacks; external root and tip hash mismatch detected"
+    },
+    {
+      "capability": "Tail-Truncation & Rollback Detection",
+      "status": "VERIFIED",
+      "mechanism": "Height check flags missing entries when historical rows are deleted"
+    },
+    {
+      "capability": "Signature Forgery Defense",
+      "status": "VERIFIED",
+      "mechanism": "Constant-time HMAC comparison rejects forged signatures"
+    }
+  ],
+  "threat_model_assessment": {
+    "attacker_access_level": "PostgreSQL Superuser (DBA)",
+    "can_modify_historical_db_rows": "Yes (via ALTER TABLE DISABLE TRIGGER ALL)",
+    "can_recompute_db_hash_chain": "Yes (can make DB internal verify_integrity() pass)",
+    "can_bypass_external_checkpoint": "NO (lacks external HMAC secret key and WORM immutability access)",
+    "conclusion": "External cryptographic anchoring provides mathematical non-repudiation against compromised database administrators."
+  },
+  "compliance_affirmation": "Supports selected data-integrity controls relevant to US FDA 21 CFR Part 11 and EU GMP Annex 11."
+}

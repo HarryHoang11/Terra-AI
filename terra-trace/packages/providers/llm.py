@@ -238,6 +238,11 @@ class ModelTaskRouter:
                 return self.routing_table.get(TaskType.GENERAL, "gemini-2.0-flash")
         return self.routing_table.get(task_type, "gemini-2.0-flash")
 
+    @classmethod
+    def route(cls, task_type: TaskType | str) -> str:
+        """Class-level routing helper utilizing default routing table."""
+        return cls().get_model_for_task(task_type)
+
 
 class CircuitBreakerState(str, Enum):
     CLOSED = "closed"

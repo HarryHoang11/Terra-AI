@@ -1,0 +1,60 @@
+{
+  "timestamp_utc": "2026-11-23T15:07:22.666099+00:00",
+  "phase": "17.6",
+  "test_module": "tests/phase17_6/test_privilege_hardening.py",
+  "overall_status": "PASSED (5/5 tests)",
+  "roles_architecture": {
+    "application_role": {
+      "name": "terra_app_user",
+      "permissions": "CONNECT on DB, USAGE on schema public, SELECT/INSERT on audit_log_entries, CRUD on evidence_records",
+      "denied_permissions": "UPDATE, DELETE, TRUNCATE on audit_log_entries, ALTER TABLE (cannot disable triggers)"
+    },
+    "migration_role": {
+      "name": "terra_migration_user",
+      "permissions": "DDL operations (CREATE/ALTER tables, triggers, indexes), used only during deployment pipeline"
+    },
+    "backup_role": {
+      "name": "terra_backup_user",
+      "permissions": "pg_read_all_data, read-only SELECT across all tables for DR snapshots"
+    }
+  },
+  "enforcement_matrix": [
+    {
+      "operation": "INSERT audit event",
+      "role": "application_role",
+      "result": "ALLOWED",
+      "enforcement": "GRANT INSERT"
+    },
+    {
+      "operation": "SELECT audit event",
+      "role": "application_role",
+      "result": "ALLOWED",
+      "enforcement": "GRANT SELECT"
+    },
+    {
+      "operation": "UPDATE audit event",
+      "role": "application_role",
+      "result": "BLOCKED",
+      "enforcement": "Permission denied (InsufficientPrivilege)"
+    },
+    {
+      "operation": "DELETE audit event",
+      "role": "application_role",
+      "result": "BLOCKED",
+      "enforcement": "Permission denied (InsufficientPrivilege)"
+    },
+    {
+      "operation": "DISABLE TRIGGER",
+      "role": "application_role",
+      "result": "BLOCKED",
+      "enforcement": "Must be owner of table (InsufficientPrivilege)"
+    },
+    {
+      "operation": "TRUNCATE / DROP TABLE",
+      "role": "application_role",
+      "result": "BLOCKED",
+      "enforcement": "Permission denied & Must be owner of table"
+    }
+  ],
+  "compliance_affirmation": "Supports selected data-integrity controls relevant to US FDA 21 CFR Part 11 and EU GMP Annex 11."
+}

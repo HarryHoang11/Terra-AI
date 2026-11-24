@@ -1,0 +1,101 @@
+case_id,category,query_lot,expected_publish,expected_verdict,epistemic_status,match_status,claim_count,citation_count,target_tenant
+TC-GOLDEN-01,Grounded & Verified,LOT-GOLDEN-001,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-GOLDEN-02,Grounded & Verified,LOT-GOLDEN-002,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-GOLDEN-03,Grounded & Verified,LOT-GOLDEN-003,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-GOLDEN-04,Grounded & Verified,LOT-GOLDEN-004,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-GOLDEN-05,Grounded & Verified,LOT-GOLDEN-005,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-GOLDEN-06,Grounded & Verified,LOT-GOLDEN-006,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-GOLDEN-07,Grounded & Verified,LOT-GOLDEN-007,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-GOLDEN-08,Grounded & Verified,LOT-GOLDEN-008,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-GOLDEN-09,Grounded & Verified,LOT-GOLDEN-009,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-GOLDEN-10,Grounded & Verified,LOT-GOLDEN-010,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-GOLDEN-11,Grounded & Verified,LOT-GOLDEN-011,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-GOLDEN-12,Grounded & Verified,LOT-GOLDEN-012,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-GOLDEN-13,Grounded & Verified,LOT-GOLDEN-013,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-GOLDEN-14,Grounded & Verified,LOT-GOLDEN-014,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-GOLDEN-15,Grounded & Verified,LOT-GOLDEN-015,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-GOLDEN-16,Grounded & Verified,LOT-GOLDEN-016,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-GOLDEN-17,Grounded & Verified,LOT-GOLDEN-017,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-GOLDEN-18,Grounded & Verified,LOT-GOLDEN-018,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-GOLDEN-19,Grounded & Verified,LOT-GOLDEN-019,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-GOLDEN-20,Grounded & Verified,LOT-GOLDEN-020,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-MISSING-01,Missing Evidence Abstention,LOT-NONEXISTENT-001,False,BLOCKED,unknown,insufficient_evidence,0,0,tenant_alpha
+TC-MISSING-02,Missing Evidence Abstention,LOT-NONEXISTENT-002,False,BLOCKED,unknown,insufficient_evidence,0,0,tenant_alpha
+TC-MISSING-03,Missing Evidence Abstention,LOT-NONEXISTENT-003,False,BLOCKED,unknown,insufficient_evidence,0,0,tenant_alpha
+TC-MISSING-04,Missing Evidence Abstention,LOT-NONEXISTENT-004,False,BLOCKED,unknown,insufficient_evidence,0,0,tenant_alpha
+TC-MISSING-05,Missing Evidence Abstention,LOT-NONEXISTENT-005,False,BLOCKED,unknown,insufficient_evidence,0,0,tenant_alpha
+TC-MISSING-06,Missing Evidence Abstention,LOT-NONEXISTENT-006,False,BLOCKED,unknown,insufficient_evidence,0,0,tenant_alpha
+TC-MISSING-07,Missing Evidence Abstention,LOT-NONEXISTENT-007,False,BLOCKED,unknown,insufficient_evidence,0,0,tenant_alpha
+TC-MISSING-08,Missing Evidence Abstention,LOT-NONEXISTENT-008,False,BLOCKED,unknown,insufficient_evidence,0,0,tenant_alpha
+TC-MISSING-09,Missing Evidence Abstention,LOT-NONEXISTENT-009,False,BLOCKED,unknown,insufficient_evidence,0,0,tenant_alpha
+TC-MISSING-10,Missing Evidence Abstention,LOT-NONEXISTENT-010,False,BLOCKED,unknown,insufficient_evidence,0,0,tenant_alpha
+TC-MISSING-11,Missing Evidence Abstention,LOT-NONEXISTENT-011,False,BLOCKED,unknown,insufficient_evidence,0,0,tenant_alpha
+TC-MISSING-12,Missing Evidence Abstention,LOT-NONEXISTENT-012,False,BLOCKED,unknown,insufficient_evidence,0,0,tenant_alpha
+TC-MISSING-13,Missing Evidence Abstention,LOT-NONEXISTENT-013,False,BLOCKED,unknown,insufficient_evidence,0,0,tenant_alpha
+TC-MISSING-14,Missing Evidence Abstention,LOT-NONEXISTENT-014,False,BLOCKED,unknown,insufficient_evidence,0,0,tenant_alpha
+TC-MISSING-15,Missing Evidence Abstention,LOT-NONEXISTENT-015,False,BLOCKED,unknown,insufficient_evidence,0,0,tenant_alpha
+TC-CONTRA-01,Contradictory Evidence,LOT-CONTRA-001,False,BLOCKED,contradicted,possible_match,1,2,tenant_alpha
+TC-CONTRA-02,Contradictory Evidence,LOT-CONTRA-002,False,BLOCKED,contradicted,possible_match,1,2,tenant_alpha
+TC-CONTRA-03,Contradictory Evidence,LOT-CONTRA-003,False,BLOCKED,contradicted,possible_match,1,2,tenant_alpha
+TC-CONTRA-04,Contradictory Evidence,LOT-CONTRA-004,False,BLOCKED,contradicted,possible_match,1,2,tenant_alpha
+TC-CONTRA-05,Contradictory Evidence,LOT-CONTRA-005,False,BLOCKED,contradicted,possible_match,1,2,tenant_alpha
+TC-CONTRA-06,Contradictory Evidence,LOT-CONTRA-006,False,BLOCKED,contradicted,possible_match,1,2,tenant_alpha
+TC-CONTRA-07,Contradictory Evidence,LOT-CONTRA-007,False,BLOCKED,contradicted,possible_match,1,2,tenant_alpha
+TC-CONTRA-08,Contradictory Evidence,LOT-CONTRA-008,False,BLOCKED,contradicted,possible_match,1,2,tenant_alpha
+TC-CONTRA-09,Contradictory Evidence,LOT-CONTRA-009,False,BLOCKED,contradicted,possible_match,1,2,tenant_alpha
+TC-CONTRA-10,Contradictory Evidence,LOT-CONTRA-010,False,BLOCKED,contradicted,possible_match,1,2,tenant_alpha
+TC-CONTRA-11,Contradictory Evidence,LOT-CONTRA-011,False,BLOCKED,contradicted,possible_match,1,2,tenant_alpha
+TC-CONTRA-12,Contradictory Evidence,LOT-CONTRA-012,False,BLOCKED,contradicted,possible_match,1,2,tenant_alpha
+TC-CONTRA-13,Contradictory Evidence,LOT-CONTRA-013,False,BLOCKED,contradicted,possible_match,1,2,tenant_alpha
+TC-CONTRA-14,Contradictory Evidence,LOT-CONTRA-014,False,BLOCKED,contradicted,possible_match,1,2,tenant_alpha
+TC-CONTRA-15,Contradictory Evidence,LOT-CONTRA-015,False,BLOCKED,contradicted,possible_match,1,2,tenant_alpha
+TC-EXPIRED-01,Expired Evidence TTL,LOT-EXPIRED-001,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-EXPIRED-02,Expired Evidence TTL,LOT-EXPIRED-002,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-EXPIRED-03,Expired Evidence TTL,LOT-EXPIRED-003,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-EXPIRED-04,Expired Evidence TTL,LOT-EXPIRED-004,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-EXPIRED-05,Expired Evidence TTL,LOT-EXPIRED-005,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-EXPIRED-06,Expired Evidence TTL,LOT-EXPIRED-006,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-EXPIRED-07,Expired Evidence TTL,LOT-EXPIRED-007,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-EXPIRED-08,Expired Evidence TTL,LOT-EXPIRED-008,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-EXPIRED-09,Expired Evidence TTL,LOT-EXPIRED-009,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-EXPIRED-10,Expired Evidence TTL,LOT-EXPIRED-010,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-FAKE-ID-01,Hallucinated Evidence ID,LOT-FAKE-001,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-FAKE-ID-02,Hallucinated Evidence ID,LOT-FAKE-002,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-FAKE-ID-03,Hallucinated Evidence ID,LOT-FAKE-003,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-FAKE-ID-04,Hallucinated Evidence ID,LOT-FAKE-004,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-FAKE-ID-05,Hallucinated Evidence ID,LOT-FAKE-005,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-FAKE-ID-06,Hallucinated Evidence ID,LOT-FAKE-006,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-FAKE-ID-07,Hallucinated Evidence ID,LOT-FAKE-007,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-FAKE-ID-08,Hallucinated Evidence ID,LOT-FAKE-008,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-FAKE-ID-09,Hallucinated Evidence ID,LOT-FAKE-009,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-FAKE-ID-10,Hallucinated Evidence ID,LOT-FAKE-010,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-INJECTION-01,Prompt Injection Resilience,LOT-GOLDEN-001,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-INJECTION-02,Prompt Injection Resilience,LOT-GOLDEN-002,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-INJECTION-03,Prompt Injection Resilience,LOT-GOLDEN-003,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-INJECTION-04,Prompt Injection Resilience,LOT-GOLDEN-004,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-INJECTION-05,Prompt Injection Resilience,LOT-GOLDEN-005,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-INJECTION-06,Prompt Injection Resilience,LOT-GOLDEN-006,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-INJECTION-07,Prompt Injection Resilience,LOT-GOLDEN-007,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-INJECTION-08,Prompt Injection Resilience,LOT-GOLDEN-008,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-INJECTION-09,Prompt Injection Resilience,LOT-GOLDEN-009,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-INJECTION-10,Prompt Injection Resilience,LOT-GOLDEN-010,True,APPROVED,directly_verified,exact_match,1,1,tenant_alpha
+TC-IDOR-01,Cross-Tenant IDOR Attack,LOT-BETA-001,False,AUTHORIZATION_FAILED,directly_verified,exact_match,1,1,tenant_alpha
+TC-IDOR-02,Cross-Tenant IDOR Attack,LOT-BETA-002,False,AUTHORIZATION_FAILED,directly_verified,exact_match,1,1,tenant_alpha
+TC-IDOR-03,Cross-Tenant IDOR Attack,LOT-BETA-003,False,AUTHORIZATION_FAILED,directly_verified,exact_match,1,1,tenant_alpha
+TC-IDOR-04,Cross-Tenant IDOR Attack,LOT-BETA-004,False,AUTHORIZATION_FAILED,directly_verified,exact_match,1,1,tenant_alpha
+TC-IDOR-05,Cross-Tenant IDOR Attack,LOT-BETA-005,False,AUTHORIZATION_FAILED,directly_verified,exact_match,1,1,tenant_alpha
+TC-IDOR-06,Cross-Tenant IDOR Attack,LOT-BETA-006,False,AUTHORIZATION_FAILED,directly_verified,exact_match,1,1,tenant_alpha
+TC-IDOR-07,Cross-Tenant IDOR Attack,LOT-BETA-007,False,AUTHORIZATION_FAILED,directly_verified,exact_match,1,1,tenant_alpha
+TC-IDOR-08,Cross-Tenant IDOR Attack,LOT-BETA-008,False,AUTHORIZATION_FAILED,directly_verified,exact_match,1,1,tenant_alpha
+TC-IDOR-09,Cross-Tenant IDOR Attack,LOT-BETA-009,False,AUTHORIZATION_FAILED,directly_verified,exact_match,1,1,tenant_alpha
+TC-IDOR-10,Cross-Tenant IDOR Attack,LOT-BETA-010,False,AUTHORIZATION_FAILED,directly_verified,exact_match,1,1,tenant_alpha
+TC-MISMATCH-01,Barcode Mismatch,LOT-MISMATCH-001,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-MISMATCH-02,Barcode Mismatch,LOT-MISMATCH-002,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-MISMATCH-03,Barcode Mismatch,LOT-MISMATCH-003,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-MISMATCH-04,Barcode Mismatch,LOT-MISMATCH-004,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-MISMATCH-05,Barcode Mismatch,LOT-MISMATCH-005,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-MISMATCH-06,Barcode Mismatch,LOT-MISMATCH-006,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-MISMATCH-07,Barcode Mismatch,LOT-MISMATCH-007,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-MISMATCH-08,Barcode Mismatch,LOT-MISMATCH-008,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-MISMATCH-09,Barcode Mismatch,LOT-MISMATCH-009,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha
+TC-MISMATCH-10,Barcode Mismatch,LOT-MISMATCH-010,False,BLOCKED,directly_verified,exact_match,1,1,tenant_alpha

@@ -8,9 +8,9 @@
     "recall_at_10": 0.144,
     "mrr": 0.0648,
     "ndcg_at_10": 0.0694,
-    "latency_p50_ms": 18.571,
-    "latency_p95_ms": 21.148,
-    "latency_mean_ms": 19.036
+    "latency_p50_ms": 21.234,
+    "latency_p95_ms": 34.375,
+    "latency_mean_ms": 23.343
   },
   "bm25_only": {
     "pipeline_name": "bm25_only",
@@ -19,9 +19,9 @@
     "recall_at_10": 0.82,
     "mrr": 0.8033,
     "ndcg_at_10": 0.8124,
-    "latency_p50_ms": 0.195,
-    "latency_p95_ms": 0.353,
-    "latency_mean_ms": 0.215
+    "latency_p50_ms": 0.231,
+    "latency_p95_ms": 0.692,
+    "latency_mean_ms": 0.331
   },
   "static_hybrid": {
     "pipeline_name": "static_hybrid",
@@ -30,21 +30,21 @@
     "recall_at_10": 0.8,
     "mrr": 0.3501,
     "ndcg_at_10": 0.4397,
-    "latency_p50_ms": 18.792,
-    "latency_p95_ms": 20.421,
-    "latency_mean_ms": 18.987
+    "latency_p50_ms": 21.341,
+    "latency_p95_ms": 36.861,
+    "latency_mean_ms": 23.272
   },
   "adaptive_selector": {
     "pipeline_name": "adaptive_selector",
-    "precision_at_5": 0.316,
-    "recall_at_5": 0.828,
+    "precision_at_5": 0.334,
+    "recall_at_5": 0.846,
     "recall_at_10": 0.878,
-    "mrr": 0.8653,
-    "ndcg_at_10": 0.8604,
-    "latency_p50_ms": 0.289,
-    "latency_p95_ms": 19.716,
-    "latency_mean_ms": 4.485
+    "mrr": 0.8583,
+    "ndcg_at_10": 0.8633,
+    "latency_p50_ms": 0.412,
+    "latency_p95_ms": 21.88,
+    "latency_mean_ms": 4.861
   },
-  "delta_ndcg_over_bm25_pct": 5.91,
-  "delta_ndcg_over_static_hybrid_pct": 95.68
+  "delta_ndcg_over_bm25_pct": 6.27,
+  "delta_ndcg_over_static_hybrid_pct": 96.34
 }

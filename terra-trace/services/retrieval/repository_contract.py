@@ -10,16 +10,14 @@ Formal contract and implementations for EvidenceRecord persistence:
 
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
+from abc import ABC
 from contextlib import contextmanager
-from datetime import datetime, timezone
 import json
 import math
 import os
 from pathlib import Path
 import threading
-from typing import Any, Dict, List, Optional, Set, Tuple
-from pydantic import BaseModel, Field
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 from packages.schemas.evidence import (
     EvidenceRecord,
@@ -179,30 +177,32 @@ def sanitize_db_url(url: Optional[str]) -> str:
 
 
 def sanitize_error_message(msg: Any) -> str:
-    """Strip any embedded credentials (e.g. user:password@host) from error messages."""
+    """Strip any embedded credentials (e.g. user:password@host, API keys, tokens) from error messages."""
     import re
-    return re.sub(r":([^:@\s]+)@", ":***@", str(msg))
+    text = str(msg)
+    # 1. Redact URL passwords: user:password@host -> user:***@host
+    text = re.sub(r":([^:@\s]+)@", ":***@", text)
+    # 2. Redact Google / Gemini API keys (AIza...)
+    text = re.sub(r"AIza[0-9A-Za-z-_]{35}", "[REDACTED_API_KEY]", text)
+    # 3. Redact key-value secrets: api_key=..., token=..., secret=..., password=...
+    text = re.sub(r"(?i)(api[_-]?key|token|secret|password)\s*[:=]\s*([^\s,;]+)", r"\1=[REDACTED]", text)
+    # 4. Redact Bearer tokens
+    text = re.sub(r"(?i)bearer\s+[A-Za-z0-9\-\._~\+\/]+=*", "Bearer [REDACTED]", text)
+    return text
 
 
 class EvidenceRepositoryContract(ABC):
     """Abstract interface contract for evidence repositories with multi-tenant scoping."""
 
     def get_by_id(self, evidence_id: str, tenant_id: Optional[str] = None) -> Optional[EvidenceRecord]:
-        if hasattr(self, "get"):
-            return self.get(evidence_id, tenant_id=tenant_id)
-        return None
+        raise NotImplementedError(f"{self.__class__.__name__} does not implement 'get_by_id'.")
 
     def get_evidence_by_id(self, evidence_id: str, tenant_id: Optional[str] = None) -> Optional[EvidenceRecord]:
         """Alias for get_by_id."""
         return self.get_by_id(evidence_id, tenant_id=tenant_id)
 
-    def list_all(self, tenant_id: Optional[str] = None) -> List[EvidenceRecord]:
-        if hasattr(self, "_store") and isinstance(self._store, dict):
-            return [
-                r for r in self._store.values()
-                if not tenant_id or getattr(r, "tenant_id", None) in (None, "", "public", "default", tenant_id)
-            ]
-        return []
+    def list_all(self, tenant_id: Optional[str] = None, limit: int = 1000) -> List[EvidenceRecord]:
+        raise NotImplementedError(f"{self.__class__.__name__} does not implement 'list_all'.")
 
     def search_evidence(
         self,
@@ -211,9 +211,9 @@ class EvidenceRepositoryContract(ABC):
         limit: int = 10,
         tenant_id: Optional[str] = None,
     ) -> List[EvidenceRecord]:
-        records = self.list_all(tenant_id=tenant_id)
+        records = self.list_all(tenant_id=tenant_id, limit=limit)
         q_lower = query.lower()
-        matched = []
+        matched: List[EvidenceRecord] = []
         for r in records:
             text = f"{r.publisher} {r.entity_type} {r.lot_or_barcode or ''} {r.extracted_fields}".lower()
             if any(term in text for term in q_lower.split()):
@@ -229,11 +229,11 @@ class EvidenceRepositoryContract(ABC):
         limit: int = 10,
         tenant_id: Optional[str] = None,
     ) -> List[EvidenceRecord]:
-        records = self.list_all(tenant_id=tenant_id)
+        records = self.list_all(tenant_id=tenant_id, limit=limit)
         target_domain = domain.value if hasattr(domain, "value") else str(domain).lower()
-        matched = []
+        matched: List[EvidenceRecord] = []
         for r in records:
-            r_domain = getattr(r, "domain", None) or r.entity_type or r.extracted_fields.get("domain")
+            r_domain = getattr(r, "domain", None) or r.entity_type or (r.extracted_fields.get("domain") if r.extracted_fields else None)
             if r_domain is not None:
                 rd_str = r_domain.value if hasattr(r_domain, "value") else str(r_domain).lower()
                 if target_domain in ("product", "recall") and not any(k in rd_str for k in ("product", "recall")):
@@ -244,12 +244,13 @@ class EvidenceRepositoryContract(ABC):
                     continue
                 elif target_domain in ("substance", "chemical") and not any(k in rd_str for k in ("substance", "chemical", "cas")):
                     continue
+            ef: Dict[str, Any] = r.extracted_fields or {}
             if lot_number:
-                lot_match = (r.lot_or_barcode == lot_number) or (isinstance(r.extracted_fields, dict) and (r.extracted_fields.get("lot") == lot_number or r.extracted_fields.get("lot_number") == lot_number or lot_number in str(r.extracted_fields)))
+                lot_match = (r.lot_or_barcode == lot_number) or (ef.get("lot") == lot_number or ef.get("lot_number") == lot_number or lot_number in str(ef))
                 if not lot_match:
                     continue
             if gtin:
-                gtin_match = (r.lot_or_barcode == gtin) or (isinstance(r.extracted_fields, dict) and (r.extracted_fields.get("barcode") == gtin or r.extracted_fields.get("gtin") == gtin or gtin in str(r.extracted_fields)))
+                gtin_match = (r.lot_or_barcode == gtin) or (ef.get("barcode") == gtin or ef.get("gtin") == gtin or gtin in str(ef))
                 if not gtin_match:
                     continue
             matched.append(r)
@@ -273,14 +274,19 @@ class InMemoryEvidenceRepository(EvidenceRepositoryContract):
     def _is_accessible(self, record: EvidenceRecord, tenant_id: Optional[str] = None) -> bool:
         """Enforce strict tenant scoping: tenant-private records are only visible to their owning tenant."""
         rec_tenant = getattr(record, "tenant_id", None)
-        if not tenant_id:
-            return rec_tenant in (None, "", "public", "default")
-        return rec_tenant in (None, "", "public", "default", tenant_id)
+        if tenant_id is not None:
+            clean_tenant = tenant_id.strip() if isinstance(tenant_id, str) else str(tenant_id)
+            if not clean_tenant or "\x00" in clean_tenant:
+                return False
+            if clean_tenant in ("default", "public"):
+                return rec_tenant in (None, "", "public", "default")
+            return rec_tenant in (clean_tenant, "public")
+        return rec_tenant in (None, "", "public", "default")
 
-    def list_all(self, tenant_id: Optional[str] = None) -> List[EvidenceRecord]:
+    def list_all(self, tenant_id: Optional[str] = None, limit: int = 1000) -> List[EvidenceRecord]:
         """Return all persisted evidence records scoped to authorized tenant."""
         with self._lock:
-            return [r for r in self._store.values() if self._is_accessible(r, tenant_id)]
+            return [r for r in self._store.values() if self._is_accessible(r, tenant_id)][:limit]
 
     def save(
         self,
@@ -298,12 +304,12 @@ class InMemoryEvidenceRepository(EvidenceRepositoryContract):
             if existing is not None:
                 existing_status_str = (
                     existing.review_status.value.lower()
-                    if isinstance(existing.review_status, ReviewStatus)
+                    if hasattr(existing.review_status, "value")
                     else str(existing.review_status).lower()
                 )
                 incoming_status_str = (
                     record.review_status.value.lower()
-                    if isinstance(record.review_status, ReviewStatus)
+                    if hasattr(record.review_status, "value")
                     else str(record.review_status).lower()
                 )
 
@@ -402,8 +408,8 @@ class InMemoryEvidenceRepository(EvidenceRepositoryContract):
             if existing is None:
                 raise EvidenceRepositoryError(f"Evidence record '{evidence_id}' does not exist.")
 
-            target = ReviewStatus(new_status) if isinstance(new_status, str) else new_status
-            curr = existing.review_status if isinstance(existing.review_status, ReviewStatus) else ReviewStatus(existing.review_status)
+            target = ReviewStatus(new_status) if not isinstance(new_status, ReviewStatus) else new_status
+            curr = existing.review_status if hasattr(existing.review_status, "value") else ReviewStatus(existing.review_status)
 
             validate_review_status_transition(curr, target)
             updated = existing.model_copy(update={"review_status": target})
@@ -425,7 +431,7 @@ class InMemoryEvidenceRepository(EvidenceRepositoryContract):
         if not self.is_connected:
             raise DatabaseConnectionError("Cannot read from database: connection is offline.")
         with self._lock:
-            results = []
+            results: List[EvidenceRecord] = []
             for eid in evidence_ids:
                 rec = self._store.get(eid)
                 if rec and self._is_accessible(rec, tenant_id):
@@ -468,7 +474,7 @@ class InMemoryEvidenceRepository(EvidenceRepositoryContract):
                 )
             status_str = (
                 existing.review_status.value.lower()
-                if isinstance(existing.review_status, ReviewStatus)
+                if hasattr(existing.review_status, "value")
                 else str(existing.review_status).lower()
             )
             if status_str in VERIFIED_STATUSES:
@@ -523,6 +529,20 @@ class InMemoryEvidenceRepository(EvidenceRepositoryContract):
             candidates.sort(key=lambda item: item[1])
             return candidates[:top_k]
 
+    def vector_search(
+        self,
+        query_embedding: List[float],
+        limit: int = 5,
+        tenant_id: Optional[str] = None,
+    ) -> List[EvidenceRecord]:
+        """Convenience alias for vector similarity retrieval returning list of EvidenceRecord."""
+        results = self.search_by_vector(query_embedding, top_k=limit, tenant_id=tenant_id)
+        return [r for r, _ in results]
+
+    def close(self) -> None:
+        """Gracefully close in-memory repository (no-op for API parity with PostgreSQL)."""
+        pass
+
     def _log_audit(self, event_type: str, incoming: EvidenceRecord, existing: EvidenceRecord) -> None:
         if self.audit_logger is not None:
             try:
@@ -561,7 +581,7 @@ class InMemoryEvidenceRepository(EvidenceRepositoryContract):
             "raw_artifact_hash": record.raw_artifact_hash,
             "extracted_fields": record.extracted_fields,
             "confidence_components": record.confidence_components,
-            "review_status": record.review_status.value if isinstance(record.review_status, ReviewStatus) else record.review_status,
+            "review_status": record.review_status.value if hasattr(record.review_status, "value") else str(record.review_status),
             "tenant_id": record.tenant_id or "default",
         }
 
@@ -661,11 +681,14 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
     def _get_connection(self, connect_timeout: Optional[int] = None):
         """Acquire a connection from the pool or via direct TCP connection with clean lifecycle."""
         import sys
+        if not self.db_url:
+            raise DatabaseConnectionError("No database URL provided or found in environment.")
+        db_url: str = self.db_url
         if self.use_pool:
             timeout_val = float(connect_timeout if connect_timeout is not None else self.pool_timeout)
             try:
                 pool = PostgresConnectionPoolManager.get_pool(
-                    self.db_url,
+                    db_url,
                     min_size=self.pool_min_size,
                     max_size=self.pool_max_size,
                     timeout=timeout_val,
@@ -693,7 +716,7 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
             import psycopg
             from pgvector.psycopg import register_vector
             timeout = connect_timeout if connect_timeout is not None else self.default_connect_timeout
-            conn = psycopg.connect(self.db_url, connect_timeout=timeout)
+            conn = psycopg.connect(db_url, connect_timeout=timeout)
             register_vector(conn)
         except Exception as exc:
             clean_err = sanitize_error_message(exc)
@@ -721,7 +744,8 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
         )
         if pool is None:
             return {"use_pool": False, "status": "unavailable"}
-        stats = getattr(pool, "get_stats", lambda: {})()
+        stats_fn = getattr(pool, "get_stats", None)
+        stats: Dict[str, Any] = stats_fn() if callable(stats_fn) else {}
         return {
             "use_pool": True,
             "min_size": self.pool_min_size,
@@ -750,10 +774,11 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
             with self._get_connection() as conn:
                 with conn.cursor() as cur:
                     cur.execute("SELECT version();")
-                    pg_ver = cur.fetchone()[0]
-                    cur.execute("SELECT extversion FROM pg_extension WHERE extname = 'vector';")
                     row = cur.fetchone()
-                    vec_ver = row[0] if row else "not_installed"
+                    pg_ver = str(row[0]) if row else "unknown"
+                    cur.execute("SELECT extversion FROM pg_extension WHERE extname = 'vector';")
+                    row2 = cur.fetchone()
+                    vec_ver = str(row2[0]) if row2 else "not_installed"
                     return True, pg_ver, vec_ver
         except Exception as exc:
             clean_err = sanitize_error_message(exc)
@@ -794,11 +819,11 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
                     existing_row = cur.fetchone()
 
                     if existing_row is not None:
-                        e_id, e_source, e_pub, e_hash, e_fields, e_status, e_lot, e_ent_type, e_ent_id = existing_row
+                        _e_id, e_source, e_pub, e_hash, e_fields, e_status, e_lot, e_ent_type, e_ent_id = existing_row
                         existing_status_str = e_status.lower() if isinstance(e_status, str) else str(e_status).lower()
                         incoming_status_str = (
                             record.review_status.value.lower()
-                            if isinstance(record.review_status, ReviewStatus)
+                            if hasattr(record.review_status, "value")
                             else str(record.review_status).lower()
                         )
                         is_verified = existing_status_str in VERIFIED_STATUSES
@@ -806,7 +831,7 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
                         if is_verified:
                             # Invariant 1: Idempotent re-ingestion of verified record:
                             # If artifact hash, provenance, metadata, and payload match, preserve verified record
-                            existing_extracted = e_fields if isinstance(e_fields, dict) else (json.loads(e_fields) if e_fields else {})
+                            existing_extracted: Dict[str, Any] = e_fields if isinstance(e_fields, dict) else (json.loads(str(e_fields)) if e_fields else {})
                             is_identical = (
                                 record.raw_artifact_hash == e_hash
                                 and record.source_id == e_source
@@ -904,8 +929,8 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
                             conf_json = json.dumps(record.confidence_components)
                             rev_status = (
                                 record.review_status.value
-                                if isinstance(record.review_status, ReviewStatus)
-                                else record.review_status
+                                if hasattr(record.review_status, "value")
+                                else str(record.review_status)
                             )
                             cur.execute(
                                 update_sql,
@@ -952,8 +977,8 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
                     conf_json = json.dumps(record.confidence_components)
                     rev_status = (
                         record.review_status.value
-                        if isinstance(record.review_status, ReviewStatus)
-                        else record.review_status
+                        if hasattr(record.review_status, "value")
+                        else str(record.review_status)
                     )
                     cur.execute(
                         insert_sql,
@@ -992,7 +1017,7 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
         reviewer_note: Optional[str] = None,
     ) -> EvidenceRecord:
         """Advance review status obeying allowed lifecycle transitions."""
-        target = ReviewStatus(new_status) if isinstance(new_status, str) else new_status
+        target = new_status if isinstance(new_status, ReviewStatus) else ReviewStatus(new_status)
         try:
             with self._get_connection() as conn:
                 with conn.cursor() as cur:
@@ -1010,14 +1035,17 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
                         (target.value, evidence_id),
                     )
                 conn.commit()
-            return self.get_by_id(evidence_id)
+            rec = self.get_by_id(evidence_id)
+            if rec is None:
+                raise EvidenceRepositoryError(f"Evidence record '{evidence_id}' could not be re-fetched after update.")
+            return rec
         except (EvidenceOverwriteError, EvidenceRepositoryError, ValueError):
             raise
         except Exception as exc:
             clean_err = sanitize_error_message(exc)
             raise DatabaseConnectionError(f"Failed to update review status for '{evidence_id}': {clean_err}") from exc
 
-    def _log_audit_pg(self, event_type: str, incoming: EvidenceRecord, existing_row: Tuple[Any, ...]) -> None:
+    def _log_audit_pg(self, event_type: str, incoming: EvidenceRecord, existing_row: Sequence[Any]) -> None:
         if self.audit_logger is not None:
             try:
                 self.audit_logger.log_event(
@@ -1037,21 +1065,31 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
             except Exception:
                 pass
 
-    def _row_to_record(self, row: tuple) -> EvidenceRecord:
-        geo_data = row[11]
-        geo = GeoPoint.model_validate(geo_data) if geo_data else None
+    def _row_to_record(self, row: Sequence[Any]) -> EvidenceRecord:
+        if len(row) < 16:
+            raise EvidenceRepositoryError(
+                f"Database row returned fewer columns than expected ({len(row)} < 16)."
+            )
 
-        extracted = row[13] if isinstance(row[13], dict) else (json.loads(row[13]) if row[13] else {})
-        conf = row[14] if isinstance(row[14], dict) else (json.loads(row[14]) if row[14] else {})
-        tenant_id = row[18] if len(row) > 18 else "default"
+        geo_data = row[11]
+        geo_dict = geo_data if isinstance(geo_data, dict) else (json.loads(geo_data) if geo_data else None)
+        geo = GeoPoint.model_validate(geo_dict) if geo_dict else None
+
+        extracted: Dict[str, Any] = (
+            row[13] if isinstance(row[13], dict) else (json.loads(row[13]) if row[13] else {})
+        )
+        conf: Dict[str, Any] = (
+            row[14] if isinstance(row[14], dict) else (json.loads(row[14]) if row[14] else {})
+        )
+        tenant_id: str = str(row[18]) if len(row) > 18 and row[18] is not None else "default"
 
         return EvidenceRecord(
-            evidence_id=row[0],
-            source_id=row[1],
+            evidence_id=str(row[0]),
+            source_id=str(row[1]),
             source_url=row[2],
-            publisher=row[3],
-            entity_type=row[4],
-            entity_id=row[5],
+            publisher=str(row[3]),
+            entity_type=str(row[4]),
+            entity_id=str(row[5]) if row[5] is not None else None,
             tenant_id=tenant_id,
             published_at=row[6],
             fetched_at=row[7],
@@ -1059,7 +1097,7 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
             valid_to=row[9],
             lot_or_barcode=row[10],
             geo=geo,
-            raw_artifact_hash=row[12],
+            raw_artifact_hash=str(row[12]),
             extracted_fields=extracted,
             confidence_components=conf,
             review_status=ReviewStatus(row[15]) if row[15] in ReviewStatus._value2member_map_ else ReviewStatus.RAW,
@@ -1078,11 +1116,14 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
                         "FROM evidence_records WHERE evidence_id = %s"
                     )
                     params: List[Any] = [evidence_id]
-                    if tenant_id:
+                    if tenant_id is not None:
+                        clean_tenant = tenant_id.strip() if isinstance(tenant_id, str) else str(tenant_id)
+                        if not clean_tenant or "\x00" in clean_tenant:
+                            return None
                         query += " AND (tenant_id = %s OR tenant_id = 'public' OR tenant_id IS NULL);"
-                        params.append(tenant_id)
+                        params.append(clean_tenant)
                     else:
-                        query += ";"
+                        query += " AND (tenant_id = 'public' OR tenant_id = 'default' OR tenant_id IS NULL);"
                     cur.execute(query, tuple(params))
                     row = cur.fetchone()
                     if not row:
@@ -1107,11 +1148,14 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
                         "FROM evidence_records WHERE evidence_id = ANY(%s)"
                     )
                     params: List[Any] = [evidence_ids]
-                    if tenant_id:
+                    if tenant_id is not None:
+                        clean_tenant = tenant_id.strip() if isinstance(tenant_id, str) else str(tenant_id)
+                        if not clean_tenant or "\x00" in clean_tenant:
+                            return []
                         query += " AND (tenant_id = %s OR tenant_id = 'public' OR tenant_id IS NULL);"
-                        params.append(tenant_id)
+                        params.append(clean_tenant)
                     else:
-                        query += ";"
+                        query += " AND (tenant_id = 'public' OR tenant_id = 'default' OR tenant_id IS NULL);"
                     cur.execute(query, tuple(params))
                     rows = cur.fetchall()
                     return [self._row_to_record(r) for r in rows]
@@ -1119,7 +1163,7 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
             clean_err = sanitize_error_message(exc)
             raise DatabaseConnectionError(f"Failed to batch query database for IDs {evidence_ids}: {clean_err}") from exc
 
-    def list_all(self, limit: int = 1000, tenant_id: Optional[str] = None) -> List[EvidenceRecord]:
+    def list_all(self, tenant_id: Optional[str] = None, limit: int = 1000) -> List[EvidenceRecord]:
         """Retrieve all records up to limit scoped to tenant."""
         try:
             with self._get_connection() as conn:
@@ -1132,9 +1176,14 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
                         "FROM evidence_records"
                     )
                     params: List[Any] = []
-                    if tenant_id:
+                    if tenant_id is not None:
+                        clean_tenant = tenant_id.strip() if isinstance(tenant_id, str) else str(tenant_id)
+                        if not clean_tenant or "\x00" in clean_tenant:
+                            return []
                         query += " WHERE (tenant_id = %s OR tenant_id = 'public' OR tenant_id IS NULL)"
-                        params.append(tenant_id)
+                        params.append(clean_tenant)
+                    else:
+                        query += " WHERE (tenant_id = 'public' OR tenant_id = 'default' OR tenant_id IS NULL)"
                     query += " ORDER BY created_at DESC LIMIT %s;"
                     params.append(limit)
                     cur.execute(query, tuple(params))
@@ -1157,11 +1206,14 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
                         "FROM evidence_records WHERE lot_or_barcode = %s"
                     )
                     params: List[Any] = [lot_or_barcode]
-                    if tenant_id:
+                    if tenant_id is not None:
+                        clean_tenant = tenant_id.strip() if isinstance(tenant_id, str) else str(tenant_id)
+                        if not clean_tenant or "\x00" in clean_tenant:
+                            return []
                         query += " AND (tenant_id = %s OR tenant_id = 'public' OR tenant_id IS NULL);"
-                        params.append(tenant_id)
+                        params.append(clean_tenant)
                     else:
-                        query += ";"
+                        query += " AND (tenant_id = 'public' OR tenant_id = 'default' OR tenant_id IS NULL);"
                     cur.execute(query, tuple(params))
                     rows = cur.fetchall()
                     return [self._row_to_record(r) for r in rows]
@@ -1182,11 +1234,14 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
                         "FROM evidence_records WHERE entity_id = %s"
                     )
                     params: List[Any] = [entity_id]
-                    if tenant_id:
+                    if tenant_id is not None:
+                        clean_tenant = tenant_id.strip() if isinstance(tenant_id, str) else str(tenant_id)
+                        if not clean_tenant or "\x00" in clean_tenant:
+                            return []
                         query += " AND (tenant_id = %s OR tenant_id = 'public' OR tenant_id IS NULL);"
-                        params.append(tenant_id)
+                        params.append(clean_tenant)
                     else:
-                        query += ";"
+                        query += " AND (tenant_id = 'public' OR tenant_id = 'default' OR tenant_id IS NULL);"
                     cur.execute(query, tuple(params))
                     rows = cur.fetchall()
                     return [self._row_to_record(r) for r in rows]
@@ -1219,14 +1274,19 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
                         "FROM evidence_records WHERE vector_embedding IS NOT NULL"
                     )
                     params: List[Any] = [query_embedding]
-                    if tenant_id:
+                    if tenant_id is not None:
+                        clean_tenant = tenant_id.strip() if isinstance(tenant_id, str) else str(tenant_id)
+                        if not clean_tenant or "\x00" in clean_tenant:
+                            return []
                         query += " AND (tenant_id = %s OR tenant_id = 'public' OR tenant_id IS NULL)"
-                        params.append(tenant_id)
+                        params.append(clean_tenant)
+                    else:
+                        query += " AND (tenant_id = 'public' OR tenant_id = 'default' OR tenant_id IS NULL)"
                     query += " ORDER BY cosine_dist ASC LIMIT %s;"
                     params.append(top_k)
                     cur.execute(query, tuple(params))
                     rows = cur.fetchall()
-                    results = []
+                    results: List[Tuple[EvidenceRecord, float]] = []
                     for r in rows:
                         rec = self._row_to_record(r[:-1])
                         dist = float(r[-1])
@@ -1258,11 +1318,21 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
                         return False
                     status_str = row[0].lower() if isinstance(row[0], str) else str(row[0]).lower()
                     rec_tenant = row[1] if len(row) > 1 else None
-                    if tenant_id and rec_tenant and rec_tenant not in (tenant_id, "default", "public"):
-                        raise EvidenceRepositoryError(
-                            f"Cross-tenant deletion prohibited: cannot delete record '{evidence_id}' "
-                            f"belonging to tenant '{rec_tenant}' from tenant context '{tenant_id}'."
-                        )
+                    if tenant_id is not None:
+                        clean_tenant = tenant_id.strip() if isinstance(tenant_id, str) else str(tenant_id)
+                        if not clean_tenant or "\x00" in clean_tenant:
+                            raise EvidenceRepositoryError("Invalid or empty tenant context for deletion.")
+                        if rec_tenant and rec_tenant not in (clean_tenant, "default", "public"):
+                            raise EvidenceRepositoryError(
+                                f"Cross-tenant deletion prohibited: cannot delete record '{evidence_id}' "
+                                f"belonging to tenant '{rec_tenant}' from tenant context '{clean_tenant}'."
+                            )
+                    else:
+                        if rec_tenant and rec_tenant not in ("default", "public"):
+                            raise EvidenceRepositoryError(
+                                f"Cross-tenant deletion prohibited: cannot delete private tenant record '{evidence_id}' "
+                                f"belonging to tenant '{rec_tenant}' without tenant authorization context."
+                            )
                     if status_str in VERIFIED_STATUSES:
                         raise EvidenceOverwriteError(f"Cannot delete verified evidence record '{evidence_id}'.")
                     cur.execute("DELETE FROM evidence_records WHERE evidence_id = %s;", (evidence_id,))

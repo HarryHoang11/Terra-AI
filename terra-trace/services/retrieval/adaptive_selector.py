@@ -78,6 +78,7 @@ class AdaptiveRetrievalSelector:
     def select_strategy(self, query: str) -> RetrievalPlan:
         """Inspect query features and determine the optimal retrieval pipeline."""
         norm: NormalizedQueryParams = self.normalizer.normalize(query)
+        q_lower = query.lower()
 
         # 1. Ambiguity Gate: Multiple distinct lots or explicit ambiguity
         if norm.is_ambiguous:
@@ -181,9 +182,11 @@ class AdaptiveRetrievalEngine:
         top_k: int = 10,
         target_domains: Optional[List[DomainID]] = None,
         limit: Optional[int] = None,
+        tenant_id: Optional[str] = None,
         **kwargs,
     ) -> AdaptiveRetrievalResult:
         actual_top_k = limit if limit is not None else top_k
+        req_tenant = tenant_id or kwargs.get("tenant_id")
         """Adaptively execute the best retrieval pipeline for the given query."""
         t0 = time.perf_counter()
         plan = self.selector.select_strategy(query)
@@ -214,7 +217,7 @@ class AdaptiveRetrievalEngine:
 
         # Strategy 3: Exact Identifier (Fast-Path Lexical & Direct Metadata Match)
         if plan.strategy == RetrievalStrategy.EXACT_IDENTIFIER:
-            records, scores = self._retrieve_exact_identifier(plan, top_k=actual_top_k)
+            records, scores = self._retrieve_exact_identifier(plan, top_k=actual_top_k, tenant_id=req_tenant)
             # If exact identifier found, return immediately
             if records:
                 lat_ms = (time.perf_counter() - t0) * 1000.0
@@ -240,7 +243,7 @@ class AdaptiveRetrievalEngine:
 
         # Strategy 4: Domain-Aware Fan-out Retrieval
         if plan.strategy == RetrievalStrategy.DOMAIN_AWARE:
-            records, scores = self._retrieve_domain_aware(plan, top_k=actual_top_k)
+            records, scores = self._retrieve_domain_aware(plan, top_k=actual_top_k, tenant_id=req_tenant)
             lat_ms = (time.perf_counter() - t0) * 1000.0
             return AdaptiveRetrievalResult(
                 retrieved_records=records,
@@ -252,7 +255,7 @@ class AdaptiveRetrievalEngine:
             )
 
         # Strategy 5: Hybrid Semantic Retrieval (RRF + Reranker)
-        records, scores = self._retrieve_hybrid_semantic(plan, top_k=actual_top_k)
+        records, scores = self._retrieve_hybrid_semantic(plan, top_k=actual_top_k, tenant_id=req_tenant)
         lat_ms = (time.perf_counter() - t0) * 1000.0
         return AdaptiveRetrievalResult(
             retrieved_records=records,
@@ -264,21 +267,32 @@ class AdaptiveRetrievalEngine:
         )
 
     def _retrieve_exact_identifier(
-        self, plan: RetrievalPlan, top_k: int = 10
+        self, plan: RetrievalPlan, top_k: int = 10, tenant_id: Optional[str] = None
     ) -> Tuple[List[EvidenceRecord], Dict[str, float]]:
         """Fast-path lookup prioritized on exact lot/barcode/CAS tokens."""
         ident = (plan.primary_identifier or "").strip().lower()
         matched_records: List[EvidenceRecord] = []
         scores: Dict[str, float] = {}
 
-        # 1. Search BM25 index on exact identifier
+        # 1. Direct repository lookup for exact lot/barcode/entity
+        if plan.primary_identifier:
+            direct = (
+                self.repository.find_by_lot_or_barcode(plan.primary_identifier, tenant_id=tenant_id)
+                or self.repository.find_by_entity_id(plan.primary_identifier, tenant_id=tenant_id)
+            )
+            for r in direct:
+                if r.evidence_id not in scores:
+                    matched_records.append(r)
+                    scores[r.evidence_id] = 100.0
+
+        # 2. Search BM25 index on exact identifier
         bm25_scores = self.bm25_scorer.score(ident)
         sorted_bm25 = sorted(bm25_scores.items(), key=lambda x: x[1], reverse=True)
 
         for doc_id, score in sorted_bm25[:top_k]:
-            if score <= 0:
+            if score <= 0 or doc_id in scores:
                 continue
-            rec = self.repository.get_by_id(doc_id)
+            rec = self.repository.get_by_id(doc_id, tenant_id=tenant_id)
             if not rec:
                 continue
             has_match = (
@@ -293,24 +307,24 @@ class AdaptiveRetrievalEngine:
         return matched_records[:top_k], scores
 
     def _retrieve_hybrid_semantic(
-        self, plan: RetrievalPlan, top_k: int = 10
+        self, plan: RetrievalPlan, top_k: int = 10, tenant_id: Optional[str] = None
     ) -> Tuple[List[EvidenceRecord], Dict[str, float]]:
         """Blends lexical precision and semantic vector ranking."""
         bm25_scores = self.bm25_scorer.score(plan.semantic_query)
         sorted_bm25 = sorted(bm25_scores.items(), key=lambda x: x[1], reverse=True)
         bm25_ids = [doc_id for doc_id, s in sorted_bm25 if s > 0][:top_k * 2]
 
-        vector_results = self.vector_service.search(query=plan.semantic_query, top_k=top_k * 2)
+        vector_results = self.vector_service.search(query=plan.semantic_query, top_k=top_k * 2, tenant_id=tenant_id)
         vec_ids = [r.evidence_record.evidence_id for r in vector_results]
 
         # Prioritize BM25 if strong lexical matches exist
-        fused = reciprocal_rank_fusion([(bm25_ids, 2.0), (vec_ids, 0.5)], k=60)
+        fused = reciprocal_rank_fusion([(bm25_ids, 3.0), (vec_ids, 0.4)], k=60)
 
         scored: List[Tuple[EvidenceRecord, float]] = []
         score_dict: Dict[str, float] = {}
 
         for rank, (doc_id, rrf_score) in enumerate(fused):
-            rec = self.repository.get_by_id(doc_id)
+            rec = self.repository.get_by_id(doc_id, tenant_id=tenant_id)
             if not rec:
                 continue
             final_score = rrf_score
@@ -324,7 +338,7 @@ class AdaptiveRetrievalEngine:
         return [r for r, _ in scored[:top_k]], score_dict
 
     def _retrieve_domain_aware(
-        self, plan: RetrievalPlan, top_k: int = 10
+        self, plan: RetrievalPlan, top_k: int = 10, tenant_id: Optional[str] = None
     ) -> Tuple[List[EvidenceRecord], Dict[str, float]]:
         """Domain-aware retrieval leveraging BM25 text match with domain affinity."""
         bm25_scores = self.bm25_scorer.score(plan.semantic_query)
@@ -336,7 +350,7 @@ class AdaptiveRetrievalEngine:
         for doc_id, score in sorted_bm25[:top_k * 2]:
             if score <= 0:
                 continue
-            rec = self.repository.get_by_id(doc_id)
+            rec = self.repository.get_by_id(doc_id, tenant_id=tenant_id)
             if not rec:
                 continue
             final_score = score

@@ -105,6 +105,18 @@ class PrivacyAuditLogger:
         """Return True if an external durable storage backend is attached."""
         return self.backend is not None
 
+    def close(self) -> None:
+        """Release underlying storage backend resources (e.g. database connection pool)."""
+        with self._lock:
+            if self.backend is not None and hasattr(self.backend, "close"):
+                self.backend.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        self.close()
+
     def verify_storage_integrity(self) -> Tuple[bool, str]:
         """Verify the integrity of the underlying storage directly."""
         if self.backend is not None:

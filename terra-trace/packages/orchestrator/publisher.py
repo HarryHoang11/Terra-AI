@@ -108,9 +108,14 @@ def authorize_publication(
         reasons.append(f"PolicyGate rejected with decision={diagnostics['gate_decision']}.")
         for iss in gate_result.issues:
             reasons.append(f"PolicyGate [{getattr(iss, 'issue_code', 'issue')}]: {getattr(iss, 'description', '')}")
+        v_verdict = (
+            PublicationVerdict.REQUIRES_REVIEW
+            if gate_result.decision == VerifierDecision.REVISE
+            else PublicationVerdict.BLOCKED
+        )
         return PublicationAuthorization(
             authorized=False,
-            verdict=PublicationVerdict.BLOCKED,
+            verdict=v_verdict,
             reasons=reasons,
             safe_output_text=safe_fallback_text,
             diagnostics=diagnostics,
@@ -218,11 +223,15 @@ def authorize_publication(
 
     # 5. Multi-Tenant context check
     if tenant_context is not None:
-        if tenant_context.get("is_authorized") is False or tenant_context.get("tenant_mismatch") is True:
+        if (
+            tenant_context.get("is_authorized") is False
+            or tenant_context.get("authorized") is False
+            or tenant_context.get("tenant_mismatch") is True
+        ):
             return PublicationAuthorization(
                 authorized=False,
                 verdict=PublicationVerdict.AUTHORIZATION_FAILED,
-                reasons=["Tenant security context unauthorized or cross-tenant query mismatch."],
+                reasons=["Tenant authorization failed: security context unauthorized or cross-tenant query mismatch."],
                 safe_output_text="[SECURITY_ALERT] Quyền truy cập tenant bị từ chối.",
                 diagnostics=diagnostics,
             )
@@ -256,7 +265,7 @@ class VerifierTimeoutError(Exception):
 
 class EvidenceRepository(Protocol):
     """Protocol for fetching evidence ledger records."""
-    def get_records_by_ids(self, evidence_ids: List[str]) -> List[EvidenceRecord]:
+    def get_records_by_ids(self, evidence_ids: List[str], tenant_id: Optional[str] = None) -> List[EvidenceRecord]:
         ...
 
 
@@ -374,6 +383,8 @@ class AnswerPublisherService:
         request_id = request.request_id
         candidate = request.candidate_answer
         context = request.user_query_context
+        tenant_ctx = request.tenant_context or context
+        req_tenant = tenant_ctx.get("tenant_id") if isinstance(tenant_ctx, dict) else None
 
         # Step 1: Retrieve Evidence Records from Repository or Request (Immutable Snapshot)
         evidence_registry: List[EvidenceRecord] = []
@@ -382,7 +393,7 @@ class AnswerPublisherService:
                 evidence_registry = [rec.model_copy(deep=True) for rec in request.provided_evidence]
             elif self.evidence_repository is not None:
                 needed_ids = [c.evidence_id for c in candidate.citations]
-                raw_records = self.evidence_repository.get_records_by_ids(needed_ids)
+                raw_records = self.evidence_repository.get_records_by_ids(needed_ids, tenant_id=req_tenant)
                 evidence_registry = [rec.model_copy(deep=True) for rec in raw_records]
             else:
                 evidence_registry = []
@@ -535,11 +546,14 @@ class AnswerPublisherService:
         )
 
         # Step 5: Dual Verification Decision Reconciliation & Centralized Authorization
+        if isinstance(tenant_ctx, dict) and "evidence_tenants" not in tenant_ctx:
+            tenant_ctx["evidence_tenants"] = [getattr(r, "tenant_id", None) for r in evidence_registry if getattr(r, "tenant_id", None)]
+
         auth = authorize_publication(
             gate_result=policy_verdict,
             critic_result=request.critic_result,
             candidate_answer=candidate,
-            tenant_context=request.tenant_context or context,
+            tenant_context=tenant_ctx,
             verifier_result=verifier_report,
             safe_fallback_text=self.safe_fallback_text,
         )
@@ -553,7 +567,7 @@ class AnswerPublisherService:
             consolidated_vr = policy_verdict
         else:
             published_answer = None
-            fallback = auth.safe_output_text or self.safe_fallback_text
+            fallback = self.safe_fallback_text
 
             # Enforce confidence bound when publication is withheld
             candidate.confidence_score = min(candidate.confidence_score, 0.50)

@@ -1,0 +1,33 @@
+{
+  "timestamp_utc": "2026-11-23T15:07:24.395911+00:00",
+  "phase": "17.6",
+  "os": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "release": "11",
+    "cpu_cores": 12
+  },
+  "runtime": {
+    "python_version": "3.14.8",
+    "python_executable": "C:\\Users\\Admin\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+  },
+  "database": {
+    "engine": "PostgreSQL",
+    "version_raw": "PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit",
+    "pgvector_version": "0.8.6",
+    "port": 2402
+  },
+  "provenance": {
+    "head_commit": "d44472f198247c79a4fab59a1d1236770651ebe8",
+    "protected_baseline": "363e99b27102d5a142a8241d2dc8033d59778b60",
+    "ancestry_verified": true
+  },
+  "gemini_connectivity": {
+    "dns_resolution": "SUCCESS (172.217.x.x)",
+    "tls_handshake": "SUCCESS (TLSv1.3 AES-256-GCM)",
+    "api_key_configured": false,
+    "status": "LIVE_PROVIDER_VALIDATION_BLOCKED (Awaiting Cloud Secret Manager secret injection)",
+    "active_mode": "HERMETIC_OFFLINE_FALLBACK"
+  },
+  "compliance_affirmation": "Supports selected data-integrity controls relevant to US FDA 21 CFR Part 11 and EU GMP Annex 11."
+}

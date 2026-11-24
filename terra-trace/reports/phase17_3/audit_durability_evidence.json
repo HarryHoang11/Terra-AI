@@ -1,0 +1,71 @@
+{
+  "benchmark_metadata": {
+    "iterations": 100,
+    "database": "PostgreSQL 18.6 (Port 2402)",
+    "timestamp": "2026-11-22T17:30:47Z",
+    "client": "psycopg_pool (psycopg 3.3.0)"
+  },
+  "breakdown_metrics_ms": {
+    "pool_acquisition": {
+      "min_ms": 0.009,
+      "p50_ms": 0.01,
+      "mean_ms": 0.012,
+      "p95_ms": 0.023,
+      "p99_ms": 0.037,
+      "max_ms": 0.037,
+      "stddev_ms": 0.005
+    },
+    "sql_execution_and_lock": {
+      "min_ms": 0.317,
+      "p50_ms": 0.346,
+      "mean_ms": 0.515,
+      "p95_ms": 1.03,
+      "p99_ms": 8.151,
+      "max_ms": 8.151,
+      "stddev_ms": 0.809
+    },
+    "transaction_commit": {
+      "min_ms": 0.154,
+      "p50_ms": 0.163,
+      "mean_ms": 0.229,
+      "p95_ms": 0.569,
+      "p99_ms": 1.599,
+      "max_ms": 1.599,
+      "stddev_ms": 0.186
+    },
+    "total_durable_audit_write": {
+      "min_ms": 0.493,
+      "p50_ms": 0.553,
+      "mean_ms": 0.772,
+      "p95_ms": 1.721,
+      "p99_ms": 8.501,
+      "max_ms": 8.501,
+      "stddev_ms": 0.861
+    },
+    "unpooled_baseline_write": {
+      "min_ms": 61.666,
+      "p50_ms": 66.117,
+      "mean_ms": 80.547,
+      "p95_ms": 177.678,
+      "p99_ms": 184.913,
+      "max_ms": 184.913,
+      "stddev_ms": 36.711
+    }
+  },
+  "concurrency_metrics": {
+    "threads": 10,
+    "writes_per_thread": 20,
+    "total_writes": 200,
+    "actual_recorded_count": 200,
+    "duration_seconds": 0.23,
+    "throughput_writes_per_sec": 869.62,
+    "hash_chain_valid": true,
+    "validation_message": "PostgreSQL audit ledger verified successfully (200 entries).",
+    "missing_records": 0,
+    "duplicate_records": 0
+  },
+  "exhaustion_test": {
+    "exhaustion_handled_with_timeout": true,
+    "exception_type": "PoolTimeout"
+  }
+}

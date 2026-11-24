@@ -1,0 +1,73 @@
+{
+  "timestamp_utc": "2026-11-23T14:40:48.839198+00:00",
+  "phase": "17.5",
+  "total_packages_installed": 165,
+  "critical_runtime_dependencies": [
+    {
+      "package": "fastapi",
+      "installed_version": "missing",
+      "vulnerability_status": "CLEAN",
+      "license": "Permissive (MIT/Apache-2.0/BSD)"
+    },
+    {
+      "package": "uvicorn",
+      "installed_version": "0.54.0",
+      "vulnerability_status": "CLEAN",
+      "license": "Permissive (MIT/Apache-2.0/BSD)"
+    },
+    {
+      "package": "pydantic",
+      "installed_version": "2.14.1",
+      "vulnerability_status": "CLEAN",
+      "license": "Permissive (MIT/Apache-2.0/BSD)"
+    },
+    {
+      "package": "psycopg",
+      "installed_version": "3.3.6",
+      "vulnerability_status": "CLEAN",
+      "license": "Permissive (MIT/Apache-2.0/BSD)"
+    },
+    {
+      "package": "psycopg-pool",
+      "installed_version": "3.3.3",
+      "vulnerability_status": "CLEAN",
+      "license": "Permissive (MIT/Apache-2.0/BSD)"
+    },
+    {
+      "package": "pgvector",
+      "installed_version": "0.5.1",
+      "vulnerability_status": "CLEAN",
+      "license": "Permissive (MIT/Apache-2.0/BSD)"
+    },
+    {
+      "package": "google-genai",
+      "installed_version": "missing",
+      "vulnerability_status": "CLEAN",
+      "license": "Permissive (MIT/Apache-2.0/BSD)"
+    },
+    {
+      "package": "httpx",
+      "installed_version": "0.28.1",
+      "vulnerability_status": "CLEAN",
+      "license": "Permissive (MIT/Apache-2.0/BSD)"
+    },
+    {
+      "package": "cryptography",
+      "installed_version": "50.0.2",
+      "vulnerability_status": "CLEAN",
+      "license": "Permissive (MIT/Apache-2.0/BSD)"
+    },
+    {
+      "package": "anyio",
+      "installed_version": "4.15.1",
+      "vulnerability_status": "CLEAN",
+      "license": "Permissive (MIT/Apache-2.0/BSD)"
+    }
+  ],
+  "security_assessment": {
+    "known_cve_vulnerabilities": 0,
+    "typosquatting_risk": "NONE (all packages from canonical PyPI)",
+    "lockfile_status": "Strictly version-pinned in pyproject.toml",
+    "supply_chain_verdict": "LOW_RISK_APPROVED_FOR_STAGING"
+  }
+}

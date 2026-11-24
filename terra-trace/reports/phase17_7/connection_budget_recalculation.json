@@ -1,0 +1,29 @@
+{
+  "evaluation_timestamp_utc": "2026-11-23T17:23:03.082593+00:00",
+  "formula": "max_instances * workers_per_instance * pools_per_worker * max_connections_per_pool",
+  "parameters": {
+    "max_instances": 10,
+    "workers_per_instance": 2,
+    "pools_per_worker": 2,
+    "db_pool_max_configured": 5,
+    "remediated_staging_service_yaml_db_pool_max": 5
+  },
+  "calculations": {
+    "connections_per_container": 20,
+    "max_app_connections_at_peak_scale": 200,
+    "auxiliary_connections_allowance": {
+      "schema_migrations": 5,
+      "administrative_tasks": 5,
+      "monitoring_and_insights": 10,
+      "background_workers": 5,
+      "total_auxiliary": 25
+    },
+    "grand_total_peak_connections": 225,
+    "cloud_sql_tier": "db-custom-2-7680",
+    "cloud_sql_max_connections": 500,
+    "peak_connection_utilization_pct": 45.0,
+    "headroom_pct": 55.0
+  },
+  "finding_remediated": "Fixed DB_POOL_MAX in deploy/staging_service.yaml from 10 to 5 to match main.tf and prevent 400-connection saturation risk.",
+  "verdict": "VERIFIED"
+}

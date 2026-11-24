@@ -1,0 +1,57 @@
+{
+  "drill_id": "dr-17-7-bf239ea2",
+  "timestamp_utc": "2026-11-23T17:18:42.813504+00:00",
+  "database_version": "PostgreSQL 18.6 with pgvector 0.8.6 (local)",
+  "source_db": "terra_ai_test",
+  "target_disposable_db": "terra_ai_dr_phase17_7",
+  "backup_duration_seconds": 0.8147,
+  "backup_size_bytes": 71033,
+  "restore_duration_seconds": 1.7537,
+  "validation_duration_seconds": 0.7964,
+  "rto_measured_seconds": 1.7537,
+  "rpo_measured_lost_records": 0,
+  "source_records": {
+    "evidence_records": 14,
+    "audit_log_entries": 2
+  },
+  "target_restored_records": {
+    "evidence_records": 14,
+    "audit_log_entries": 2
+  },
+  "canary_verification": {
+    "evidence_canary_verified": true,
+    "audit_canary_verified": true
+  },
+  "components_restored": {
+    "pgvector_extension": true,
+    "pgvector_version": "0.8.6",
+    "indexes_restored": [
+      "audit_log_entries_audit_id_key",
+      "audit_log_entries_pkey",
+      "idx_audit_component",
+      "idx_audit_log_entries_component",
+      "idx_audit_log_entries_payload_sha256",
+      "idx_audit_log_entries_request_id",
+      "idx_audit_log_entries_timestamp",
+      "idx_audit_payload_sha256",
+      "idx_audit_request_id",
+      "idx_audit_timestamp",
+      "evidence_records_pkey",
+      "idx_evidence_entity",
+      "idx_evidence_lot_barcode",
+      "idx_evidence_review_status",
+      "idx_evidence_tenant"
+    ],
+    "triggers_restored": [
+      "trg_prevent_audit_log_modification",
+      "trg_protect_verified_evidence"
+    ],
+    "sequence_value": 2
+  },
+  "functional_verification": {
+    "audit_hash_chain_valid": true,
+    "post_restore_audit_append_succeeded": true,
+    "post_restore_vector_search_succeeded": true
+  },
+  "verdict": "PASS - Zero data loss, RTO < 5s, full cryptographic and vector integrity verified."
+}

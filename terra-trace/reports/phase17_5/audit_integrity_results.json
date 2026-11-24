@@ -1,0 +1,57 @@
+{
+  "timestamp_utc": "2026-11-23T14:40:48.676498+00:00",
+  "phase": "17.5",
+  "test_module": "tests/phase17_5/test_audit_tamper_resistance.py",
+  "overall_verdict": "PASSED",
+  "test_cases": [
+    {
+      "test_name": "test_immutability_trigger_blocks_update",
+      "status": "PASSED",
+      "mechanism": "PL/pgSQL BEFORE UPDATE trigger",
+      "result": "Strictly blocked direct SQL UPDATE with RaiseException: 'strictly append-only'"
+    },
+    {
+      "test_name": "test_immutability_trigger_blocks_delete",
+      "status": "PASSED",
+      "mechanism": "PL/pgSQL BEFORE DELETE trigger",
+      "result": "Strictly blocked direct SQL DELETE with RaiseException: 'strictly append-only'"
+    },
+    {
+      "test_name": "test_cryptographic_tamper_detection_on_forced_bypass",
+      "status": "PASSED",
+      "mechanism": "SHA-256 payload digest & chain re-computation",
+      "result": "Superuser trigger-disabled mutation caught: 'Payload SHA-256 mismatch at sequence 2'"
+    },
+    {
+      "test_name": "test_middle_record_deletion_gap_detection",
+      "status": "PASSED",
+      "mechanism": "Sequence continuity verification",
+      "result": "Superuser deletion caught: 'Sequence gap detected at position 1: expected sequence_number 2, but found 3'"
+    },
+    {
+      "test_name": "test_transaction_rollback_preserves_chain_continuity",
+      "status": "PASSED",
+      "mechanism": "Atomic transaction boundary and decoupled audit logging",
+      "result": "Domain rollback leaves audit ledger unpolluted and cryptographic hash chain 100% intact"
+    },
+    {
+      "test_name": "test_duplicate_audit_id_prevented",
+      "status": "PASSED",
+      "mechanism": "PostgreSQL UNIQUE constraint on audit_id",
+      "result": "Duplicate submission rejected with UniqueViolation, preserving append-only ledger"
+    },
+    {
+      "test_name": "test_abrupt_connection_termination_durability",
+      "status": "PASSED",
+      "mechanism": "PostgreSQL WAL & ACID socket disconnect recovery",
+      "result": "Abrupt socket termination mid-transaction safely rolled back; chain remains pristine"
+    }
+  ],
+  "summary": {
+    "total_tamper_tests": 7,
+    "passed": 7,
+    "failed": 0,
+    "tamper_resistance_rating": "IMMUTABLE_AND_TAMPER_EVIDENT",
+    "regulatory_conformance": "Supports selected data-integrity controls relevant to US FDA 21 CFR Part 11 and EU GMP Annex 11."
+  }
+}

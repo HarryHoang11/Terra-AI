@@ -1,0 +1,25 @@
+{
+  "timestamp_utc": "2026-11-23T15:07:22.661003+00:00",
+  "phase": "17.6",
+  "git_provenance": {
+    "head_commit": "d44472f198247c79a4fab59a1d1236770651ebe8",
+    "branch": "main",
+    "protected_baseline": "363e99b27102d5a142a8241d2dc8033d59778b60",
+    "merge_base": "363e99b27102d5a142a8241d2dc8033d59778b60",
+    "is_ancestor": true
+  },
+  "phase_changes_inventory": {
+    "phase17_3": "apps/staging_app.py, deploy/staging_service.yaml, Dockerfile, tests/phase17_3/",
+    "phase17_4": "tests/phase17_4/test_adversarial_security_suite.py, benchmarks/phase17_4/",
+    "phase17_5": "tests/phase17_5/test_audit_tamper_resistance.py, tests/phase17_5/test_multi_tenant_isolation_resilience.py, benchmarks/phase17_5/",
+    "phase17_6": "packages/audit/external_anchoring.py, tests/phase17_6/, benchmarks/phase17_6/, deploy/terraform/staging/"
+  },
+  "working_tree_status": {
+    "total_modified_files": 20,
+    "total_untracked_paths": 50,
+    "uncommitted_changes_preserved": true,
+    "force_push_occurred": false,
+    "history_rewritten": false
+  },
+  "compliance_affirmation": "Supports selected data-integrity controls relevant to US FDA 21 CFR Part 11 and EU GMP Annex 11."
+}

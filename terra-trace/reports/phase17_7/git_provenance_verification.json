@@ -1,0 +1,43 @@
+{
+  "evaluation_timestamp_utc": "2026-11-23T17:23:03.082514+00:00",
+  "protected_baseline_commit": "363e99b27102d5a142a8241d2dc8033d59778b60",
+  "reported_head_commit": "d44472f198247c79a4fab59a1d1236770651ebe8",
+  "actual_head_commit": "d44472f198247c79a4fab59a1d1236770651ebe8",
+  "current_branch": "main",
+  "is_baseline_ancestor": true,
+  "merge_base": "363e99b27102d5a142a8241d2dc8033d59778b60",
+  "working_tree_status": "DIRTY_PRESERVED",
+  "uncommitted_files_count": 25,
+  "untracked_directories": [
+    "reports/phase17_2_10/",
+    "reports/phase17_2_11/",
+    "reports/phase17_2_12/",
+    "reports/phase17_2_13/",
+    "reports/phase17_2_14/",
+    "reports/phase17_2_15/",
+    "reports/phase17_2_16/",
+    "reports/phase17_2_17/",
+    "reports/phase17_2_17_1/",
+    "reports/phase17_2_18/",
+    "reports/phase17_2_9/",
+    "reports/phase17_3/",
+    "reports/phase17_4/",
+    "reports/phase17_5/",
+    "reports/phase17_6/",
+    "reports/phase17_7/",
+    "apps/",
+    "deploy/",
+    "tests/phase17_6/",
+    "tests/phase17_7/",
+    "benchmarks/phase17_6/",
+    "benchmarks/phase17_7/"
+  ],
+  "untracked_new_implementations": [
+    "packages/audit/external_anchoring.py",
+    "tests/phase17_7/test_adversarial_anchoring.py",
+    "tests/phase17_7/test_privilege_security.py",
+    "benchmarks/phase17_7/test_dr_reverification.py"
+  ],
+  "auto_commit_performed": false,
+  "provenance_verdict": "VERIFIED"
+}

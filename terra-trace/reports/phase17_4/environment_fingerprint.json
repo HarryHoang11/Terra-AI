@@ -1,0 +1,30 @@
+{
+  "system_environment": {
+    "os_name": "Windows",
+    "os_version": "10/11 x64",
+    "python_executable": "C:\\Users\\Admin\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "python_version": "3.14.8",
+    "pytest_version": "9.1.1",
+    "psycopg_version": "3.3.0",
+    "pydantic_version": "2.12.5"
+  },
+  "database_environment": {
+    "engine": "PostgreSQL",
+    "version": "18.6",
+    "port": 2402,
+    "database_name": "terra_ai_test",
+    "extensions": {
+      "vector": "0.8.6",
+      "uuid-ossp": "installed",
+      "pgcrypto": "installed"
+    }
+  },
+  "git_provenance": {
+    "current_branch": "main",
+    "head_commit": "d44472f198247c79a4fab59a1d1236770651ebe8",
+    "protected_baseline": "363e99b27102d5a142a8241d2dc8033d59778b60",
+    "merge_base": "363e99b27102d5a142a8241d2dc8033d59778b60",
+    "linear_ancestry_verified": true
+  },
+  "audit_timestamp": "2026-11-23T12:56:00Z"
+}

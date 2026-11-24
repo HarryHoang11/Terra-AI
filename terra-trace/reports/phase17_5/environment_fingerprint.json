@@ -1,0 +1,35 @@
+{
+  "timestamp_utc": "2026-11-23T14:40:48.538830+00:00",
+  "phase": "17.5",
+  "system": {
+    "os_platform": "Windows-11-10.0.26300-SP0",
+    "os_name": "Windows",
+    "os_release": "11",
+    "architecture": "AMD64",
+    "cpu_logical_cores": 12
+  },
+  "python_runtime": {
+    "version": "3.14.8",
+    "compiler": "MSC v.1944 64 bit (AMD64)",
+    "executable": "C:\\Users\\Admin\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+  },
+  "postgresql_infrastructure": {
+    "target": "127.0.0.1:2402",
+    "database_name": "terra_ai_test",
+    "version_string": "PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit",
+    "pgvector_version": "0.8.6",
+    "connection_pool": {
+      "min_size": 2,
+      "max_size": 10,
+      "timeout_seconds": 5.0,
+      "cloud_sql_equivalency": "PostgreSQL 18.6 Enterprise + pgvector 0.8.6"
+    }
+  },
+  "git_provenance": {
+    "head_commit": "d44472f198247c79a4fab59a1d1236770651ebe8",
+    "protected_baseline": "363e99b27102d5a142a8241d2dc8033d59778b60",
+    "merge_base": "363e99b27102d5a142a8241d2dc8033d59778b60",
+    "ancestry_preserved": true
+  },
+  "compliance_statement": "Supports selected data-integrity controls relevant to US FDA 21 CFR Part 11 and EU GMP Annex 11."
+}
