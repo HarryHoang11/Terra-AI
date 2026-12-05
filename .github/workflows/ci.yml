@@ -70,3 +70,28 @@ jobs:
           path: ${{ steps.project.outputs.dir }}/reports/phase3/release-gate-summary.json
           if-no-files-found: warn
           retention-days: 14
+
+  container-build:
+    name: Docker image build (no push)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v4
+
+      - name: Locate Docker build context
+        id: docker
+        shell: bash
+        run: |
+          if [[ -f Dockerfile ]]; then
+            echo "context=." >> "$GITHUB_OUTPUT"
+            echo "file=Dockerfile" >> "$GITHUB_OUTPUT"
+          elif [[ -f terra-trace/Dockerfile ]]; then
+            echo "context=terra-trace" >> "$GITHUB_OUTPUT"
+            echo "file=terra-trace/Dockerfile" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Dockerfile not found at repository root or terra-trace/."
+            exit 1
+          fi
+
+      - name: Build container image (no registry push)
+        run: docker build --pull=false --file "${{ steps.docker.outputs.file }}" --tag terra-ai:ci "${{ steps.docker.outputs.context }}"
