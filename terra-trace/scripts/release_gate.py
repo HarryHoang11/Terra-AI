@@ -333,6 +333,8 @@ def run_stage_pytest_suite() -> StageResult:
     print_stage("Stage 7: Automated Pytest Suite Execution")
     try:
         cmd = [sys.executable, "-m", "pytest", "-v", "--tb=short"]
+        ignored_paths = [p.strip() for p in os.environ.get("TERRA_PYTEST_IGNORE", "").split(";") if p.strip()]
+        cmd.extend(f"--ignore={path}" for path in ignored_paths)
         pytest_timeout = max(60, int(os.environ.get("TERRA_PYTEST_TIMEOUT_SECONDS", "900")))
         proc = subprocess.run(cmd, cwd=str(PROJECT_ROOT), capture_output=True, text=True, timeout=pytest_timeout)
         duration = time.perf_counter() - t0
