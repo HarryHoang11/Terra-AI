@@ -225,7 +225,7 @@ def test_export_to_directory_rejects_escaping_paths():
         manifest, files = service.export_to_directory(dest_path)
         assert len(files) == 1
         assert files[0].name == "clean.png"
-        assert files[0].is_relative_to(dest_path)
+        assert files[0].resolve().is_relative_to(dest_path.resolve())
 
 
 # ============================================================================
