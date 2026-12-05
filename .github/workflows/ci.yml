@@ -2,50 +2,185 @@ name: Terra AI CI / Release Gate
 
 on:
   push:
-    branches: [ master, main ]
+    branches: [master, main]
   pull_request:
-    branches: [ master, main ]
+    branches: [master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terra-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  release-gate:
-    name: Release Gate & Adversarial Tests
-    runs-on: ${{ matrix.os }}
+  release-gate-linux:
+    name: Ubuntu / Python ${{ matrix.python-version }} / PostgreSQL
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest, windows-latest ]
-        python-version: [ "3.11", "3.12" ]
-
+        python-version: ["3.11", "3.12"]
+    services:
+      postgres:
+        image: pgvector/pgvector:pg18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: Hoang
+          POSTGRES_DB: terra_ai_test
+        ports:
+          - 2402:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d terra_ai_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 12
     steps:
       - name: Checkout Source
         uses: actions/checkout@v4
 
-      - name: Set up Python ${{ matrix.python-version }}
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-          cache: 'pip'
-          cache-dependency-path: 'terra-trace/pyproject.toml'
+          cache: pip
+          cache-dependency-path: "**/pyproject.toml"
+
+      - name: Locate project root
+        id: project
+        shell: bash
+        run: |
+          if [[ -f pyproject.toml && -f scripts/release_gate.py ]]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          elif [[ -f terra-trace/pyproject.toml && -f terra-trace/scripts/release_gate.py ]]; then
+            echo "dir=terra-trace" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Cannot locate Terra Trace project."
+            exit 1
+          fi
 
       - name: Install Dependencies
+        working-directory: ${{ steps.project.outputs.dir }}
         run: |
           python -m pip install --upgrade pip
-          pip install pydantic pytest pytest-asyncio
+          python -m pip install "pydantic>=2.0.0" "pytest>=7.0.0" pytest-asyncio
+          python -m pip install "cryptography>=42" "psycopg[binary,pool]>=3.1" "numpy>=1.26" "starlette>=0.37" "Pillow>=10" "httpx>=0.27" "fastapi>=0.110" "uvicorn>=0.27" "pgvector>=0.2" "requests>=2.31" "botocore>=1.34"
 
-      - name: Run Pytest Test Suite
-        working-directory: ./terra-trace
+      - name: Initialize pgvector extension
+        env:
+          TERRA_TEST_DB_URL: postgresql://postgres:Hoang@127.0.0.1:2402/terra_ai_test
         run: |
-          python -m pytest -v
+          python - <<'PY'
+          import os
+          import psycopg
+          with psycopg.connect(os.environ["TERRA_TEST_DB_URL"], autocommit=True) as conn:
+              conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
+          PY
+
+      - name: Install PostgreSQL 18 client tools
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo gpg --batch --yes --dearmor -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.gpg
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.gpg] https://apt.postgresql.org/pub/repos/apt noble-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-18
+          echo "/usr/lib/postgresql/18/bin" >> "$GITHUB_PATH"
+          /usr/lib/postgresql/18/bin/pg_dump --version
 
       - name: Run Enterprise Release Gate
-        working-directory: ./terra-trace
-        run: |
-          python scripts/release_gate.py
+        working-directory: ${{ steps.project.outputs.dir }}
+        env:
+          TERRA_TEST_DB_URL: postgresql://postgres:Hoang@127.0.0.1:2402/terra_ai_test
+          TERRA_AUDIT_DB_URL: postgresql://postgres:Hoang@127.0.0.1:2402/terra_ai_test
+          TERRA_PYTEST_TIMEOUT_SECONDS: 900
+        run: python scripts/release_gate.py
 
       - name: Upload Release Gate Report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: release-gate-summary-${{ matrix.os }}-py${{ matrix.python-version }}
-          path: terra-trace/reports/phase3/release-gate-summary.json
+          name: release-gate-linux-py${{ matrix.python-version }}
+          path: ${{ steps.project.outputs.dir }}/reports/phase3/release-gate-summary.json
+          if-no-files-found: warn
+          retention-days: 14
 
+  release-gate-windows:
+    name: Windows / Python ${{ matrix.python-version }} / Unit + non-DB integration
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: "**/pyproject.toml"
+
+      - name: Locate project root
+        id: project
+        shell: bash
+        run: |
+          if [[ -f pyproject.toml && -f scripts/release_gate.py ]]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          elif [[ -f terra-trace/pyproject.toml && -f terra-trace/scripts/release_gate.py ]]; then
+            echo "dir=terra-trace" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Cannot locate Terra Trace project."
+            exit 1
+          fi
+
+      - name: Install Dependencies
+        working-directory: ${{ steps.project.outputs.dir }}
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "pydantic>=2.0.0" "pytest>=7.0.0" pytest-asyncio
+          python -m pip install "cryptography>=42" "psycopg[binary,pool]>=3.1" "numpy>=1.26" "starlette>=0.37" "Pillow>=10" "httpx>=0.27" "fastapi>=0.110" "uvicorn>=0.27" "pgvector>=0.2" "requests>=2.31" "botocore>=1.34"
+
+      - name: Run Enterprise Release Gate
+        working-directory: ${{ steps.project.outputs.dir }}
+        env:
+          TERRA_PYTEST_TIMEOUT_SECONDS: 900
+          TERRA_PYTEST_DESELECT: tests/test_release_gate.py::test_release_gate_stage_database_environment_pass
+          TERRA_PYTEST_IGNORE: tests/phase17_2_10/test_production_security_independent.py;tests/phase17_2_17/test_failure_recovery.py;tests/phase17_2_17/test_security_regression_independent.py;tests/phase17_2_17/test_tenant_isolation_independent.py;tests/phase17_2_17/test_tenant_scope_semantics.py;tests/phase17_2_18/test_adversarial_tenant_security.py;tests/phase17_2_18/test_audit_pooling_resilience.py;tests/phase17_3/test_staging_app_integration.py;tests/phase17_4/test_adversarial_security_suite.py;tests/phase17_5/test_audit_tamper_resistance.py;tests/phase17_5/test_multi_tenant_isolation_resilience.py;tests/phase17_6/test_audit_anchoring.py;tests/phase17_6/test_privilege_hardening.py;tests/phase17_7/test_adversarial_anchoring.py;tests/phase17_7/test_privilege_security.py
+        run: python scripts/release_gate.py
+
+      - name: Upload Release Gate Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-gate-windows-py${{ matrix.python-version }}
+          path: ${{ steps.project.outputs.dir }}/reports/phase3/release-gate-summary.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  container-build:
+    name: Docker image build (no push)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v4
+
+      - name: Locate Docker build context
+        id: docker
+        shell: bash
+        run: |
+          if [[ -f Dockerfile ]]; then
+            echo "context=." >> "$GITHUB_OUTPUT"
+            echo "file=Dockerfile" >> "$GITHUB_OUTPUT"
+          elif [[ -f terra-trace/Dockerfile ]]; then
+            echo "context=terra-trace" >> "$GITHUB_OUTPUT"
+            echo "file=terra-trace/Dockerfile" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Dockerfile not found at repository root or terra-trace/."
+            exit 1
+          fi
+
+      - name: Build container image (no registry push)
+        run: docker build --pull=false --file "${{ steps.docker.outputs.file }}" --tag terra-ai:ci "${{ steps.docker.outputs.context }}"
