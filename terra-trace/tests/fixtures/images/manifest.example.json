@@ -1,0 +1,19 @@
+{
+  "dataset_version": "1.0",
+  "description": "Replace this text with the real dataset source, capture conditions, and usage rights.",
+  "is_synthetic": false,
+  "samples": [
+    {
+      "image_file": "replace-with-real-image-01.jpg",
+      "ground_truth_text": "REPLACE WITH EXACT HUMAN-VERIFIED TRANSCRIPTION",
+      "ground_truth_lot": null,
+      "ground_truth_barcode": null,
+      "category": "general_label",
+      "language": "vi",
+      "is_synthetic": false,
+      "license": "REPLACE WITH ACTUAL SOURCE AND PERMISSION",
+      "quality_status": "benchmark_ready",
+      "exclude_from_scoring": false
+    }
+  ]
+}
