@@ -67,6 +67,17 @@ jobs:
           python -m pip install "pydantic>=2.0.0" "pytest>=7.0.0" pytest-asyncio
           python -m pip install "cryptography>=42" "psycopg[binary,pool]>=3.1" "numpy>=1.26" "starlette>=0.37" "Pillow>=10" "httpx>=0.27" "fastapi>=0.110" "uvicorn>=0.27" "pgvector>=0.2" "requests>=2.31" "botocore>=1.34"
 
+      - name: Initialize pgvector extension
+        env:
+          TERRA_TEST_DB_URL: postgresql://postgres:Hoang@127.0.0.1:2402/terra_ai_test
+        run: |
+          python - <<'PY'
+          import os
+          import psycopg
+          with psycopg.connect(os.environ["TERRA_TEST_DB_URL"], autocommit=True) as conn:
+              conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
+          PY
+
       - name: Run Enterprise Release Gate
         working-directory: ${{ steps.project.outputs.dir }}
         env:
