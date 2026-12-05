@@ -1,0 +1,9 @@
+{
+  "timestamp_utc": "2026-11-24T15:08:42.674335+00:00",
+  "generated_sbom_file": "cyclonedx-sbom.json",
+  "format": "CycloneDX 1.4 JSON",
+  "components_count": 17,
+  "dependencies_graph_present": true,
+  "schema_validation": "VALID (http://cyclonedx.org/schema/bom-1.4.schema.json)",
+  "status": "VERIFIED_BY_EXECUTION"
+}

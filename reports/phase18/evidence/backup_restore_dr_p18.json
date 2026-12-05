@@ -1,0 +1,20 @@
+{
+  "timestamp_utc": "2026-11-25T12:11:22.894927+00:00",
+  "status": "PASS",
+  "backup_duration_sec": 0.373,
+  "restore_rto_sec": 0.79,
+  "rpo_zero_verified": true,
+  "archive_size_bytes": 134077,
+  "archive_sha256": "f2c0170d8f0a51ebe9fc4e935bdf9174e653d14ffa0b41ebc2a29250b833be95",
+  "toc_items_count": 247,
+  "source_counts": {
+    "evidence_records": 14,
+    "audit_log_entries": 233
+  },
+  "restored_counts": {
+    "evidence_records": 14,
+    "audit_log_entries": 233
+  },
+  "restored_pgvector": "0.8.6",
+  "pg_dump_version": "pg_dump (PostgreSQL) 18.6"
+}

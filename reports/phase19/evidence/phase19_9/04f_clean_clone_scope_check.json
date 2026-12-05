@@ -1,0 +1,67 @@
+{
+  "ast_imports_of_benchmarks_or_scratch": {
+    "benchmarks": [
+      "scripts/run_phase10_benchmark.py: benchmarks.reasoning.models",
+      "scripts/run_phase10_benchmark.py: benchmarks.reasoning.phase10_runner",
+      "scripts/run_reasoning_benchmark.py: benchmarks.reasoning.models",
+      "scripts/run_reasoning_benchmark.py: benchmarks.reasoning.runner",
+      "tests/test_benchmark_mutation.py: benchmarks.reasoning.dataset",
+      "tests/test_benchmark_mutation.py: benchmarks.reasoning.models",
+      "tests/test_benchmark_mutation.py: benchmarks.reasoning.runner",
+      "tests/test_phase10_reasoning_benchmark.py: benchmarks.reasoning.phase10_dataset",
+      "tests/test_phase10_reasoning_benchmark.py: benchmarks.reasoning.phase10_runner",
+      "tests/test_phase10_reasoning_benchmark.py: benchmarks.reasoning.models",
+      "tests/test_reasoning_benchmark.py: benchmarks.reasoning.dataset",
+      "tests/test_reasoning_benchmark.py: benchmarks.reasoning.models",
+      "tests/test_reasoning_benchmark.py: benchmarks.reasoning.runner",
+      "tests/phase17_2_5/test_100_case_benchmark.py: benchmarks.phase17_2_5.runner",
+      "tests/phase17_2_6/test_200_case_benchmark.py: benchmarks.phase17_2_6.runner_200",
+      "tests/phase17_2_7/test_adaptive_rag_benchmark.py: benchmarks.phase17_2_7.rag_benchmark_100"
+    ],
+    "scratch": [],
+    "reports": []
+  },
+  "untracked_split_counts": {
+    "runtime_db_lock_test_ci_docs": 31,
+    "benchmarks_phase17": 32,
+    "reports_phase17_18_19": 279
+  },
+  "untracked_split_bytes": {
+    "runtime_db_lock_test_ci_docs": 153794,
+    "benchmarks_phase17": 449651,
+    "reports_phase17_18_19": 1062486
+  },
+  "core_untracked_files": [
+    "cloudbuild.yaml",
+    "terra-trace/.dockerignore",
+    "terra-trace/architecture/architecture_decision_records/ADR-001-policy-gate-supremacy.md",
+    "terra-trace/architecture/architecture_decision_records/ADR-002-cryptographic-audit-ledger.md",
+    "terra-trace/architecture/architecture_decision_records/ADR-003-configuration-layering-and-audit-schema-decoupling.md",
+    "terra-trace/architecture/architecture_decision_records/ADR-004-psycopg-binary-and-hash-locked-packaging.md",
+    "terra-trace/architecture/component_inventory.md",
+    "terra-trace/architecture/data_flow.md",
+    "terra-trace/architecture/dependency_graph.md",
+    "terra-trace/architecture/failure_modes.md",
+    "terra-trace/architecture/runtime_architecture.md",
+    "terra-trace/architecture/system_overview.md",
+    "terra-trace/architecture/trust_boundaries.md",
+    "terra-trace/cyclonedx-sbom.json",
+    "terra-trace/db/migrations/001_initial_schema.sql",
+    "terra-trace/db/migrations/002_hnsw_and_dedupe_indexes.sql",
+    "terra-trace/db/migrations/003_tenant_rls_policies.sql",
+    "terra-trace/docs/phase18_operations_and_runbook.md",
+    "terra-trace/packages/config/__init__.py",
+    "terra-trace/packages/config/settings.py",
+    "terra-trace/packages/db/__init__.py",
+    "terra-trace/packages/db/migrator.py",
+    "terra-trace/packages/observability/__init__.py",
+    "terra-trace/packages/observability/logging.py",
+    "terra-trace/packages/observability/metrics.py",
+    "terra-trace/packages/schemas/audit.py",
+    "terra-trace/requirements.in",
+    "terra-trace/requirements.lock",
+    "terra-trace/tests/test_database_excellence_phase18.py",
+    "terra-trace/tests/test_packaging_and_runtime_boundaries.py",
+    "terra-trace/tests/test_phase18_hardening_and_domain.py"
+  ]
+}

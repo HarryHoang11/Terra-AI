@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-11-24T17:08:45Z",
+  "compileall": {
+    "command": "python -m compileall .",
+    "exit_code": 0,
+    "duration_seconds": 1.29
+  },
+  "pytest": {
+    "command": "python -m pytest -q",
+    "exit_code": 0,
+    "duration_seconds": 161.92,
+    "raw_summary": "================= 1113 passed, 1 warning in 160.24s (0:02:40) =================",
+    "baseline_comparison": {
+      "phase17_14_passed": 1106,
+      "new_packaging_tests": 7,
+      "expected_passed": 1113,
+      "phase17_14_failed": 0,
+      "phase17_14_warnings": 1
+    }
+  }
+}

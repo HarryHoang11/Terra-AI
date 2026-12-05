@@ -1,0 +1,8 @@
+{
+  "timestamp_utc": "2026-11-24T13:27:40.016749+00:00",
+  "software_readiness": "CATEGORY A \u2014 VERIFIED READY",
+  "cloud_validation_readiness": "CATEGORY B \u2014 CONDITIONALLY READY",
+  "infrastructure_provisioning_authorization": "BLOCKED ON OWNER",
+  "overall_classification": "CATEGORY B \u2014 CONDITIONALLY READY",
+  "status": "INDEPENDENT_DECISION_FINALIZED"
+}

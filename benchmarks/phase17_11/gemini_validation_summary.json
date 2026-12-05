@@ -1,0 +1,28 @@
+{
+  "timestamp_utc": "2026-11-24T13:24:39.436203+00:00",
+  "tier_a_offline_mock": {
+    "status": "PASS_VERIFIED",
+    "details": "MockLLMProvider & DeterministicFallbackProvider hermetic execution verified."
+  },
+  "tier_b_network_connectivity": {
+    "status": "PASS",
+    "details": {
+      "status": "PASS",
+      "host": "generativelanguage.googleapis.com",
+      "port": 443,
+      "tls_version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "latency_ms": 196.35
+    }
+  },
+  "tier_c_authentication": {
+    "status": "BLOCKED_KEY_UNAVAILABLE",
+    "details": "GEMINI_API_KEY omitted in local environment. Safe termination."
+  },
+  "tier_d_live_api": {
+    "status": "BLOCKED_OWNER_APPROVAL",
+    "details": "Live API request prevented; requires approved budget and explicit owner authorization."
+  },
+  "cost_incurred_usd": 0.0,
+  "safety_boundary_maintained": true
+}

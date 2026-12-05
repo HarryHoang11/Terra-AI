@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-11-24T00:16:49.795100+00:00",
+  "max_instances": 10,
+  "workers_per_instance": 2,
+  "pools_per_worker": 2,
+  "db_pool_max_per_pool": 5,
+  "app_connections_per_container": 20,
+  "max_app_connections_peak": 200,
+  "auxiliary_allowances": {
+    "migrations": 5,
+    "admin": 5,
+    "monitoring_and_insights": 10,
+    "background_workers": 5,
+    "total_auxiliary": 25
+  },
+  "grand_total_peak_connections": 225,
+  "cloud_sql_tier": "db-custom-2-7680",
+  "cloud_sql_max_connections": 500,
+  "peak_utilization_pct": 45.0,
+  "headroom_pct": 55.0,
+  "configuration_alignment": "staging_service.yaml and main.tf aligned at DB_POOL_MAX=5",
+  "verdict": "VERIFIED_SAFE"
+}

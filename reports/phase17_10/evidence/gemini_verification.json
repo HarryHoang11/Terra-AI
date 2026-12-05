@@ -1,0 +1,13 @@
+{
+  "timestamp_utc": "2026-11-24T10:08:14.027714+00:00",
+  "provider_file": "packages/providers/llm.py",
+  "hermetic_offline_tests": "PASS_VERIFIED",
+  "dns_resolution": "generativelanguage.googleapis.com -> PASS",
+  "tls_handshake": "TLSv1.3, Latency 211.53ms -> PASS",
+  "gemini_api_key_available_locally": false,
+  "live_api_call_status": "BLOCKED_KEY_UNAVAILABLE",
+  "zero_paid_requests_triggered": true,
+  "cost_incurred_usd": 0.0,
+  "verification_method": "benchmarks/phase17_10/gemini_live_smoke_test.py",
+  "status": "OFFLINE_VERIFIED_LIVE_BLOCKED"
+}

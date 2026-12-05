@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-11-24T07:12:36.520630+00:00",
+  "region": "asia-southeast1 (Singapore)",
+  "components": {
+    "cloud_sql_compute": "db-custom-2-7680 (2 vCPU, 7.68 GB RAM) ~ $75.00 - $85.00/mo",
+    "cloud_sql_storage": "10 GB SSD + 20 GB backup/PITR ~ $3.30/mo",
+    "cloud_run_compute": "minScale 1 warm instance (idle memory + request CPU) ~ $15.00 - $25.00/mo",
+    "vpc_connector": "Serverless VPC Access connector (2 e2-micro instances) ~ $12.26/mo",
+    "networking_egress": "Internal private IP egress is free; public egress < $1.00/mo",
+    "artifact_registry": "1 image (~1.5 GB) ~ $0.15/mo",
+    "cloud_logging_monitoring": "Free tier covers up to 50 GB log ingestion ~ $0.00/mo"
+  },
+  "scenarios": {
+    "low_usage_idle": "$55.00 - $70.00 / month",
+    "expected_usage": "$85.00 - $105.00 / month",
+    "peak_usage_sustained_load": "$180.00 - $240.00 / month"
+  },
+  "budget_alert_threshold": "$100.00 / month",
+  "hard_cap_warning": "CRITICAL: Google Cloud Budget Alert sends email/PubSub notifications; it does NOT automatically terminate resources or prevent billing overruns.",
+  "verdict": "AUDITED_REALISTIC"
+}

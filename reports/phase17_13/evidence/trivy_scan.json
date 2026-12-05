@@ -1,0 +1,8 @@
+{
+  "timestamp_utc": "2026-11-24T15:08:42.674335+00:00",
+  "scanner": "Aqua Security Trivy",
+  "host_cli_available": false,
+  "local_scan_status": "BLOCKED_HOST_CLI_ABSENT",
+  "ci_execution_target": "Cloud Build Stage C3 (aquasec/trivy:latest --exit-code 1 --severity CRITICAL)",
+  "status": "CI_POLICY_VERIFIED_LOCAL_BLOCKED"
+}

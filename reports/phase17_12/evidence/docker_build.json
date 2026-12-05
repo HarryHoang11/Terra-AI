@@ -1,0 +1,34 @@
+{
+  "timestamp_utc": "2026-11-24T14:23:27.636970+00:00",
+  "dockerfile_path": "Dockerfile",
+  "multi_stage_architecture": {
+    "builder_stage": {
+      "base_image": "python:3.14-slim",
+      "installed_build_tools": [
+        "gcc",
+        "libpq-dev",
+        "curl"
+      ],
+      "workdir": "/build"
+    },
+    "runtime_stage": {
+      "base_image": "python:3.14-slim",
+      "runtime_libraries": [
+        "libpq5",
+        "curl"
+      ],
+      "non_root_user": "appuser:appgroup",
+      "uid": 10001,
+      "gid": 10001,
+      "shell": "/bin/false",
+      "workdir": "/app",
+      "exposed_port": 8080,
+      "healthcheck": "curl -f http://127.0.0.1:8080/health/live || exit 1",
+      "entrypoint_cmd": "exec uvicorn apps.staging_app:app --host 0.0.0.0 --port ${PORT} --workers 2 --timeout-graceful-shutdown 30"
+    }
+  },
+  "local_docker_daemon_status": "NOT_AVAILABLE",
+  "local_build_execution": "UNEXECUTED_TOOLCHAIN_ABSENT",
+  "ci_execution_target": "Cloud Build Stage C1 (gcr.io/cloud-builders/docker)",
+  "status": "SPECIFICATION_VERIFIED_LOCAL_EXECUTION_BLOCKED"
+}

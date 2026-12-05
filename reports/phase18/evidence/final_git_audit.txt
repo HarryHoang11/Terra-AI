@@ -1,0 +1,133 @@
+﻿=== 8. PHASE 18.11 GIT & SECRETS AUDIT ===
+TOPLEVEL: D:/Terra_ai
+BRANCH: main
+HEAD: ba2e223058bf5be705ae2fc2acc6827aec9d32f5
+ANCESTOR_EXIT: 0
+--- GIT STATUS --PORCELAIN ---
+ M .github/workflows/ci.yml
+ D .tmp.driveupload/313139
+ D .tmp.driveupload/313171
+ D .tmp.driveupload/313185
+ D .tmp.driveupload/313203
+ D .tmp.driveupload/313213
+ M terra-trace/.github/workflows/ci.yml
+ M terra-trace/Dockerfile
+ M terra-trace/README.md
+ M terra-trace/apps/staging_app.py
+ M terra-trace/deploy/terraform/staging/main.tf
+ M terra-trace/packages/audit/external_anchoring.py
+ M terra-trace/packages/audit/privacy_logger.py
+ M terra-trace/packages/audit/storage_backend.py
+ M terra-trace/packages/orchestrator/publisher.py
+ M terra-trace/packages/providers/llm.py
+ M terra-trace/packages/schemas/__init__.py
+ M terra-trace/packages/security/http_fetcher.py
+ M terra-trace/packages/security/kms_provider.py
+ M terra-trace/pyproject.toml
+ M terra-trace/reports/phase17_2_5/benchmark_100_results.json
+ M terra-trace/reports/phase17_2_6/benchmark_200_results.json
+ M terra-trace/reports/phase3/release-gate-summary.json
+ M terra-trace/services/exposure/engine.py
+ M terra-trace/services/exposure/unit_converter.py
+ M terra-trace/services/retrieval/evaluator.py
+ M terra-trace/services/retrieval/hybrid_retrieval.py
+ M terra-trace/services/retrieval/repository_contract.py
+ M terra-trace/terra-trace/reports/phase17_2_7/rag_benchmark_100_results.json
+?? .tmp.driveupload/371932
+?? .tmp.driveupload/371934
+?? .tmp.driveupload/371962
+?? .tmp.driveupload/371964
+?? .tmp.driveupload/371966
+?? .tmp.driveupload/371968
+?? .tmp.driveupload/6564
+?? cloudbuild.yaml
+?? reports/phase17_10/
+?? reports/phase17_11/
+?? reports/phase17_12/
+?? reports/phase17_13/
+?? reports/phase17_14/
+?? reports/phase17_15/
+?? reports/phase17_2_10/
+?? reports/phase17_2_11/
+?? reports/phase17_2_12/
+?? reports/phase17_2_13/
+?? reports/phase17_2_14/
+?? reports/phase17_2_15/
+?? reports/phase17_2_16/
+?? reports/phase17_2_17/
+?? reports/phase17_2_17_1/
+?? reports/phase17_2_18/
+?? reports/phase17_2_9/
+?? reports/phase17_3/
+?? reports/phase17_4/
+?? reports/phase17_5/
+?? reports/phase17_6/
+?? reports/phase17_7/
+?? reports/phase17_8/
+?? reports/phase17_9/
+?? terra-trace/.dockerignore
+?? terra-trace/architecture/
+?? terra-trace/benchmarks/phase17_10/
+?? terra-trace/benchmarks/phase17_11/
+?? terra-trace/benchmarks/phase17_12/
+?? terra-trace/benchmarks/phase17_13/
+?? terra-trace/benchmarks/phase17_14/
+?? terra-trace/benchmarks/phase17_15/
+?? terra-trace/benchmarks/phase17_8/
+?? terra-trace/benchmarks/phase17_9/
+?? terra-trace/cloudbuild.yaml
+?? terra-trace/cyclonedx-sbom.json
+?? terra-trace/db/
+?? terra-trace/docs/phase18_operations_and_runbook.md
+?? terra-trace/packages/config/
+?? terra-trace/packages/db/
+?? terra-trace/packages/observability/
+?? terra-trace/packages/schemas/audit.py
+?? terra-trace/reports/phase17_10/
+?? terra-trace/reports/phase17_11/
+?? terra-trace/reports/phase17_12/
+?? terra-trace/reports/phase17_13/
+?? terra-trace/reports/phase17_14/
+?? terra-trace/reports/phase17_15/
+?? terra-trace/reports/phase17_8/
+?? terra-trace/reports/phase17_9/
+?? terra-trace/reports/phase18/
+?? terra-trace/requirements.in
+?? terra-trace/requirements.lock
+?? terra-trace/scratch/
+?? terra-trace/tests/test_database_excellence_phase18.py
+?? terra-trace/tests/test_packaging_and_runtime_boundaries.py
+?? terra-trace/tests/test_phase18_hardening_and_domain.py
+--- GIT DIFF --STAT ---
+ .github/workflows/ci.yml                           |  17 +-
+ .tmp.driveupload/313139                            |  38 --
+ .tmp.driveupload/313171                            | 162 -------
+ .tmp.driveupload/313185                            |  74 ----
+ .tmp.driveupload/313203                            | 120 ------
+ .tmp.driveupload/313213                            | 121 ------
+ terra-trace/.github/workflows/ci.yml               |  17 +-
+ terra-trace/Dockerfile                             |  10 +-
+ terra-trace/README.md                              | 125 +++---
+ terra-trace/apps/staging_app.py                    | 359 ++++++++++++----
+ terra-trace/deploy/terraform/staging/main.tf       |  28 +-
+ terra-trace/packages/audit/external_anchoring.py   |   2 +-
+ terra-trace/packages/audit/privacy_logger.py       |  39 +-
+ terra-trace/packages/audit/storage_backend.py      |  22 +-
+ terra-trace/packages/orchestrator/publisher.py     |   8 +-
+ terra-trace/packages/providers/llm.py              |  44 +-
+ terra-trace/packages/schemas/__init__.py           |   8 +
+ terra-trace/packages/security/http_fetcher.py      | 105 +++--
+ terra-trace/packages/security/kms_provider.py      |  12 +-
+ terra-trace/pyproject.toml                         |  56 ++-
+ .../reports/phase17_2_5/benchmark_100_results.json | 232 +++++-----
+ .../reports/phase17_2_6/benchmark_200_results.json | 476 ++++++++++-----------
+ .../reports/phase3/release-gate-summary.json       |  14 +-
+ terra-trace/services/exposure/engine.py            |  36 +-
+ terra-trace/services/exposure/unit_converter.py    |   9 +-
+ terra-trace/services/retrieval/evaluator.py        |   4 +-
+ terra-trace/services/retrieval/hybrid_retrieval.py |   4 +-
+ .../services/retrieval/repository_contract.py      |  88 +---
+ .../phase17_2_7/rag_benchmark_100_results.json     |  24 +-
+ 29 files changed, 1009 insertions(+), 1245 deletions(-)
+--- SECRET PATTERN SCAN (apps, packages, services, deploy, db, architecture, docs) ---
+SECRET_SCAN: CLEAN (0 live token patterns matched)

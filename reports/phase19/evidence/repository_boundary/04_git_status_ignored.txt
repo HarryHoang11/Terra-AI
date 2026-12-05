@@ -1,0 +1,172 @@
+﻿ M .github/workflows/ci.yml
+ D .tmp.driveupload/313139
+ D .tmp.driveupload/313171
+ D .tmp.driveupload/313185
+ D .tmp.driveupload/313203
+ D .tmp.driveupload/313213
+ M terra-trace/.github/workflows/ci.yml
+ M terra-trace/Dockerfile
+ M terra-trace/README.md
+ M terra-trace/apps/staging_app.py
+ M terra-trace/deploy/terraform/staging/main.tf
+ M terra-trace/packages/audit/external_anchoring.py
+ M terra-trace/packages/audit/privacy_logger.py
+ M terra-trace/packages/audit/storage_backend.py
+ M terra-trace/packages/orchestrator/publisher.py
+ M terra-trace/packages/providers/llm.py
+ M terra-trace/packages/schemas/__init__.py
+ M terra-trace/packages/security/http_fetcher.py
+ M terra-trace/packages/security/kms_provider.py
+ M terra-trace/pyproject.toml
+ M terra-trace/reports/phase17_2_5/benchmark_100_results.json
+ M terra-trace/reports/phase17_2_6/benchmark_200_results.json
+ M terra-trace/reports/phase3/release-gate-summary.json
+ M terra-trace/services/exposure/engine.py
+ M terra-trace/services/exposure/unit_converter.py
+ M terra-trace/services/retrieval/evaluator.py
+ M terra-trace/services/retrieval/hybrid_retrieval.py
+ M terra-trace/services/retrieval/repository_contract.py
+ M terra-trace/terra-trace/reports/phase17_2_7/rag_benchmark_100_results.json
+?? .tmp.driveupload/371932
+?? .tmp.driveupload/371934
+?? .tmp.driveupload/371966
+?? .tmp.driveupload/371968
+?? .tmp.driveupload/372052
+?? cloudbuild.yaml
+?? reports/phase17_10/
+?? reports/phase17_11/
+?? reports/phase17_12/
+?? reports/phase17_13/
+?? reports/phase17_14/
+?? reports/phase17_15/
+?? reports/phase17_2_10/
+?? reports/phase17_2_11/
+?? reports/phase17_2_12/
+?? reports/phase17_2_13/
+?? reports/phase17_2_14/
+?? reports/phase17_2_15/
+?? reports/phase17_2_16/
+?? reports/phase17_2_17/
+?? reports/phase17_2_17_1/
+?? reports/phase17_2_18/
+?? reports/phase17_2_9/
+?? reports/phase17_3/
+?? reports/phase17_4/
+?? reports/phase17_5/
+?? reports/phase17_6/
+?? reports/phase17_7/
+?? reports/phase17_8/
+?? reports/phase17_9/
+?? terra-trace/.dockerignore
+?? terra-trace/architecture/
+?? terra-trace/benchmarks/phase17_10/
+?? terra-trace/benchmarks/phase17_11/
+?? terra-trace/benchmarks/phase17_12/
+?? terra-trace/benchmarks/phase17_13/
+?? terra-trace/benchmarks/phase17_14/
+?? terra-trace/benchmarks/phase17_15/
+?? terra-trace/benchmarks/phase17_8/
+?? terra-trace/benchmarks/phase17_9/
+?? terra-trace/cloudbuild.yaml
+?? terra-trace/cyclonedx-sbom.json
+?? terra-trace/db/
+?? terra-trace/docs/phase18_operations_and_runbook.md
+?? terra-trace/packages/config/
+?? terra-trace/packages/db/
+?? terra-trace/packages/observability/
+?? terra-trace/packages/schemas/audit.py
+?? terra-trace/reports/phase17_10/
+?? terra-trace/reports/phase17_11/
+?? terra-trace/reports/phase17_12/
+?? terra-trace/reports/phase17_13/
+?? terra-trace/reports/phase17_14/
+?? terra-trace/reports/phase17_15/
+?? terra-trace/reports/phase17_8/
+?? terra-trace/reports/phase17_9/
+?? terra-trace/reports/phase18/
+?? terra-trace/reports/phase19/
+?? terra-trace/requirements.in
+?? terra-trace/requirements.lock
+?? terra-trace/scratch/
+?? terra-trace/tests/test_database_excellence_phase18.py
+?? terra-trace/tests/test_packaging_and_runtime_boundaries.py
+?? terra-trace/tests/test_phase18_hardening_and_domain.py
+!! .pytest_cache/
+!! .venv/
+!! backups/
+!! terra-trace/.env.local
+!! terra-trace/.pytest_cache/
+!! terra-trace/apps/__pycache__/
+!! terra-trace/backups/
+!! terra-trace/benchmarks/phase17_10/__pycache__/
+!! terra-trace/benchmarks/phase17_11/__pycache__/
+!! terra-trace/benchmarks/phase17_12/__pycache__/
+!! terra-trace/benchmarks/phase17_13/__pycache__/
+!! terra-trace/benchmarks/phase17_14/__pycache__/
+!! terra-trace/benchmarks/phase17_14/pytest_full_output.log
+!! terra-trace/benchmarks/phase17_15/__pycache__/
+!! terra-trace/benchmarks/phase17_15/pytest_full_output.log
+!! terra-trace/benchmarks/phase17_2_17/__pycache__/
+!! terra-trace/benchmarks/phase17_2_18/__pycache__/
+!! terra-trace/benchmarks/phase17_2_5/__pycache__/
+!! terra-trace/benchmarks/phase17_2_6/__pycache__/
+!! terra-trace/benchmarks/phase17_2_7/__pycache__/
+!! terra-trace/benchmarks/phase17_2_9/__pycache__/
+!! terra-trace/benchmarks/phase17_3/__pycache__/
+!! terra-trace/benchmarks/phase17_4/__pycache__/
+!! terra-trace/benchmarks/phase17_5/__pycache__/
+!! terra-trace/benchmarks/phase17_6/__pycache__/
+!! terra-trace/benchmarks/phase17_7/__pycache__/
+!! terra-trace/benchmarks/phase17_8/__pycache__/
+!! terra-trace/benchmarks/phase17_9/__pycache__/
+!! terra-trace/benchmarks/reasoning/__pycache__/
+!! terra-trace/packages/__pycache__/
+!! terra-trace/packages/agents/__pycache__/
+!! terra-trace/packages/agents/domain/__pycache__/
+!! terra-trace/packages/audit/__pycache__/
+!! terra-trace/packages/config/__pycache__/
+!! terra-trace/packages/db/__pycache__/
+!! terra-trace/packages/memory/__pycache__/
+!! terra-trace/packages/observability/__pycache__/
+!! terra-trace/packages/orchestrator/__pycache__/
+!! terra-trace/packages/prompts/__pycache__/
+!! terra-trace/packages/providers/__pycache__/
+!! terra-trace/packages/schemas/__pycache__/
+!! terra-trace/packages/security/__pycache__/
+!! terra-trace/reports/phase18/evidence/baseline_pytest.log
+!! terra-trace/reports/phase18/evidence/final_pytest.log
+!! terra-trace/reports/phase18/evidence/final_release_gate.log
+!! terra-trace/reports/phase19/evidence/phase19_pytest.log
+!! terra-trace/reports/phase19/evidence/phase19_release_gate.log
+!! terra-trace/scratch/__pycache__/
+!! terra-trace/scratch/test_venv_p15/
+!! terra-trace/scratch/venv_phase17_14/
+!! terra-trace/scripts/__pycache__/
+!! terra-trace/services/exposure/__pycache__/
+!! terra-trace/services/reasoning/__pycache__/
+!! terra-trace/services/retrieval/__pycache__/
+!! terra-trace/services/verifier/__pycache__/
+!! terra-trace/services/vision/__pycache__/
+!! terra-trace/tests/__pycache__/
+!! terra-trace/tests/agents/__pycache__/
+!! terra-trace/tests/phase17_2_10/__pycache__/
+!! terra-trace/tests/phase17_2_16/__pycache__/
+!! terra-trace/tests/phase17_2_17/__pycache__/
+!! terra-trace/tests/phase17_2_18/__pycache__/
+!! terra-trace/tests/phase17_2_2/__pycache__/
+!! terra-trace/tests/phase17_2_4/__pycache__/
+!! terra-trace/tests/phase17_2_5/__pycache__/
+!! terra-trace/tests/phase17_2_6/__pycache__/
+!! terra-trace/tests/phase17_2_7/__pycache__/
+!! terra-trace/tests/phase17_2_8/__pycache__/
+!! terra-trace/tests/phase17_2_9/__pycache__/
+!! terra-trace/tests/phase17_3/__pycache__/
+!! terra-trace/tests/phase17_4/__pycache__/
+!! terra-trace/tests/phase17_5/__pycache__/
+!! terra-trace/tests/phase17_6/__pycache__/
+!! terra-trace/tests/phase17_7/__pycache__/
+!! terra-trace/tests/prompts/__pycache__/
+!! terra-trace/tests/security/__pycache__/
+!! terra-trace/tests_baseline.log
+!! terra-trace/training/__pycache__/
+!! terra-trace/training/evaluation/__pycache__/

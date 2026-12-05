@@ -1,0 +1,15 @@
+{
+  "timestamp_utc": "2026-11-24T14:21:41.942497+00:00",
+  "database_version": "PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit",
+  "pgvector_version": "0.8.6",
+  "connection_limits": {
+    "max_connections_setting": 100,
+    "allocated_app_peak": 200,
+    "allocated_aux_peak": 25,
+    "total_peak_demand": 225,
+    "headroom_pct": -125.0
+  },
+  "immutability_trigger_test": "PASS_BLOCKED_TAMPERING",
+  "rls_isolation_test": "PASS_ISOLATION_ENFORCED",
+  "status": "PASS_VERIFIED"
+}

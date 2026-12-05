@@ -1,0 +1,14 @@
+{
+  "timestamp_utc": "2026-11-24T00:16:49.795100+00:00",
+  "compileall_exit_code": 0,
+  "pytest_exit_code": 0,
+  "total_tests": 1106,
+  "passed": 1106,
+  "failed": 0,
+  "skipped": 0,
+  "warnings": 1,
+  "runtime_seconds": 125.51,
+  "test_modules_count": 59,
+  "pass_rate_pct": 100.0,
+  "verdict": "ALL_TESTS_PASSED"
+}

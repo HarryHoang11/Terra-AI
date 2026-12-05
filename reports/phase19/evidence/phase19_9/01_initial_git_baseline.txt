@@ -1,0 +1,142 @@
+﻿TIMESTAMP_UTC: 2026-11-25T15:53:11.4895927Z
+GIT_ROOT: D:/Terra_ai
+BRANCH: main
+HEAD: ba2e223058bf5be705ae2fc2acc6827aec9d32f5
+BASELINE_ANCESTOR_EXIT: 0
+--- git status --porcelain=v1 ---
+ M .github/workflows/ci.yml
+ M .gitignore
+D  .tmp.driveupload/313139
+D  .tmp.driveupload/313171
+D  .tmp.driveupload/313185
+D  .tmp.driveupload/313203
+D  .tmp.driveupload/313213
+D  terra-trace/.github/workflows/ci.yml
+ M terra-trace/Dockerfile
+ M terra-trace/README.md
+ M terra-trace/apps/staging_app.py
+ M terra-trace/deploy/terraform/staging/main.tf
+ M terra-trace/packages/audit/external_anchoring.py
+ M terra-trace/packages/audit/privacy_logger.py
+ M terra-trace/packages/audit/storage_backend.py
+ M terra-trace/packages/orchestrator/publisher.py
+ M terra-trace/packages/providers/llm.py
+ M terra-trace/packages/schemas/__init__.py
+ M terra-trace/packages/security/http_fetcher.py
+ M terra-trace/packages/security/kms_provider.py
+ M terra-trace/pyproject.toml
+ M terra-trace/reports/phase17_2_5/benchmark_100_results.json
+ M terra-trace/reports/phase17_2_6/benchmark_200_results.json
+ M terra-trace/reports/phase3/release-gate-summary.json
+ M terra-trace/services/exposure/engine.py
+ M terra-trace/services/exposure/unit_converter.py
+ M terra-trace/services/retrieval/evaluator.py
+ M terra-trace/services/retrieval/hybrid_retrieval.py
+ M terra-trace/services/retrieval/repository_contract.py
+D  terra-trace/temp_test_keystore.enc
+D  terra-trace/temp_test_keystore.salt
+D  terra-trace/terra-trace/reports/phase17_2_7/rag_benchmark_100_results.json
+?? cloudbuild.yaml
+?? terra-trace/.dockerignore
+?? terra-trace/architecture/
+?? terra-trace/benchmarks/phase17_10/
+?? terra-trace/benchmarks/phase17_11/
+?? terra-trace/benchmarks/phase17_12/
+?? terra-trace/benchmarks/phase17_13/
+?? terra-trace/benchmarks/phase17_14/
+?? terra-trace/benchmarks/phase17_15/
+?? terra-trace/benchmarks/phase17_8/
+?? terra-trace/benchmarks/phase17_9/
+?? terra-trace/cyclonedx-sbom.json
+?? terra-trace/db/
+?? terra-trace/docs/phase18_operations_and_runbook.md
+?? terra-trace/packages/config/
+?? terra-trace/packages/db/
+?? terra-trace/packages/observability/
+?? terra-trace/packages/schemas/audit.py
+?? terra-trace/reports/phase17_10/
+?? terra-trace/reports/phase17_11/
+?? terra-trace/reports/phase17_12/
+?? terra-trace/reports/phase17_13/
+?? terra-trace/reports/phase17_14/
+?? terra-trace/reports/phase17_15/
+?? terra-trace/reports/phase17_8/
+?? terra-trace/reports/phase17_9/
+?? terra-trace/reports/phase18/
+?? terra-trace/reports/phase19/
+?? terra-trace/requirements.in
+?? terra-trace/requirements.lock
+?? terra-trace/tests/test_database_excellence_phase18.py
+?? terra-trace/tests/test_packaging_and_runtime_boundaries.py
+?? terra-trace/tests/test_phase18_hardening_and_domain.py
+--- STAGED LIST (git diff --cached --name-status) ---
+D	.tmp.driveupload/313139
+D	.tmp.driveupload/313171
+D	.tmp.driveupload/313185
+D	.tmp.driveupload/313203
+D	.tmp.driveupload/313213
+D	terra-trace/.github/workflows/ci.yml
+D	terra-trace/temp_test_keystore.enc
+D	terra-trace/temp_test_keystore.salt
+D	terra-trace/terra-trace/reports/phase17_2_7/rag_benchmark_100_results.json
+--- STAGED STAT (git diff --cached --stat) ---
+ .tmp.driveupload/313139                            |  38 -----
+ .tmp.driveupload/313171                            | 162 ---------------------
+ .tmp.driveupload/313185                            |  74 ----------
+ .tmp.driveupload/313203                            | 120 ---------------
+ .tmp.driveupload/313213                            | 121 ---------------
+ terra-trace/.github/workflows/ci.yml               |  51 -------
+ terra-trace/temp_test_keystore.enc                 | Bin 1645 -> 0 bytes
+ terra-trace/temp_test_keystore.salt                |   1 -
+ .../phase17_2_7/rag_benchmark_100_results.json     |  50 -------
+ 9 files changed, 617 deletions(-)
+--- UNSTAGED MODIFIED LIST (git diff --name-status) ---
+M	.github/workflows/ci.yml
+M	.gitignore
+M	terra-trace/Dockerfile
+M	terra-trace/README.md
+M	terra-trace/apps/staging_app.py
+M	terra-trace/deploy/terraform/staging/main.tf
+M	terra-trace/packages/audit/external_anchoring.py
+M	terra-trace/packages/audit/privacy_logger.py
+M	terra-trace/packages/audit/storage_backend.py
+M	terra-trace/packages/orchestrator/publisher.py
+M	terra-trace/packages/providers/llm.py
+M	terra-trace/packages/schemas/__init__.py
+M	terra-trace/packages/security/http_fetcher.py
+M	terra-trace/packages/security/kms_provider.py
+M	terra-trace/pyproject.toml
+M	terra-trace/reports/phase17_2_5/benchmark_100_results.json
+M	terra-trace/reports/phase17_2_6/benchmark_200_results.json
+M	terra-trace/reports/phase3/release-gate-summary.json
+M	terra-trace/services/exposure/engine.py
+M	terra-trace/services/exposure/unit_converter.py
+M	terra-trace/services/retrieval/evaluator.py
+M	terra-trace/services/retrieval/hybrid_retrieval.py
+M	terra-trace/services/retrieval/repository_contract.py
+--- UNSTAGED DIFF STAT (git diff --stat) ---
+ .github/workflows/ci.yml                           | 121 +++++-
+ .gitignore                                         |  20 +
+ terra-trace/Dockerfile                             |  10 +-
+ terra-trace/README.md                              | 125 +++---
+ terra-trace/apps/staging_app.py                    | 359 ++++++++++++----
+ terra-trace/deploy/terraform/staging/main.tf       |  28 +-
+ terra-trace/packages/audit/external_anchoring.py   |   2 +-
+ terra-trace/packages/audit/privacy_logger.py       |  39 +-
+ terra-trace/packages/audit/storage_backend.py      |  22 +-
+ terra-trace/packages/orchestrator/publisher.py     |   8 +-
+ terra-trace/packages/providers/llm.py              |  44 +-
+ terra-trace/packages/schemas/__init__.py           |   8 +
+ terra-trace/packages/security/http_fetcher.py      | 105 +++--
+ terra-trace/packages/security/kms_provider.py      |  12 +-
+ terra-trace/pyproject.toml                         |  56 ++-
+ .../reports/phase17_2_5/benchmark_100_results.json | 230 +++++-----
+ .../reports/phase17_2_6/benchmark_200_results.json | 476 ++++++++++-----------
+ .../reports/phase3/release-gate-summary.json       |  18 +-
+ terra-trace/services/exposure/engine.py            |  36 +-
+ terra-trace/services/exposure/unit_converter.py    |   9 +-
+ terra-trace/services/retrieval/evaluator.py        |   4 +-
+ terra-trace/services/retrieval/hybrid_retrieval.py |   4 +-
+ .../services/retrieval/repository_contract.py      |  88 +---
+ 23 files changed, 1098 insertions(+), 726 deletions(-)
+COUNTS => STAGED=9 MODIFIED=23 UNTRACKED=33

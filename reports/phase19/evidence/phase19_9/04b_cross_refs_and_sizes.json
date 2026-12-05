@@ -1,0 +1,275 @@
+{
+  "refs": {
+    "benchmarks/phase17_": [],
+    "reports/phase17_8": [],
+    "reports/phase17_9": [],
+    "reports/phase17_1": [],
+    "reports/phase18": [],
+    "reports/phase19": [],
+    "cyclonedx-sbom.json": [],
+    "db/migrations": [
+      "terra-trace/README.md"
+    ],
+    "architecture/": [
+      "terra-trace/README.md"
+    ],
+    "docs/phase18": [
+      "terra-trace/README.md"
+    ],
+    "temp_test_keystore": [],
+    "rag_benchmark_100": [
+      "terra-trace/tests/phase17_2_7/test_adaptive_rag_benchmark.py"
+    ],
+    "benchmark_100_results": [
+      "terra-trace/tests/phase17_2_5/test_100_case_benchmark.py"
+    ],
+    "benchmark_200_results": [],
+    "release-gate-summary": [
+      "terra-trace/scripts/release_gate.py",
+      ".github/workflows/ci.yml"
+    ],
+    "docs/phase18_operations_and_runbook.md": [
+      "terra-trace/README.md"
+    ]
+  },
+  "req_ci_docker_test_refs": [],
+  "optional_refs": {
+    "boto3": [
+      "packages\\security\\kms_provider.py:8: 5. AWSKMSProvider: Real AWS KMS integration using official boto3 SDK with GenerateDataKey,",
+      "packages\\security\\kms_provider.py:519: \"\"\"Production AWS KMS Provider using official AWS SDK (boto3/botocore).",
+      "packages\\security\\kms_provider.py:535: boto3_client: Optional[Any] = None,",
+      "packages\\security\\kms_provider.py:540: self._client = boto3_client",
+      "packages\\security\\kms_provider.py:546: import boto3",
+      "packages\\security\\kms_provider.py:555: self._client = boto3.client(",
+      "packages\\security\\kms_provider.py:567: f\"AWS KMS provider is unavailable: No valid AWS credentials, endpoint, or boto3 client for '{self.key_arn}'.\""
+    ],
+    "botocore": [
+      "packages\\security\\kms_provider.py:519: \"\"\"Production AWS KMS Provider using official AWS SDK (boto3/botocore).",
+      "packages\\security\\kms_provider.py:525: - Configured exponential backoff retries and connection timeouts via botocore.config.Config.",
+      "packages\\security\\kms_provider.py:547: from botocore.config import Config"
+    ],
+    "hvac": [
+      "packages\\security\\kms_provider.py:10: 6. VaultKMSProvider: Real HashiCorp Vault Transit Secrets Engine integration using official hvac SDK.",
+      "packages\\security\\kms_provider.py:695: # 3. HashiCorp Vault Provider (Official hvac SDK Transit Engine)",
+      "packages\\security\\kms_provider.py:714: hvac_client: Optional[Any] = None,",
+      "packages\\security\\kms_provider.py:719: self._client = hvac_client",
+      "packages\\security\\kms_provider.py:728: import hvac",
+      "packages\\security\\kms_provider.py:729: self._client = hvac.Client(url=self.vault_addr, token=self.token, timeout=10)",
+      "packages\\security\\kms_provider.py:736: \"HashiCorp Vault provider is unavailable: VAULT_ADDR, VAULT_TOKEN, or hvac library not configured.\""
+    ]
+  },
+  "deploy_staging_service_yaml_exists": true,
+  "deploy_staging_service_yaml_lines": 85,
+  "untracked_summary": {
+    "cloudbuild.yaml": {
+      "type": "file",
+      "files": 1,
+      "bytes": 7791
+    },
+    "terra-trace/.dockerignore": {
+      "type": "file",
+      "files": 1,
+      "bytes": 358
+    },
+    "terra-trace/architecture/": {
+      "type": "dir",
+      "files": 11,
+      "bytes": 17167
+    },
+    "terra-trace/benchmarks/phase17_10/": {
+      "type": "dir",
+      "files": 8,
+      "bytes": 166652
+    },
+    "terra-trace/benchmarks/phase17_11/": {
+      "type": "dir",
+      "files": 8,
+      "bytes": 159817
+    },
+    "terra-trace/benchmarks/phase17_12/": {
+      "type": "dir",
+      "files": 8,
+      "bytes": 113330
+    },
+    "terra-trace/benchmarks/phase17_13/": {
+      "type": "dir",
+      "files": 2,
+      "bytes": 63023
+    },
+    "terra-trace/benchmarks/phase17_14/": {
+      "type": "dir",
+      "files": 17,
+      "bytes": 108196
+    },
+    "terra-trace/benchmarks/phase17_15/": {
+      "type": "dir",
+      "files": 5,
+      "bytes": 38131
+    },
+    "terra-trace/benchmarks/phase17_8/": {
+      "type": "dir",
+      "files": 2,
+      "bytes": 65446
+    },
+    "terra-trace/benchmarks/phase17_9/": {
+      "type": "dir",
+      "files": 2,
+      "bytes": 80780
+    },
+    "terra-trace/cyclonedx-sbom.json": {
+      "type": "file",
+      "files": 1,
+      "bytes": 9514
+    },
+    "terra-trace/db/": {
+      "type": "dir",
+      "files": 3,
+      "bytes": 6671
+    },
+    "terra-trace/docs/phase18_operations_and_runbook.md": {
+      "type": "file",
+      "files": 1,
+      "bytes": 5924
+    },
+    "terra-trace/packages/config/": {
+      "type": "dir",
+      "files": 4,
+      "bytes": 18252
+    },
+    "terra-trace/packages/db/": {
+      "type": "dir",
+      "files": 4,
+      "bytes": 20196
+    },
+    "terra-trace/packages/observability/": {
+      "type": "dir",
+      "files": 6,
+      "bytes": 18772
+    },
+    "terra-trace/packages/schemas/audit.py": {
+      "type": "file",
+      "files": 1,
+      "bytes": 2245
+    },
+    "terra-trace/reports/phase17_10/": {
+      "type": "dir",
+      "files": 22,
+      "bytes": 41488
+    },
+    "terra-trace/reports/phase17_11/": {
+      "type": "dir",
+      "files": 28,
+      "bytes": 35513
+    },
+    "terra-trace/reports/phase17_12/": {
+      "type": "dir",
+      "files": 25,
+      "bytes": 35942
+    },
+    "terra-trace/reports/phase17_13/": {
+      "type": "dir",
+      "files": 26,
+      "bytes": 28880
+    },
+    "terra-trace/reports/phase17_14/": {
+      "type": "dir",
+      "files": 21,
+      "bytes": 29639
+    },
+    "terra-trace/reports/phase17_15/": {
+      "type": "dir",
+      "files": 18,
+      "bytes": 19554
+    },
+    "terra-trace/reports/phase17_8/": {
+      "type": "dir",
+      "files": 20,
+      "bytes": 29919
+    },
+    "terra-trace/reports/phase17_9/": {
+      "type": "dir",
+      "files": 21,
+      "bytes": 37514
+    },
+    "terra-trace/reports/phase18/": {
+      "type": "dir",
+      "files": 45,
+      "bytes": 606841
+    },
+    "terra-trace/reports/phase19/": {
+      "type": "dir",
+      "files": 54,
+      "bytes": 665747
+    },
+    "terra-trace/requirements.in": {
+      "type": "file",
+      "files": 1,
+      "bytes": 470
+    },
+    "terra-trace/requirements.lock": {
+      "type": "file",
+      "files": 1,
+      "bytes": 58747
+    },
+    "terra-trace/tests/test_database_excellence_phase18.py": {
+      "type": "file",
+      "files": 1,
+      "bytes": 9913
+    },
+    "terra-trace/tests/test_packaging_and_runtime_boundaries.py": {
+      "type": "file",
+      "files": 1,
+      "bytes": 4614
+    },
+    "terra-trace/tests/test_phase18_hardening_and_domain.py": {
+      "type": "file",
+      "files": 1,
+      "bytes": 10288
+    }
+  },
+  "total_untracked_bytes": 2517334,
+  "total_untracked_files_recursive": 370,
+  "ignored_count": 105,
+  "ignored_sample": [
+    "!! .pytest_cache/",
+    "!! .tmp.driveupload/",
+    "!! .venv/",
+    "!! backups/",
+    "!! reports/phase17_10/",
+    "!! reports/phase17_11/",
+    "!! reports/phase17_12/",
+    "!! reports/phase17_13/",
+    "!! reports/phase17_14/",
+    "!! reports/phase17_15/",
+    "!! reports/phase17_2_10/",
+    "!! reports/phase17_2_11/",
+    "!! reports/phase17_2_12/",
+    "!! reports/phase17_2_13/",
+    "!! reports/phase17_2_14/",
+    "!! reports/phase17_2_15/",
+    "!! reports/phase17_2_16/",
+    "!! reports/phase17_2_17/",
+    "!! reports/phase17_2_17_1/",
+    "!! reports/phase17_2_18/",
+    "!! reports/phase17_2_9/",
+    "!! reports/phase17_3/",
+    "!! reports/phase17_4/",
+    "!! reports/phase17_5/",
+    "!! reports/phase17_6/",
+    "!! reports/phase17_7/",
+    "!! reports/phase17_8/",
+    "!! reports/phase17_9/",
+    "!! terra-trace/.env.local",
+    "!! terra-trace/.pytest_cache/",
+    "!! terra-trace/apps/__pycache__/",
+    "!! terra-trace/backups/",
+    "!! terra-trace/benchmarks/phase17_10/__pycache__/",
+    "!! terra-trace/benchmarks/phase17_11/__pycache__/",
+    "!! terra-trace/benchmarks/phase17_12/__pycache__/",
+    "!! terra-trace/benchmarks/phase17_13/__pycache__/",
+    "!! terra-trace/benchmarks/phase17_14/__pycache__/",
+    "!! terra-trace/benchmarks/phase17_14/pytest_full_output.log",
+    "!! terra-trace/benchmarks/phase17_15/__pycache__/",
+    "!! terra-trace/benchmarks/phase17_15/pytest_full_output.log"
+  ]
+}

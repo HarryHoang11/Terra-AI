@@ -1,0 +1,18 @@
+﻿=== EXPLICIT GIT INDEX & CONSOLIDATION OPERATIONS ===
+rm 'terra-trace/.github/workflows/ci.yml'
+GIT_RM_NESTED_CI_EXIT:0
+REMOVED_UNTRACKED_DUPLICATE: D:\Terra_ai\terra-trace\cloudbuild.yaml (snapshot preserved in evidence/phase19_8/)
+rm '.tmp.driveupload/313139'
+rm '.tmp.driveupload/313171'
+rm '.tmp.driveupload/313185'
+rm '.tmp.driveupload/313203'
+rm '.tmp.driveupload/313213'
+rm 'terra-trace/temp_test_keystore.enc'
+rm 'terra-trace/temp_test_keystore.salt'
+rm 'terra-trace/terra-trace/reports/phase17_2_7/rag_benchmark_100_results.json'
+GIT_RM_CACHED_EXIT:0
+=== VERIFY PRESERVED LOCAL FILES ON DISK ===
+terra-trace\temp_test_keystore.enc => exists_on_disk=True
+terra-trace\temp_test_keystore.salt => exists_on_disk=True
+terra-trace\terra-trace\reports\phase17_2_7\rag_benchmark_100_results.json => exists_on_disk=True
+terra-trace\scratch\test_venv_p15 => exists_on_disk=True

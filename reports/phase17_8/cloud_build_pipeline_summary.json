@@ -1,0 +1,54 @@
+{
+  "timestamp_utc": "2026-11-24T00:16:49.795100+00:00",
+  "config_file": "cloudbuild.yaml",
+  "stages": [
+    {
+      "stage": "Stage A \u2014 Source Validation",
+      "steps": [
+        "source-compilation",
+        "git-provenance",
+        "unit-and-security-tests"
+      ],
+      "status": "CONFIGURED",
+      "non_destructive": true
+    },
+    {
+      "stage": "Stage B \u2014 Terraform Validation",
+      "steps": [
+        "terraform-fmt",
+        "terraform-init-no-backend",
+        "terraform-validate"
+      ],
+      "status": "CONFIGURED",
+      "apply_disabled": true
+    },
+    {
+      "stage": "Stage C \u2014 Container Verification",
+      "steps": [
+        "container-build",
+        "verify-nonroot-uid-10001",
+        "trivy-vulnerability-scan"
+      ],
+      "status": "CONFIGURED",
+      "deploy_disabled": true
+    },
+    {
+      "stage": "Stage D \u2014 Security Checks",
+      "steps": [
+        "secrets-audit",
+        "networking-and-scaling-audit"
+      ],
+      "status": "CONFIGURED",
+      "fail_closed": true
+    },
+    {
+      "stage": "Stage E \u2014 Evidence Generation",
+      "steps": [
+        "evidence-generation"
+      ],
+      "status": "CONFIGURED",
+      "automatic_deploy": false
+    }
+  ],
+  "verdict": "VERIFIED_READY"
+}

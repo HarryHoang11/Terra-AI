@@ -1,0 +1,18 @@
+{
+  "timestamp_utc": "2026-11-24T15:08:42.674335+00:00",
+  "dockerfile_path": "Dockerfile",
+  "architecture": {
+    "builder_stage": "python:3.14-slim",
+    "runtime_stage": "python:3.14-slim",
+    "non_root_uid": 10001,
+    "non_root_gid": 10001,
+    "user": "appuser:appgroup",
+    "shell": "/bin/false",
+    "exposed_port": 8080,
+    "healthcheck": "curl -f http://127.0.0.1:8080/health/live || exit 1"
+  },
+  "host_daemon_available": false,
+  "local_build_status": "BLOCKED_HOST_DAEMON_ABSENT",
+  "ci_execution_target": "Cloud Build Stage C1",
+  "status": "SPECIFICATION_VERIFIED_LOCAL_BLOCKED"
+}

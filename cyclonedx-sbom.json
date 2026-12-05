@@ -1,0 +1,430 @@
+{
+  "components": [
+    {
+      "bom-ref": "BomRef.20460923204596815.5968676853896564",
+      "name": "annotated-types",
+      "type": "library",
+      "version": "0.8.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.09183624075586239.24132198881150724",
+      "name": "anyio",
+      "type": "library",
+      "version": "4.16.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.4647235295034563.1756661488513035",
+      "name": "certifi",
+      "type": "library",
+      "version": "2026.11.20",
+      "licenses": [
+        {
+          "license": {
+            "name": "MPL-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.9319883979531165.316072862454576",
+      "name": "cffi",
+      "type": "library",
+      "version": "2.1.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT-0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.20598066019723604.47405110956948115",
+      "name": "charset-normalizer",
+      "type": "library",
+      "version": "3.5.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.8850006241839259.6690985279091157",
+      "name": "click",
+      "type": "library",
+      "version": "8.5.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.009666100612444661.521802287512072",
+      "name": "cryptography",
+      "type": "library",
+      "version": "50.0.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0 OR BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.9504722922538684.3182315791322199",
+      "name": "h11",
+      "type": "library",
+      "version": "0.16.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.6673791282076812.4592103655774231",
+      "name": "httpcore",
+      "type": "library",
+      "version": "1.0.9",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.796311785730872.8897643529601915",
+      "name": "httpx",
+      "type": "library",
+      "version": "0.28.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.5251016023376053.9057753238320024",
+      "name": "idna",
+      "type": "library",
+      "version": "3.20",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.11249452899386703.9853506059290247",
+      "name": "pgvector",
+      "type": "library",
+      "version": "0.5.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.49806730726404824.4053721190312375",
+      "name": "pillow",
+      "type": "library",
+      "version": "13.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT-CMU"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.6020803133694259.4247020984729132",
+      "name": "psycopg",
+      "type": "library",
+      "version": "3.3.9",
+      "licenses": [
+        {
+          "license": {
+            "name": "LGPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.3425370814332045.056737153312850674",
+      "name": "psycopg-binary",
+      "type": "library",
+      "version": "3.3.9",
+      "licenses": [
+        {
+          "license": {
+            "name": "LGPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.12535922667424304.9873806132048171",
+      "name": "psycopg-pool",
+      "type": "library",
+      "version": "3.3.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "LGPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.9156042283674464.9749954302802488",
+      "name": "pycparser",
+      "type": "library",
+      "version": "3.12",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.3499073469621733.7879757514852999",
+      "name": "pydantic",
+      "type": "library",
+      "version": "2.14.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.6403752548146654.6163829712093603",
+      "name": "pydantic_core",
+      "type": "library",
+      "version": "2.50.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.3405735047519234.40343701471036497",
+      "name": "requests",
+      "type": "library",
+      "version": "2.34.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.38548197080863444.4401015222345197",
+      "name": "starlette",
+      "type": "library",
+      "version": "1.10.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.7495507974389584.515300007523967",
+      "name": "typing-inspection",
+      "type": "library",
+      "version": "0.4.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.34518506521538384.18846851342195325",
+      "name": "typing_extensions",
+      "type": "library",
+      "version": "4.16.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "PSF-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.4286355591174452.8005893075522449",
+      "name": "tzdata",
+      "type": "library",
+      "version": "2026.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.5908573748512133.06546364068303767",
+      "name": "urllib3",
+      "type": "library",
+      "version": "2.8.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "BomRef.8644252810626019.5389100844096966",
+      "name": "uvicorn",
+      "type": "library",
+      "version": "0.54.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "BomRef.009666100612444661.521802287512072"
+    },
+    {
+      "ref": "BomRef.09183624075586239.24132198881150724"
+    },
+    {
+      "ref": "BomRef.11249452899386703.9853506059290247"
+    },
+    {
+      "ref": "BomRef.12535922667424304.9873806132048171"
+    },
+    {
+      "ref": "BomRef.20460923204596815.5968676853896564"
+    },
+    {
+      "ref": "BomRef.20598066019723604.47405110956948115"
+    },
+    {
+      "ref": "BomRef.3405735047519234.40343701471036497"
+    },
+    {
+      "ref": "BomRef.3425370814332045.056737153312850674"
+    },
+    {
+      "ref": "BomRef.34518506521538384.18846851342195325"
+    },
+    {
+      "ref": "BomRef.3499073469621733.7879757514852999"
+    },
+    {
+      "ref": "BomRef.38548197080863444.4401015222345197"
+    },
+    {
+      "ref": "BomRef.4286355591174452.8005893075522449"
+    },
+    {
+      "ref": "BomRef.4647235295034563.1756661488513035"
+    },
+    {
+      "ref": "BomRef.49806730726404824.4053721190312375"
+    },
+    {
+      "ref": "BomRef.5251016023376053.9057753238320024"
+    },
+    {
+      "ref": "BomRef.5908573748512133.06546364068303767"
+    },
+    {
+      "ref": "BomRef.6020803133694259.4247020984729132"
+    },
+    {
+      "ref": "BomRef.6403752548146654.6163829712093603"
+    },
+    {
+      "ref": "BomRef.6673791282076812.4592103655774231"
+    },
+    {
+      "ref": "BomRef.7495507974389584.515300007523967"
+    },
+    {
+      "ref": "BomRef.796311785730872.8897643529601915"
+    },
+    {
+      "ref": "BomRef.8644252810626019.5389100844096966"
+    },
+    {
+      "ref": "BomRef.8850006241839259.6690985279091157"
+    },
+    {
+      "ref": "BomRef.9156042283674464.9749954302802488"
+    },
+    {
+      "ref": "BomRef.9319883979531165.316072862454576"
+    },
+    {
+      "ref": "BomRef.9504722922538684.3182315791322199"
+    }
+  ],
+  "metadata": {
+    "timestamp": "2026-11-24T17:02:07.567801+00:00"
+  },
+  "serialNumber": "urn:uuid:941daae6-ba76-40cc-ae91-4843114c1bda",
+  "version": 1,
+  "$schema": "http://cyclonedx.org/schema/bom-1.4.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.4"
+}

@@ -1,0 +1,10 @@
+{
+  "timestamp_utc": "2026-11-24T13:27:40.016749+00:00",
+  "tier_a_offline_mock": "PASS_VERIFIED",
+  "tier_b_network_tls": "PASS_VERIFIED (TLSv1.3, 211ms)",
+  "tier_c_authentication": "BLOCKED_KEY_UNAVAILABLE",
+  "tier_d_live_api": "BLOCKED_OWNER_APPROVAL",
+  "paid_calls_triggered": 0,
+  "cost_incurred_usd": 0.0,
+  "status": "OFFLINE_VERIFIED_LIVE_BLOCKED"
+}

@@ -1,0 +1,9 @@
+{
+  "timestamp_utc": "2026-11-24T16:34:34.444853+00:00",
+  "overall_classification": "CATEGORY B \u2014 CONDITIONALLY VERIFIED",
+  "software_readiness": "CATEGORY A",
+  "supply_chain_readiness": "CATEGORY B",
+  "container_readiness": "CATEGORY C",
+  "iac_readiness": "CATEGORY C",
+  "owner_authorization_required": true
+}

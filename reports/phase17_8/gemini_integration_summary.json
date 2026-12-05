@@ -1,0 +1,19 @@
+{
+  "timestamp_utc": "2026-11-24T00:16:49.795100+00:00",
+  "adapter_class": "GeminiRESTProvider",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+  "auth_header": "x-goog-api-key",
+  "timeout_seconds": 15.0,
+  "max_retries": 2,
+  "circuit_breaker_enabled": true,
+  "fallback_model": "gemini-2.0-flash-lite",
+  "transient_error_fallback": true,
+  "secret_scrubbing_regex": true,
+  "offline_providers": [
+    "MockLLMProvider",
+    "DeterministicFallbackProvider"
+  ],
+  "network_dns_tls_status": "VERIFIED_TLSv1.3",
+  "live_api_key_posture": "PROTECTED_ABSENT_LOCALLY",
+  "verdict": "VERIFIED_RESILIENT"
+}

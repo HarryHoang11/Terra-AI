@@ -1,0 +1,27 @@
+# Exclude local environment files, backup artifacts, test suites, and build clutter from container context
+.git/
+.github/
+.pytest_cache/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.bak*
+*.log
+*.dump
+*.enc
+*.salt
+.env
+.env.*
+!.env.example
+backups/
+benchmarks/
+reports/
+scratch/
+tests/
+docs/
+architecture/
+scripts/
+training/
+cloudbuild.yaml
+cyclonedx-sbom.json

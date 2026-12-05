@@ -1,0 +1,20 @@
+{
+  "timestamp_utc": "2026-11-24T14:23:27.636970+00:00",
+  "scanner": "Aqua Security Trivy",
+  "local_trivy_cli_status": "NOT_AVAILABLE",
+  "local_scan_execution": "UNEXECUTED_TOOLCHAIN_ABSENT",
+  "ci_pipeline_policy": {
+    "stage_id": "stage-c3-vulnerability-scan",
+    "image": "aquasec/trivy:latest",
+    "flags": [
+      "image",
+      "--exit-code 1",
+      "--severity CRITICAL",
+      "--format json",
+      "--output trivy-staging-report.json"
+    ],
+    "blocking_severity": "CRITICAL",
+    "exit_code_on_critical": 1
+  },
+  "status": "CI_POLICY_VERIFIED_LOCAL_BLOCKED"
+}

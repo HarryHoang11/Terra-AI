@@ -1,0 +1,36 @@
+{
+  "docker": {
+    "cli_found": false,
+    "cli_path": null,
+    "probe_command": "Get-Command docker / shutil.which('docker')",
+    "exit_code": 1,
+    "error_message": "docker: The term 'docker' is not recognized as a name of a cmdlet, function, script file, or executable program.",
+    "status": "BLOCKED_HOST_TOOLCHAIN_ABSENT",
+    "cloud_build_specification_note": "Docker build specification authored in Dockerfile and targeted for Google Cloud Build step C1."
+  },
+  "trivy": {
+    "cli_found": false,
+    "cli_path": null,
+    "probe_command": "Get-Command trivy / shutil.which('trivy')",
+    "exit_code": 1,
+    "error_message": "trivy: The term 'trivy' is not recognized as a name of a cmdlet, function, script file, or executable program.",
+    "status": "BLOCKED_HOST_TOOLCHAIN_ABSENT",
+    "cloud_build_specification_note": "Trivy vulnerability scanning step authored in cloudbuild.yaml step C3 (aquasec/trivy:0.50.1)."
+  },
+  "terraform": {
+    "cli_found": false,
+    "cli_path": null,
+    "probe_command": "Get-Command terraform / shutil.which('terraform')",
+    "exit_code": 1,
+    "error_message": "terraform: The term 'terraform' is not recognized as a name of a cmdlet, function, script file, or executable program.",
+    "status": "STATICALLY_INSPECTED_CLI_BLOCKED",
+    "target_path": "D:\\Terra_ai\\terra-trace\\deploy\\terraform\\staging",
+    "files_present": [
+      "main.tf",
+      "outputs.tf",
+      "variables.tf",
+      "versions.tf"
+    ],
+    "cloud_build_specification_note": "Terraform fmt and validate steps authored in cloudbuild.yaml step B (hashicorp/terraform:1.5.7)."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-11-24T15:08:42.674335+00:00",
+  "scanner": "pip-audit 2.10.1",
+  "vulnerability_source": "PyPI / OSV Database",
+  "target_file": "requirements.lock",
+  "vulnerabilities_detected": 0,
+  "critical_vulnerabilities": 0,
+  "high_vulnerabilities": 0,
+  "medium_vulnerabilities": 0,
+  "low_vulnerabilities": 0,
+  "status": "PASS_ZERO_KNOWN_VULNERABILITIES"
+}

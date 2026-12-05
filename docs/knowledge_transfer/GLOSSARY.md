@@ -1,0 +1,53 @@
+# TỪ ĐIỂN THUẬT NGỮ KỸ THUẬT & CHUYÊN NGÀNH TERRA AI
+
+Tài liệu này tổng hợp và giải thích ngắn gọn các thuật ngữ domain, quy chuẩn an toàn và khái niệm kỹ thuật xuất hiện trực tiếp trong mã nguồn Terra AI, kèm file cài đặt tương ứng.
+
+---
+
+## A. Nhóm AI, LLM Local & Orchestration
+
+- **Compound AI System (Hệ thống AI hợp chất):** Hệ thống không giao phó toàn bộ nhiệm vụ cho một lần gọi LLM duy nhất, mà kết hợp nhiều thành phần rời rạc (bộ chuẩn hóa query, tìm kiếm DB, gọi tool có kiểm soát, LLM suy luận, bộ thẩm định bằng mã xác định và cổng chính sách). Cài đặt chính: [compound_system.py](file:///D:/Terra_ai/packages/orchestrator/compound_system.py), [reasoning_engine.py](file:///D:/Terra_ai/packages/orchestrator/reasoning_engine.py).
+- **CoT Isolation (Cô lập chuỗi suy luận `<think>`):** Cơ chế tách bỏ phần tự vấn nội tâm (`<think>...</think>`, `<|begin_of_thought|>...` hoặc trường `message.thinking` của Ollama) khỏi nội dung trả về cho người dùng và không tin cậy CoT như bằng chứng. Xem [ollama.py](file:///D:/Terra_ai/packages/providers/ollama.py) (`OllamaResponseParser`) và [safe_parser.py](file:///D:/Terra_ai/packages/orchestrator/safe_parser.py).
+- **`num_ctx` (Context Window Length):** Kích thước cửa sổ ngữ cảnh cấp phát KV-cache trong Ollama. Với card đồ họa 4 GB VRAM như Quadro P2000, mặc định `32768` gây phình bộ nhớ lên `~10 GB`, nên Terra AI ghim cứng `DEFAULT_OLLAMA_NUM_CTX = 4096` tại [ollama.py](file:///D:/Terra_ai/packages/providers/ollama.py#L62).
+- **Deterministic Fallback (`HERMETIC_OFFLINE_FALLBACK`):** Chế độ dự phòng dựa trên quy tắc lập trình xác định (rule-based) khi model cục bộ hoặc cloud không phản hồi, trả nhãn minh bạch `fallback_applied=True` và `UNVERIFIED` chứ không mạo danh AI đám mây. Xem [llm.py](file:///D:/Terra_ai/packages/providers/llm.py#L1077).
+- **Principled Abstention (Từ chối có nguyên tắc):** Hành động chủ động dừng xuất bản (`INSUFFICIENT_INFORMATION`, `can_publish=False`) khi dữ liệu bằng chứng bằng 0, thiếu định danh lô/mã vạch hoặc bằng chứng xung đột. Cài đặt tại [adaptive_selector.py](file:///D:/Terra_ai/services/retrieval/adaptive_selector.py), [reasoning_engine.py](file:///D:/Terra_ai/packages/orchestrator/reasoning_engine.py).
+- **LanguageController & CJK Suppression:** Bộ kiểm soát ngôn ngữ bảo đảm câu trả lời mặc định là tiếng Việt (`vi`) hoặc chuyển tiếng Anh (`en`) khi yêu cầu rõ, đồng thời phát hiện và yêu cầu viết lại nếu DeepSeek-R1 rò rỉ ký tự chữ Hán (CJK `\u4e00-\u9fff`). Xem [language_controller.py](file:///D:/Terra_ai/packages/orchestrator/language_controller.py).
+- **GroundedKnowledgeMemory (3 Scopes: `WORKING` / `QUARANTINE` / `VERIFIED_LONG_TERM`):** Mô hình bộ nhớ phân tầng ngăn chặn giả thuyết thô của LLM tự ghi đè tri thức dài hạn. Chỉ item có `ReviewStatus.VERIFIED/PUBLISHED` và ít nhất 1 `evidence_id` mới được thăng hạng (`promote_to_verified`). Xem [grounded_memory.py](file:///D:/Terra_ai/packages/memory/grounded_memory.py).
+- **Prompt Registry & SHA-256 Checksum:** Cơ chế quản lý 4 prompt cốt lõi (`router.v1`, `ocr_extractor.v1`, `grounded_synthesizer.v1`, `verifier.v1`) đi kèm băm SHA-256 nhằm chống thay đổi prompt ngầm. Xem [registry.py](file:///D:/Terra_ai/packages/prompts/registry.py).
+- **DAG & Kahn Cycle Check:** Đồ thị có hướng không chu trình dùng cho `StructuredTaskPlan` / `TaskPlan`; `PlanValidator` chạy kiểm tra chu trình (thuật toán Kahn) để đảm bảo kế hoạch luôn hội tụ và chạy được các bước không phụ thuộc song song qua `ThreadPoolExecutor`. Xem [decomposition.py](file:///D:/Terra_ai/packages/orchestrator/decomposition.py), [executor.py](file:///D:/Terra_ai/packages/orchestrator/executor.py).
+
+---
+
+## B. Nhóm RAG, Truy xuất & Đánh giá
+
+- **BM25 (Okapi / Robertson-Spärck Jones):** Thuật toán xếp hạng tìm kiếm từ khóa dựa trên tần suất từ trong tài liệu (`TF`) và độ hiếm trên toàn tập (`IDF`), hiệu quả cao khi tìm mã lô, tên hóa chất, tên hãng. Cài đặt thuần Python tại [hybrid_retrieval.py](file:///D:/Terra_ai/services/retrieval/hybrid_retrieval.py#L124).
+- **Dense Vector Embedding (`vector(1536)`):** Vector số thực 1536 chiều đại diện ngữ nghĩa của đoạn văn bản bằng chứng, lưu bằng kiểu `pgvector` trong PostgreSQL. Xem [embedding.py](file:///D:/Terra_ai/packages/providers/embedding.py) và [001_initial_schema.sql](file:///D:/Terra_ai/db/migrations/001_initial_schema.sql).
+- **HNSW (Hierarchical Navigable Small World):** Cấu trúc chỉ mục đồ thị nhiều lớp của `pgvector` (`idx_evidence_vector_hnsw`) giúp tìm kiếm láng giềng gần nhất theo khoảng cách Cosine (`<=>`) mà không cần quét tuần tự toàn bộ bảng. Xem [002_hnsw_and_dedupe_indexes.sql](file:///D:/Terra_ai/db/migrations/002_hnsw_and_dedupe_indexes.sql).
+- **RRF (Reciprocal Rank Fusion):** Thuật toán gộp danh sách xếp hạng từ nhiều nguồn (ví dụ BM25 + Vector) theo công thức $\text{score}(d) = \sum \frac{w_i}{k + \text{rank}_i(d)}$ (mặc định $k=60$) không bị phụ thuộc độ lệch thang điểm giữa các bộ tìm kiếm. Xem [hybrid_retrieval.py](file:///D:/Terra_ai/services/retrieval/hybrid_retrieval.py#L189).
+- **MRR (Mean Reciprocal Rank) & NDCG@K:** Thước đo chất lượng truy xuất trong `evaluator.py` và `rag_benchmark_100.py`: MRR đo hạng nghịch đảo trung bình của kết quả đúng đầu tiên; NDCG@K chấm điểm cả độ đúng lẫn vị trí ưu tiên ở top K.
+- **CER / WER:** *Character Error Rate* và *Word Error Rate* dùng để đánh giá sai số của bộ nhận dạng ký tự quang học OCR đối với nhãn bao bì tiếng Việt/Anh. Xem `tests/test_cer_wer_metrics.py` và [ocr_harness.py](file:///D:/Terra_ai/services/vision/ocr_harness.py).
+
+---
+
+## C. Nhóm Miền Nghiệp vụ & Quy chuẩn An toàn
+
+- **GTIN / EAN / UPC:** Mã số thương phẩm toàn cầu (8–14 chữ số) trên bao bì; `QueryNormalizer` kiểm tra *check-digit* trước khi coi chuỗi số là mã vạch hợp lệ (`validate_gtin_checksum` tại [query_normalizer.py](file:///D:/Terra_ai/packages/agents/query_normalizer.py#L46)).
+- **CAS Number & INS / E-Number:** Mã định danh hóa chất quốc tế (định dạng `xxxxxx-yy-z`, có checksum module 10 tại `validate_cas_checksum`) và mã phụ gia thực phẩm quốc tế/châu Âu (như `E211`). Xem [query_normalizer.py](file:///D:/Terra_ai/packages/agents/query_normalizer.py#L69), [matcher.py](file:///D:/Terra_ai/services/reasoning/matcher.py).
+- **Exposure Dose & Hazard Quotient (HQ) / RfD:** Liều phơi nhiễm ước tính hàng ngày ($\text{Dose} = \frac{C \times IR}{BW}$) và Tỉ số nguy cơ ($HQ = \frac{\text{Dose}}{\text{RfD}}$, trong đó *RfD — Reference Dose* là liều tham chiếu an toàn). Khi $HQ > 1.0$, mức phơi nhiễm vượt ngưỡng tham chiếu độc học cần cảnh báo. Xem [exposure/engine.py](file:///D:/Terra_ai/services/exposure/engine.py), [risk_engine.py](file:///D:/Terra_ai/services/exposure/risk_engine.py).
+- **QCVN (Ví dụ `QCVN 05:2023`):** Quy chuẩn kỹ thuật quốc gia Việt Nam về chất lượng môi trường (như ngưỡng PM2.5), được tham chiếu kiểm chứng trực tiếp trong [evidence_verifier.py](file:///D:/Terra_ai/packages/orchestrator/evidence_verifier.py) và benchmark `EVAL-11`.
+- **PolicyGate Supremacy (ADR-001):** Quy tắc kiến trúc bắt buộc mọi khẳng định/hành động của AI đều phải qua cổng kiểm duyệt xác định bằng Python (`PolicyGateEngine`), cấm mọi cờ từ mô hình dạng `override_policy` hoặc `skip_verification`. Xem [ADR-001](file:///D:/Terra_ai/architecture/architecture_decision_records/ADR-001-policy-gate-supremacy.md).
+- **Identifier Ambiguity Preservation (Bảo toàn ký tự nhập nhằng OCR):** Quy tắc không tự ý sửa chữ `O` thành số `0` hay `I` thành `1` trong số lô/mã thuốc nếu thuật toán không chắc chắn, mà tách `raw_value` và `normalized_value`, bật `needs_human_review=True`. Xem [extraction.py](file:///D:/Terra_ai/services/vision/extraction.py).
+
+---
+
+## D. Nhóm Bảo mật, Mật mã, CSDL & Tuân thủ
+
+- **Fail-Closed vs Fail-Open:** *Fail-Closed* là cơ chế mặc định đóng/chặn khi có sự cố hoặc thiếu cấu hình (ví dụ: không có `STAGING_API_KEYS` trong prod → mọi request trả `401`; lỗi ghi PostgreSQL Audit → API trả `503` không trả câu trả lời). Trái ngược hoàn toàn với *Fail-Open* (lọt lỗi cho qua).
+- **US FDA 21 CFR Part 11 & EU GMP Annex 11:** Các tiêu chuẩn thực hành sản xuất tốt và hồ sơ điện tử cho ngành dược phẩm/thực phẩm. Mã nguồn Terra AI dùng cụm từ chính xác *"Supports selected data-integrity controls relevant to US FDA 21 CFR Part 11 and EU GMP Annex 11"* — tức cung cấp các chốt kỹ thuật bổ trợ (nhật ký append-only, khóa bản ghi đã duyệt, phân tách quyền), không thay thế chứng nhận pháp lý trọn gói của tổ chức.
+- **AEAD AES-256-GCM & Envelope Encryption (KEK / DEK / AAD):** Mô hình mã hóa 2 lớp: mỗi trường dữ liệu được mã hóa bằng khóa dữ liệu riêng `DEK` theo thuật toán đối xứng có xác thực toàn vẹn (GCM tạo `auth_tag` 128-bit), còn `DEK` được bọc (`wrapped_dek`) bởi khóa chủ `KEK` trên KMS. `AAD` (Additional Authenticated Data — băm SHA-256 từ JSON chuẩn hóa gắn chặt `tenant_id`, `record_id`, `field_name`) bảo vệ chống tráo bản ghi giữa các tenant hay các cột. Xem [crypto_engine.py](file:///D:/Terra_ai/packages/security/crypto_engine.py).
+- **SSRF (Server-Side Request Forgery):** Lỗ hổng kẻ tấn công lừa máy chủ gọi vào mạng nội bộ hoặc metadata cloud (`169.254.169.254`). Terra AI chặn ở cả URL parsing, DNS resolution, IPv4-mapped IPv6 và kiểm từng bước redirect tại [url_validator.py](file:///D:/Terra_ai/packages/security/url_validator.py) & [http_fetcher.py](file:///D:/Terra_ai/packages/security/http_fetcher.py).
+- **Append-Only Hash-Chained Audit Ledger:** Sổ cái kiểm toán mà mỗi dòng chứa `prev_hash` (SHA-256 của dòng ngay trước) và `payload_sha256` mới, ngăn sửa xóa bằng cả toán học dây chuyền lẫn trigger `BEFORE UPDATE OR DELETE` trong PostgreSQL (`trg_prevent_audit_log_modification`). Xem [storage_backend.py](file:///D:/Terra_ai/packages/audit/storage_backend.py).
+- **RLS (Row-Level Security):** Cơ chế bảo mật từng hàng ngay trong PostgreSQL (`tenant_isolation_evidence` tại [003_tenant_rls_policies.sql](file:///D:/Terra_ai/db/migrations/003_tenant_rls_policies.sql)) giới hạn tập dòng được thấy theo biến phiên `app.current_tenant`.
+- **pg_advisory_xact_lock:** Khóa tư vấn phạm vi transaction của PostgreSQL giúp tuần tự hóa các giao dịch ghi nối tiếp vào chuỗi băm kiểm toán (`88812345`) hoặc migration (`99812345`) mà không bị race condition.
+- **PII Redaction (BHYT / CCCD / MRN):** Cơ chế xóa ẩn tự động thông tin định danh cá nhân (đặc biệt mã Bảo hiểm Y tế Việt Nam 15 ký tự, CCCD 9/12 số, số bệnh án `MRN`/`BA`/`BN`, email, SĐT VN) trước khi lưu nhật ký kiểm toán tại [privacy_logger.py](file:///D:/Terra_ai/packages/audit/privacy_logger.py).
+- **Category A / B / C / D / E Status:** Thang phân loại độ sẵn sàng kiểm chứng dùng trong dự án: `VERIFIED (A)`, `CONDITIONALLY VERIFIED (B — trạng thái hiện tại của Terra AI)`, `NOT VERIFIED (C)`, `BLOCKED (D)`, `NOT IMPLEMENTED (E)`.

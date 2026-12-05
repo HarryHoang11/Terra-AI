@@ -1,0 +1,82 @@
+TIMESTAMP_UTC: 2026-11-25T16:00:55.276296+00:00
+GIT_ROOT: D:/Terra_ai
+BRANCH: main
+HEAD: ba2e223058bf5be705ae2fc2acc6827aec9d32f5
+BASELINE_ANCESTOR_EXIT: 0
+GIT_DIFF_CHECK_EXIT: 0
+FINAL_COUNTS: STAGED=9 MODIFIED=23 UNTRACKED=33
+--- DELIVERABLES ---
+23_commit_scope_review.md: exists=True bytes=4388
+24_modified_code_integrity_review.md: exists=True bytes=11841
+25_untracked_files_classification.md: exists=True bytes=8402
+26_dependency_reproducibility_review.md: exists=True bytes=5610
+27_clean_clone_readiness.md: exists=True bytes=5465
+28_explicit_commit_manifest.md: exists=True bytes=6147
+29_phase19_9_final_decision.md: exists=True bytes=6331
+artifact: exists=True bytes=4636
+--- git status --porcelain=v1 ---
+M .github/workflows/ci.yml
+ M .gitignore
+D  .tmp.driveupload/313139
+D  .tmp.driveupload/313171
+D  .tmp.driveupload/313185
+D  .tmp.driveupload/313203
+D  .tmp.driveupload/313213
+D  terra-trace/.github/workflows/ci.yml
+ M terra-trace/Dockerfile
+ M terra-trace/README.md
+ M terra-trace/apps/staging_app.py
+ M terra-trace/deploy/terraform/staging/main.tf
+ M terra-trace/packages/audit/external_anchoring.py
+ M terra-trace/packages/audit/privacy_logger.py
+ M terra-trace/packages/audit/storage_backend.py
+ M terra-trace/packages/orchestrator/publisher.py
+ M terra-trace/packages/providers/llm.py
+ M terra-trace/packages/schemas/__init__.py
+ M terra-trace/packages/security/http_fetcher.py
+ M terra-trace/packages/security/kms_provider.py
+ M terra-trace/pyproject.toml
+ M terra-trace/reports/phase17_2_5/benchmark_100_results.json
+ M terra-trace/reports/phase17_2_6/benchmark_200_results.json
+ M terra-trace/reports/phase3/release-gate-summary.json
+ M terra-trace/services/exposure/engine.py
+ M terra-trace/services/exposure/unit_converter.py
+ M terra-trace/services/retrieval/evaluator.py
+ M terra-trace/services/retrieval/hybrid_retrieval.py
+ M terra-trace/services/retrieval/repository_contract.py
+D  terra-trace/temp_test_keystore.enc
+D  terra-trace/temp_test_keystore.salt
+D  terra-trace/terra-trace/reports/phase17_2_7/rag_benchmark_100_results.json
+?? cloudbuild.yaml
+?? terra-trace/.dockerignore
+?? terra-trace/architecture/
+?? terra-trace/benchmarks/phase17_10/
+?? terra-trace/benchmarks/phase17_11/
+?? terra-trace/benchmarks/phase17_12/
+?? terra-trace/benchmarks/phase17_13/
+?? terra-trace/benchmarks/phase17_14/
+?? terra-trace/benchmarks/phase17_15/
+?? terra-trace/benchmarks/phase17_8/
+?? terra-trace/benchmarks/phase17_9/
+?? terra-trace/cyclonedx-sbom.json
+?? terra-trace/db/
+?? terra-trace/docs/phase18_operations_and_runbook.md
+?? terra-trace/packages/config/
+?? terra-trace/packages/db/
+?? terra-trace/packages/observability/
+?? terra-trace/packages/schemas/audit.py
+?? terra-trace/reports/phase17_10/
+?? terra-trace/reports/phase17_11/
+?? terra-trace/reports/phase17_12/
+?? terra-trace/reports/phase17_13/
+?? terra-trace/reports/phase17_14/
+?? terra-trace/reports/phase17_15/
+?? terra-trace/reports/phase17_8/
+?? terra-trace/reports/phase17_9/
+?? terra-trace/reports/phase18/
+?? terra-trace/reports/phase19/
+?? terra-trace/requirements.in
+?? terra-trace/requirements.lock
+?? terra-trace/tests/test_database_excellence_phase18.py
+?? terra-trace/tests/test_packaging_and_runtime_boundaries.py
+?? terra-trace/tests/test_phase18_hardening_and_domain.py

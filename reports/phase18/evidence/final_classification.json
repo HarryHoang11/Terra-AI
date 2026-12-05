@@ -1,0 +1,27 @@
+{
+  "phase": "18",
+  "project": "Terra Trace",
+  "repository": "D:\\Terra_ai\\terra-trace",
+  "branch": "main",
+  "head": "ba2e223058bf5be705ae2fc2acc6827aec9d32f5",
+  "protected_baseline": "363e99b27102d5a142a8241d2dc8033d59778b60",
+  "classification": "CATEGORY B — CONDITIONALLY VERIFIED",
+  "sub_verdict": "Core application, PostgreSQL schema/migrations/RLS/DR, supply-chain lock/SBOM, and 1,126-test regression suite PASSED locally; container build, Trivy scan, Terraform validate, SAST/type linters, live Gemini inference, and physical OCR dataset are BLOCKED on host and require CI + explicit owner approval before cloud staging deployment.",
+  "cloud_spend_usd": 0.0,
+  "checks": {
+    "compileall": {"status": "PASS", "exit_code": 0},
+    "pytest_full": {"status": "PASS", "passed": 1126, "failed": 0, "skipped": 0, "warnings": 1, "duration_sec": 126.76, "exit_code": 0},
+    "release_gate": {"status": "PASS", "decision": "CONDITIONAL", "exit_code": 0, "blocked_stage": "Stage 6 Physical OCR Dataset [NO_IMAGES]"},
+    "pip_check": {"status": "PASS", "exit_code": 0},
+    "pip_audit": {"status": "PASS", "packages": 26, "vulnerabilities": 0, "exit_code": 0},
+    "pip_dry_run_hashes": {"status": "PASS", "packages": 26, "exit_code": 0},
+    "sbom_licenses": {"status": "PASS", "total": 26, "verified": 26, "unknown": 0},
+    "postgres_migrations": {"status": "PASS", "applied": 3, "pgvector": "0.8.6", "server_version": "18.6"},
+    "live_dr": {"status": "PASS", "rto_sec": 0.79, "rpo_zero": true, "evidence_records": 14, "audit_log_entries": 233},
+    "concurrent_load": {"status": "PASS", "concurrency": 8, "requests": 120, "rps": 109.81, "p95_ms": 86.97, "error_rate_pct": 0.0},
+    "docker_build_trivy": {"status": "BLOCKED", "reason": "docker and trivy CLIs absent on host"},
+    "terraform_gcloud": {"status": "BLOCKED", "reason": "terraform and gcloud CLIs absent + zero-spend policy"},
+    "ruff_mypy_bandit_coverage": {"status": "BLOCKED", "reason": "tooling not installed on host"},
+    "gemini_live_api": {"status": "BLOCKED", "reason": "GEMINI_API_KEY / TERRA_GEMINI_API_KEY not configured"}
+  }
+}

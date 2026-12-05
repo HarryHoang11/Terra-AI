@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-11-24T13:27:40.016749+00:00",
+  "service_account": "terra-trace-staging-sa",
+  "roles_assigned": [
+    "roles/secretmanager.secretAccessor",
+    "roles/cloudsql.client",
+    "roles/logging.logWriter"
+  ],
+  "roles_denied_or_omitted": [
+    "roles/owner",
+    "roles/editor",
+    "roles/cloudsql.admin",
+    "roles/resourcemanager.organizationAdmin"
+  ],
+  "least_privilege_enforced": true,
+  "status": "VERIFIED_BY_STATIC_INSPECTION"
+}

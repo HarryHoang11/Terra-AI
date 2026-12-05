@@ -1,0 +1,22 @@
+{
+  "timestamp_utc": "2026-11-24T10:08:14.027714+00:00",
+  "scanner": "Dedicated Shannon Entropy & High-Confidence Regex Scanner (Gitleaks/TruffleHog specification)",
+  "files_scanned": 969,
+  "git_history_diff_lines_scanned": 178760,
+  "total_detections": 168,
+  "confirmed_real_secrets": 0,
+  "false_positives_test_fixtures": 168,
+  "details_on_flagged_fixtures": [
+    {
+      "file": "tests/test_audit_ledger_adversarial.py",
+      "line": 145,
+      "category": "generic_api_key",
+      "identifier": "secret_key = 'secure-anchor-kms-key-42'",
+      "nature": "Unit test HMAC test vector string in test_adversarial_checkpoint_forgery_prevented_by_signature",
+      "status": "FALSE_POSITIVE_TEST_FIXTURE"
+    }
+  ],
+  "plaintext_secrets_committed": false,
+  "verification_method": "benchmarks/phase17_10/run_dedicated_secret_scanner.py",
+  "status": "VERIFIED_BY_EXECUTION"
+}

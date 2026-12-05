@@ -1,0 +1,39 @@
+{
+  "timestamp_utc": "2026-12-01T14:18:21Z",
+  "model": "deepseek-r1:8b",
+  "num_ctx": 4096,
+  "host_ram_total_mb": 32520.8,
+  "host_ram_available_mb": 7042.3,
+  "host_ram_used_pct": 78.3,
+  "nvidia_smi": "Quadro P2000, 4096 MiB, 3973 MiB, 45 MiB, 512.36",
+  "ollama_ps_loaded": [
+    {
+      "name": "deepseek-r1:8b",
+      "model": "deepseek-r1:8b",
+      "size": 5986551069,
+      "digest": "6995872bfe4c521a67b32da386cd21d5c6e819b6e0d62f79f64ec83be99f5763",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "8.2B",
+        "quantization_level": "Q4_K_M"
+      },
+      "expires_at": "2026-12-01T21:23:21.8147218+07:00",
+      "size_vram": 2578259640,
+      "context_length": 4096,
+      "runner": "llamacpp"
+    }
+  ],
+  "benchmark_wall_seconds": 137.29,
+  "prompt_tokens": 52,
+  "completion_tokens": 211,
+  "eval_tok_per_sec": 1.58,
+  "has_internal_thinking": true,
+  "thinking_chars_isolated": 603,
+  "answer_preview": "Mục đích kiểm tra LOT-BENCH-4096 là xác định xem nó có nằm trong danh sách lô trúng thưởng không.",
+  "total_cost_usd": 0.0
+}

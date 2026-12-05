@@ -1,0 +1,11 @@
+{
+  "timestamp_utc": "2026-11-24T14:23:27.636970+00:00",
+  "database_engine": "PostgreSQL 18.6 on x86_64-windows",
+  "pgvector_version": "0.8.6",
+  "immutability_trigger": "PASS_BLOCKED_TAMPERING",
+  "rls_isolation": "PASS_ISOLATION_ENFORCED",
+  "connection_headroom_pct": 55.0,
+  "local_dr_rto_seconds": 1.75,
+  "local_dr_rpo_records": 0,
+  "status": "VERIFIED_BY_EXECUTION"
+}

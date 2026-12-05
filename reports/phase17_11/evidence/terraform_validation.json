@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-11-24T13:27:40.016749+00:00",
+  "target_path": "deploy/terraform/staging",
+  "files": [
+    "main.tf",
+    "variables.tf",
+    "outputs.tf",
+    "versions.tf"
+  ],
+  "terraform_cli_available_on_host": false,
+  "static_inspection_status": "PASS_VERIFIED",
+  "cloud_sql_private_ip": true,
+  "cloud_sql_ssl_required": true,
+  "cloud_sql_deletion_protection": true,
+  "cloud_sql_pitr_enabled": true,
+  "cloud_sql_backup_count": 14,
+  "cloud_sql_transaction_log_retention_days": 7,
+  "cloud_run_db_pool_max": 5,
+  "cloud_run_service_account": "terra-trace-staging-sa",
+  "cloud_plan_executed": false,
+  "cloud_apply_executed": false,
+  "status": "VERIFIED_BY_STATIC_INSPECTION"
+}

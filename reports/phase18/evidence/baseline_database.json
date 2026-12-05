@@ -1,0 +1,1805 @@
+{
+  "timestamp_utc": "2026-11-25T11:39:06.160521+00:00",
+  "status": "VERIFIED",
+  "version": "PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit",
+  "database": "terra_ai_test",
+  "connected_role": "postgres",
+  "extensions": [
+    {
+      "name": "plpgsql",
+      "version": "1.0"
+    },
+    {
+      "name": "vector",
+      "version": "0.8.6"
+    }
+  ],
+  "relations": [
+    {
+      "schema": "public",
+      "name": "audit_bench_5285c2ae",
+      "kind": "r",
+      "rls_enabled": false,
+      "force_rls": false
+    },
+    {
+      "schema": "public",
+      "name": "audit_bench_a467cb12",
+      "kind": "r",
+      "rls_enabled": false,
+      "force_rls": false
+    },
+    {
+      "schema": "public",
+      "name": "audit_log_entries",
+      "kind": "r",
+      "rls_enabled": false,
+      "force_rls": false
+    },
+    {
+      "schema": "public",
+      "name": "audit_priv_08c9aade",
+      "kind": "r",
+      "rls_enabled": false,
+      "force_rls": false
+    },
+    {
+      "schema": "public",
+      "name": "audit_priv_1c9a4dca",
+      "kind": "r",
+      "rls_enabled": false,
+      "force_rls": false
+    },
+    {
+      "schema": "public",
+      "name": "audit_priv_475e7203",
+      "kind": "r",
+      "rls_enabled": false,
+      "force_rls": false
+    },
+    {
+      "schema": "public",
+      "name": "audit_priv_9f4161fc",
+      "kind": "r",
+      "rls_enabled": false,
+      "force_rls": false
+    },
+    {
+      "schema": "public",
+      "name": "audit_priv_b070e3b2",
+      "kind": "r",
+      "rls_enabled": false,
+      "force_rls": false
+    },
+    {
+      "schema": "public",
+      "name": "evidence_records",
+      "kind": "r",
+      "rls_enabled": false,
+      "force_rls": false
+    }
+  ],
+  "columns": {
+    "public.audit_bench_5285c2ae": [
+      {
+        "column": "sequence_number",
+        "type": "bigint",
+        "nullable": "NO",
+        "default": "nextval('audit_bench_5285c2ae_sequence_number_seq'::regclass)"
+      },
+      {
+        "column": "audit_id",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "timestamp",
+        "type": "timestamp with time zone",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "request_id",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "component",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "sanitized_text",
+        "type": "text",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "redaction_count",
+        "type": "integer",
+        "nullable": "NO",
+        "default": "0"
+      },
+      {
+        "column": "contains_pii",
+        "type": "boolean",
+        "nullable": "NO",
+        "default": "false"
+      },
+      {
+        "column": "prev_hash",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "payload_sha256",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "metadata",
+        "type": "jsonb",
+        "nullable": "YES",
+        "default": "'{}'::jsonb"
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": "YES",
+        "default": "CURRENT_TIMESTAMP"
+      }
+    ],
+    "public.audit_bench_a467cb12": [
+      {
+        "column": "sequence_number",
+        "type": "bigint",
+        "nullable": "NO",
+        "default": "nextval('audit_bench_a467cb12_sequence_number_seq'::regclass)"
+      },
+      {
+        "column": "audit_id",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "timestamp",
+        "type": "timestamp with time zone",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "request_id",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "component",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "sanitized_text",
+        "type": "text",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "redaction_count",
+        "type": "integer",
+        "nullable": "NO",
+        "default": "0"
+      },
+      {
+        "column": "contains_pii",
+        "type": "boolean",
+        "nullable": "NO",
+        "default": "false"
+      },
+      {
+        "column": "prev_hash",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "payload_sha256",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "metadata",
+        "type": "jsonb",
+        "nullable": "YES",
+        "default": "'{}'::jsonb"
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": "YES",
+        "default": "CURRENT_TIMESTAMP"
+      }
+    ],
+    "public.audit_log_entries": [
+      {
+        "column": "sequence_number",
+        "type": "bigint",
+        "nullable": "NO",
+        "default": "nextval('audit_log_entries_sequence_number_seq'::regclass)"
+      },
+      {
+        "column": "audit_id",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "timestamp",
+        "type": "timestamp with time zone",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "request_id",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "component",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "sanitized_text",
+        "type": "text",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "redaction_count",
+        "type": "integer",
+        "nullable": "NO",
+        "default": "0"
+      },
+      {
+        "column": "contains_pii",
+        "type": "boolean",
+        "nullable": "NO",
+        "default": "false"
+      },
+      {
+        "column": "prev_hash",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "payload_sha256",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "metadata",
+        "type": "jsonb",
+        "nullable": "YES",
+        "default": "'{}'::jsonb"
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": "YES",
+        "default": "CURRENT_TIMESTAMP"
+      }
+    ],
+    "public.audit_priv_08c9aade": [
+      {
+        "column": "sequence_number",
+        "type": "bigint",
+        "nullable": "NO",
+        "default": "nextval('audit_priv_08c9aade_sequence_number_seq'::regclass)"
+      },
+      {
+        "column": "audit_id",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "timestamp",
+        "type": "timestamp with time zone",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "request_id",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "component",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "sanitized_text",
+        "type": "text",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "redaction_count",
+        "type": "integer",
+        "nullable": "NO",
+        "default": "0"
+      },
+      {
+        "column": "contains_pii",
+        "type": "boolean",
+        "nullable": "NO",
+        "default": "false"
+      },
+      {
+        "column": "prev_hash",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "payload_sha256",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "metadata",
+        "type": "jsonb",
+        "nullable": "YES",
+        "default": "'{}'::jsonb"
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": "YES",
+        "default": "CURRENT_TIMESTAMP"
+      }
+    ],
+    "public.audit_priv_1c9a4dca": [
+      {
+        "column": "sequence_number",
+        "type": "bigint",
+        "nullable": "NO",
+        "default": "nextval('audit_priv_1c9a4dca_sequence_number_seq'::regclass)"
+      },
+      {
+        "column": "audit_id",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "timestamp",
+        "type": "timestamp with time zone",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "request_id",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "component",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "sanitized_text",
+        "type": "text",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "redaction_count",
+        "type": "integer",
+        "nullable": "NO",
+        "default": "0"
+      },
+      {
+        "column": "contains_pii",
+        "type": "boolean",
+        "nullable": "NO",
+        "default": "false"
+      },
+      {
+        "column": "prev_hash",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "payload_sha256",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "metadata",
+        "type": "jsonb",
+        "nullable": "YES",
+        "default": "'{}'::jsonb"
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": "YES",
+        "default": "CURRENT_TIMESTAMP"
+      }
+    ],
+    "public.audit_priv_475e7203": [
+      {
+        "column": "sequence_number",
+        "type": "bigint",
+        "nullable": "NO",
+        "default": "nextval('audit_priv_475e7203_sequence_number_seq'::regclass)"
+      },
+      {
+        "column": "audit_id",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "timestamp",
+        "type": "timestamp with time zone",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "request_id",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "component",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "sanitized_text",
+        "type": "text",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "redaction_count",
+        "type": "integer",
+        "nullable": "NO",
+        "default": "0"
+      },
+      {
+        "column": "contains_pii",
+        "type": "boolean",
+        "nullable": "NO",
+        "default": "false"
+      },
+      {
+        "column": "prev_hash",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "payload_sha256",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "metadata",
+        "type": "jsonb",
+        "nullable": "YES",
+        "default": "'{}'::jsonb"
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": "YES",
+        "default": "CURRENT_TIMESTAMP"
+      }
+    ],
+    "public.audit_priv_9f4161fc": [
+      {
+        "column": "sequence_number",
+        "type": "bigint",
+        "nullable": "NO",
+        "default": "nextval('audit_priv_9f4161fc_sequence_number_seq'::regclass)"
+      },
+      {
+        "column": "audit_id",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "timestamp",
+        "type": "timestamp with time zone",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "request_id",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "component",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "sanitized_text",
+        "type": "text",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "redaction_count",
+        "type": "integer",
+        "nullable": "NO",
+        "default": "0"
+      },
+      {
+        "column": "contains_pii",
+        "type": "boolean",
+        "nullable": "NO",
+        "default": "false"
+      },
+      {
+        "column": "prev_hash",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "payload_sha256",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "metadata",
+        "type": "jsonb",
+        "nullable": "YES",
+        "default": "'{}'::jsonb"
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": "YES",
+        "default": "CURRENT_TIMESTAMP"
+      }
+    ],
+    "public.audit_priv_b070e3b2": [
+      {
+        "column": "sequence_number",
+        "type": "bigint",
+        "nullable": "NO",
+        "default": "nextval('audit_priv_b070e3b2_sequence_number_seq'::regclass)"
+      },
+      {
+        "column": "audit_id",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "timestamp",
+        "type": "timestamp with time zone",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "request_id",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "component",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "sanitized_text",
+        "type": "text",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "redaction_count",
+        "type": "integer",
+        "nullable": "NO",
+        "default": "0"
+      },
+      {
+        "column": "contains_pii",
+        "type": "boolean",
+        "nullable": "NO",
+        "default": "false"
+      },
+      {
+        "column": "prev_hash",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "payload_sha256",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "metadata",
+        "type": "jsonb",
+        "nullable": "YES",
+        "default": "'{}'::jsonb"
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": "YES",
+        "default": "CURRENT_TIMESTAMP"
+      }
+    ],
+    "public.evidence_records": [
+      {
+        "column": "evidence_id",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "source_id",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "source_url",
+        "type": "text",
+        "nullable": "YES",
+        "default": null
+      },
+      {
+        "column": "publisher",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "entity_type",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "entity_id",
+        "type": "character varying",
+        "nullable": "YES",
+        "default": null
+      },
+      {
+        "column": "published_at",
+        "type": "timestamp with time zone",
+        "nullable": "YES",
+        "default": null
+      },
+      {
+        "column": "fetched_at",
+        "type": "timestamp with time zone",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "valid_from",
+        "type": "timestamp with time zone",
+        "nullable": "YES",
+        "default": null
+      },
+      {
+        "column": "valid_to",
+        "type": "timestamp with time zone",
+        "nullable": "YES",
+        "default": null
+      },
+      {
+        "column": "lot_or_barcode",
+        "type": "character varying",
+        "nullable": "YES",
+        "default": null
+      },
+      {
+        "column": "geo_point",
+        "type": "jsonb",
+        "nullable": "YES",
+        "default": null
+      },
+      {
+        "column": "raw_artifact_hash",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "extracted_fields",
+        "type": "jsonb",
+        "nullable": "YES",
+        "default": "'{}'::jsonb"
+      },
+      {
+        "column": "confidence_components",
+        "type": "jsonb",
+        "nullable": "YES",
+        "default": "'{}'::jsonb"
+      },
+      {
+        "column": "review_status",
+        "type": "character varying",
+        "nullable": "NO",
+        "default": null
+      },
+      {
+        "column": "vector_embedding",
+        "type": "USER-DEFINED",
+        "nullable": "YES",
+        "default": null
+      },
+      {
+        "column": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": "YES",
+        "default": "CURRENT_TIMESTAMP"
+      },
+      {
+        "column": "tenant_id",
+        "type": "character varying",
+        "nullable": "YES",
+        "default": "'default'::character varying"
+      }
+    ]
+  },
+  "constraints": [
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "audit_bench_5285c2ae_audit_id_key",
+      "type": "u",
+      "definition": "UNIQUE (audit_id)"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "audit_bench_5285c2ae_audit_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL audit_id"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "audit_bench_5285c2ae_component_not_null",
+      "type": "n",
+      "definition": "NOT NULL component"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "audit_bench_5285c2ae_contains_pii_not_null",
+      "type": "n",
+      "definition": "NOT NULL contains_pii"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "audit_bench_5285c2ae_payload_sha256_not_null",
+      "type": "n",
+      "definition": "NOT NULL payload_sha256"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "audit_bench_5285c2ae_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (sequence_number)"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "audit_bench_5285c2ae_prev_hash_not_null",
+      "type": "n",
+      "definition": "NOT NULL prev_hash"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "audit_bench_5285c2ae_redaction_count_not_null",
+      "type": "n",
+      "definition": "NOT NULL redaction_count"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "audit_bench_5285c2ae_request_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL request_id"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "audit_bench_5285c2ae_sanitized_text_not_null",
+      "type": "n",
+      "definition": "NOT NULL sanitized_text"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "audit_bench_5285c2ae_sequence_number_not_null",
+      "type": "n",
+      "definition": "NOT NULL sequence_number"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "audit_bench_5285c2ae_timestamp_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"timestamp\""
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "audit_bench_a467cb12_audit_id_key",
+      "type": "u",
+      "definition": "UNIQUE (audit_id)"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "audit_bench_a467cb12_audit_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL audit_id"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "audit_bench_a467cb12_component_not_null",
+      "type": "n",
+      "definition": "NOT NULL component"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "audit_bench_a467cb12_contains_pii_not_null",
+      "type": "n",
+      "definition": "NOT NULL contains_pii"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "audit_bench_a467cb12_payload_sha256_not_null",
+      "type": "n",
+      "definition": "NOT NULL payload_sha256"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "audit_bench_a467cb12_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (sequence_number)"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "audit_bench_a467cb12_prev_hash_not_null",
+      "type": "n",
+      "definition": "NOT NULL prev_hash"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "audit_bench_a467cb12_redaction_count_not_null",
+      "type": "n",
+      "definition": "NOT NULL redaction_count"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "audit_bench_a467cb12_request_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL request_id"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "audit_bench_a467cb12_sanitized_text_not_null",
+      "type": "n",
+      "definition": "NOT NULL sanitized_text"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "audit_bench_a467cb12_sequence_number_not_null",
+      "type": "n",
+      "definition": "NOT NULL sequence_number"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "audit_bench_a467cb12_timestamp_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"timestamp\""
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "audit_log_entries_audit_id_key",
+      "type": "u",
+      "definition": "UNIQUE (audit_id)"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "audit_log_entries_audit_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL audit_id"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "audit_log_entries_component_not_null",
+      "type": "n",
+      "definition": "NOT NULL component"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "audit_log_entries_contains_pii_not_null",
+      "type": "n",
+      "definition": "NOT NULL contains_pii"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "audit_log_entries_payload_sha256_not_null",
+      "type": "n",
+      "definition": "NOT NULL payload_sha256"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "audit_log_entries_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (sequence_number)"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "audit_log_entries_prev_hash_not_null",
+      "type": "n",
+      "definition": "NOT NULL prev_hash"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "audit_log_entries_redaction_count_not_null",
+      "type": "n",
+      "definition": "NOT NULL redaction_count"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "audit_log_entries_request_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL request_id"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "audit_log_entries_sanitized_text_not_null",
+      "type": "n",
+      "definition": "NOT NULL sanitized_text"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "audit_log_entries_sequence_number_not_null",
+      "type": "n",
+      "definition": "NOT NULL sequence_number"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "audit_log_entries_timestamp_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"timestamp\""
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "audit_priv_08c9aade_audit_id_key",
+      "type": "u",
+      "definition": "UNIQUE (audit_id)"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "audit_priv_08c9aade_audit_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL audit_id"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "audit_priv_08c9aade_component_not_null",
+      "type": "n",
+      "definition": "NOT NULL component"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "audit_priv_08c9aade_contains_pii_not_null",
+      "type": "n",
+      "definition": "NOT NULL contains_pii"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "audit_priv_08c9aade_payload_sha256_not_null",
+      "type": "n",
+      "definition": "NOT NULL payload_sha256"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "audit_priv_08c9aade_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (sequence_number)"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "audit_priv_08c9aade_prev_hash_not_null",
+      "type": "n",
+      "definition": "NOT NULL prev_hash"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "audit_priv_08c9aade_redaction_count_not_null",
+      "type": "n",
+      "definition": "NOT NULL redaction_count"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "audit_priv_08c9aade_request_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL request_id"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "audit_priv_08c9aade_sanitized_text_not_null",
+      "type": "n",
+      "definition": "NOT NULL sanitized_text"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "audit_priv_08c9aade_sequence_number_not_null",
+      "type": "n",
+      "definition": "NOT NULL sequence_number"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "audit_priv_08c9aade_timestamp_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"timestamp\""
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "audit_priv_1c9a4dca_audit_id_key",
+      "type": "u",
+      "definition": "UNIQUE (audit_id)"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "audit_priv_1c9a4dca_audit_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL audit_id"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "audit_priv_1c9a4dca_component_not_null",
+      "type": "n",
+      "definition": "NOT NULL component"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "audit_priv_1c9a4dca_contains_pii_not_null",
+      "type": "n",
+      "definition": "NOT NULL contains_pii"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "audit_priv_1c9a4dca_payload_sha256_not_null",
+      "type": "n",
+      "definition": "NOT NULL payload_sha256"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "audit_priv_1c9a4dca_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (sequence_number)"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "audit_priv_1c9a4dca_prev_hash_not_null",
+      "type": "n",
+      "definition": "NOT NULL prev_hash"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "audit_priv_1c9a4dca_redaction_count_not_null",
+      "type": "n",
+      "definition": "NOT NULL redaction_count"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "audit_priv_1c9a4dca_request_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL request_id"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "audit_priv_1c9a4dca_sanitized_text_not_null",
+      "type": "n",
+      "definition": "NOT NULL sanitized_text"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "audit_priv_1c9a4dca_sequence_number_not_null",
+      "type": "n",
+      "definition": "NOT NULL sequence_number"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "audit_priv_1c9a4dca_timestamp_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"timestamp\""
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "audit_priv_475e7203_audit_id_key",
+      "type": "u",
+      "definition": "UNIQUE (audit_id)"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "audit_priv_475e7203_audit_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL audit_id"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "audit_priv_475e7203_component_not_null",
+      "type": "n",
+      "definition": "NOT NULL component"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "audit_priv_475e7203_contains_pii_not_null",
+      "type": "n",
+      "definition": "NOT NULL contains_pii"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "audit_priv_475e7203_payload_sha256_not_null",
+      "type": "n",
+      "definition": "NOT NULL payload_sha256"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "audit_priv_475e7203_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (sequence_number)"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "audit_priv_475e7203_prev_hash_not_null",
+      "type": "n",
+      "definition": "NOT NULL prev_hash"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "audit_priv_475e7203_redaction_count_not_null",
+      "type": "n",
+      "definition": "NOT NULL redaction_count"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "audit_priv_475e7203_request_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL request_id"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "audit_priv_475e7203_sanitized_text_not_null",
+      "type": "n",
+      "definition": "NOT NULL sanitized_text"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "audit_priv_475e7203_sequence_number_not_null",
+      "type": "n",
+      "definition": "NOT NULL sequence_number"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "audit_priv_475e7203_timestamp_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"timestamp\""
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "audit_priv_9f4161fc_audit_id_key",
+      "type": "u",
+      "definition": "UNIQUE (audit_id)"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "audit_priv_9f4161fc_audit_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL audit_id"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "audit_priv_9f4161fc_component_not_null",
+      "type": "n",
+      "definition": "NOT NULL component"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "audit_priv_9f4161fc_contains_pii_not_null",
+      "type": "n",
+      "definition": "NOT NULL contains_pii"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "audit_priv_9f4161fc_payload_sha256_not_null",
+      "type": "n",
+      "definition": "NOT NULL payload_sha256"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "audit_priv_9f4161fc_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (sequence_number)"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "audit_priv_9f4161fc_prev_hash_not_null",
+      "type": "n",
+      "definition": "NOT NULL prev_hash"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "audit_priv_9f4161fc_redaction_count_not_null",
+      "type": "n",
+      "definition": "NOT NULL redaction_count"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "audit_priv_9f4161fc_request_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL request_id"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "audit_priv_9f4161fc_sanitized_text_not_null",
+      "type": "n",
+      "definition": "NOT NULL sanitized_text"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "audit_priv_9f4161fc_sequence_number_not_null",
+      "type": "n",
+      "definition": "NOT NULL sequence_number"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "audit_priv_9f4161fc_timestamp_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"timestamp\""
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "audit_priv_b070e3b2_audit_id_key",
+      "type": "u",
+      "definition": "UNIQUE (audit_id)"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "audit_priv_b070e3b2_audit_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL audit_id"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "audit_priv_b070e3b2_component_not_null",
+      "type": "n",
+      "definition": "NOT NULL component"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "audit_priv_b070e3b2_contains_pii_not_null",
+      "type": "n",
+      "definition": "NOT NULL contains_pii"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "audit_priv_b070e3b2_payload_sha256_not_null",
+      "type": "n",
+      "definition": "NOT NULL payload_sha256"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "audit_priv_b070e3b2_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (sequence_number)"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "audit_priv_b070e3b2_prev_hash_not_null",
+      "type": "n",
+      "definition": "NOT NULL prev_hash"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "audit_priv_b070e3b2_redaction_count_not_null",
+      "type": "n",
+      "definition": "NOT NULL redaction_count"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "audit_priv_b070e3b2_request_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL request_id"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "audit_priv_b070e3b2_sanitized_text_not_null",
+      "type": "n",
+      "definition": "NOT NULL sanitized_text"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "audit_priv_b070e3b2_sequence_number_not_null",
+      "type": "n",
+      "definition": "NOT NULL sequence_number"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "audit_priv_b070e3b2_timestamp_not_null",
+      "type": "n",
+      "definition": "NOT NULL \"timestamp\""
+    },
+    {
+      "table": "evidence_records",
+      "name": "evidence_records_entity_type_not_null",
+      "type": "n",
+      "definition": "NOT NULL entity_type"
+    },
+    {
+      "table": "evidence_records",
+      "name": "evidence_records_evidence_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL evidence_id"
+    },
+    {
+      "table": "evidence_records",
+      "name": "evidence_records_fetched_at_not_null",
+      "type": "n",
+      "definition": "NOT NULL fetched_at"
+    },
+    {
+      "table": "evidence_records",
+      "name": "evidence_records_pkey",
+      "type": "p",
+      "definition": "PRIMARY KEY (evidence_id)"
+    },
+    {
+      "table": "evidence_records",
+      "name": "evidence_records_publisher_not_null",
+      "type": "n",
+      "definition": "NOT NULL publisher"
+    },
+    {
+      "table": "evidence_records",
+      "name": "evidence_records_raw_artifact_hash_not_null",
+      "type": "n",
+      "definition": "NOT NULL raw_artifact_hash"
+    },
+    {
+      "table": "evidence_records",
+      "name": "evidence_records_review_status_not_null",
+      "type": "n",
+      "definition": "NOT NULL review_status"
+    },
+    {
+      "table": "evidence_records",
+      "name": "evidence_records_source_id_not_null",
+      "type": "n",
+      "definition": "NOT NULL source_id"
+    }
+  ],
+  "indexes": [
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "audit_bench_5285c2ae_audit_id_key",
+      "definition": "CREATE UNIQUE INDEX audit_bench_5285c2ae_audit_id_key ON public.audit_bench_5285c2ae USING btree (audit_id)"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "audit_bench_5285c2ae_pkey",
+      "definition": "CREATE UNIQUE INDEX audit_bench_5285c2ae_pkey ON public.audit_bench_5285c2ae USING btree (sequence_number)"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "idx_audit_bench_5285c2ae_component",
+      "definition": "CREATE INDEX idx_audit_bench_5285c2ae_component ON public.audit_bench_5285c2ae USING btree (component)"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "idx_audit_bench_5285c2ae_payload_sha256",
+      "definition": "CREATE INDEX idx_audit_bench_5285c2ae_payload_sha256 ON public.audit_bench_5285c2ae USING btree (payload_sha256)"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "idx_audit_bench_5285c2ae_request_id",
+      "definition": "CREATE INDEX idx_audit_bench_5285c2ae_request_id ON public.audit_bench_5285c2ae USING btree (request_id)"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "idx_audit_bench_5285c2ae_timestamp",
+      "definition": "CREATE INDEX idx_audit_bench_5285c2ae_timestamp ON public.audit_bench_5285c2ae USING btree (\"timestamp\")"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "audit_bench_a467cb12_audit_id_key",
+      "definition": "CREATE UNIQUE INDEX audit_bench_a467cb12_audit_id_key ON public.audit_bench_a467cb12 USING btree (audit_id)"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "audit_bench_a467cb12_pkey",
+      "definition": "CREATE UNIQUE INDEX audit_bench_a467cb12_pkey ON public.audit_bench_a467cb12 USING btree (sequence_number)"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "idx_audit_bench_a467cb12_component",
+      "definition": "CREATE INDEX idx_audit_bench_a467cb12_component ON public.audit_bench_a467cb12 USING btree (component)"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "idx_audit_bench_a467cb12_payload_sha256",
+      "definition": "CREATE INDEX idx_audit_bench_a467cb12_payload_sha256 ON public.audit_bench_a467cb12 USING btree (payload_sha256)"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "idx_audit_bench_a467cb12_request_id",
+      "definition": "CREATE INDEX idx_audit_bench_a467cb12_request_id ON public.audit_bench_a467cb12 USING btree (request_id)"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "idx_audit_bench_a467cb12_timestamp",
+      "definition": "CREATE INDEX idx_audit_bench_a467cb12_timestamp ON public.audit_bench_a467cb12 USING btree (\"timestamp\")"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "audit_log_entries_audit_id_key",
+      "definition": "CREATE UNIQUE INDEX audit_log_entries_audit_id_key ON public.audit_log_entries USING btree (audit_id)"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "audit_log_entries_pkey",
+      "definition": "CREATE UNIQUE INDEX audit_log_entries_pkey ON public.audit_log_entries USING btree (sequence_number)"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "idx_audit_component",
+      "definition": "CREATE INDEX idx_audit_component ON public.audit_log_entries USING btree (component)"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "idx_audit_log_entries_component",
+      "definition": "CREATE INDEX idx_audit_log_entries_component ON public.audit_log_entries USING btree (component)"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "idx_audit_log_entries_payload_sha256",
+      "definition": "CREATE INDEX idx_audit_log_entries_payload_sha256 ON public.audit_log_entries USING btree (payload_sha256)"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "idx_audit_log_entries_request_id",
+      "definition": "CREATE INDEX idx_audit_log_entries_request_id ON public.audit_log_entries USING btree (request_id)"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "idx_audit_log_entries_timestamp",
+      "definition": "CREATE INDEX idx_audit_log_entries_timestamp ON public.audit_log_entries USING btree (\"timestamp\")"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "idx_audit_payload_sha256",
+      "definition": "CREATE INDEX idx_audit_payload_sha256 ON public.audit_log_entries USING btree (payload_sha256)"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "idx_audit_request_id",
+      "definition": "CREATE INDEX idx_audit_request_id ON public.audit_log_entries USING btree (request_id)"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "idx_audit_timestamp",
+      "definition": "CREATE INDEX idx_audit_timestamp ON public.audit_log_entries USING btree (\"timestamp\")"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "audit_priv_08c9aade_audit_id_key",
+      "definition": "CREATE UNIQUE INDEX audit_priv_08c9aade_audit_id_key ON public.audit_priv_08c9aade USING btree (audit_id)"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "audit_priv_08c9aade_pkey",
+      "definition": "CREATE UNIQUE INDEX audit_priv_08c9aade_pkey ON public.audit_priv_08c9aade USING btree (sequence_number)"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "idx_audit_priv_08c9aade_component",
+      "definition": "CREATE INDEX idx_audit_priv_08c9aade_component ON public.audit_priv_08c9aade USING btree (component)"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "idx_audit_priv_08c9aade_payload_sha256",
+      "definition": "CREATE INDEX idx_audit_priv_08c9aade_payload_sha256 ON public.audit_priv_08c9aade USING btree (payload_sha256)"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "idx_audit_priv_08c9aade_request_id",
+      "definition": "CREATE INDEX idx_audit_priv_08c9aade_request_id ON public.audit_priv_08c9aade USING btree (request_id)"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "idx_audit_priv_08c9aade_timestamp",
+      "definition": "CREATE INDEX idx_audit_priv_08c9aade_timestamp ON public.audit_priv_08c9aade USING btree (\"timestamp\")"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "audit_priv_1c9a4dca_audit_id_key",
+      "definition": "CREATE UNIQUE INDEX audit_priv_1c9a4dca_audit_id_key ON public.audit_priv_1c9a4dca USING btree (audit_id)"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "audit_priv_1c9a4dca_pkey",
+      "definition": "CREATE UNIQUE INDEX audit_priv_1c9a4dca_pkey ON public.audit_priv_1c9a4dca USING btree (sequence_number)"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "idx_audit_priv_1c9a4dca_component",
+      "definition": "CREATE INDEX idx_audit_priv_1c9a4dca_component ON public.audit_priv_1c9a4dca USING btree (component)"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "idx_audit_priv_1c9a4dca_payload_sha256",
+      "definition": "CREATE INDEX idx_audit_priv_1c9a4dca_payload_sha256 ON public.audit_priv_1c9a4dca USING btree (payload_sha256)"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "idx_audit_priv_1c9a4dca_request_id",
+      "definition": "CREATE INDEX idx_audit_priv_1c9a4dca_request_id ON public.audit_priv_1c9a4dca USING btree (request_id)"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "idx_audit_priv_1c9a4dca_timestamp",
+      "definition": "CREATE INDEX idx_audit_priv_1c9a4dca_timestamp ON public.audit_priv_1c9a4dca USING btree (\"timestamp\")"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "audit_priv_475e7203_audit_id_key",
+      "definition": "CREATE UNIQUE INDEX audit_priv_475e7203_audit_id_key ON public.audit_priv_475e7203 USING btree (audit_id)"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "audit_priv_475e7203_pkey",
+      "definition": "CREATE UNIQUE INDEX audit_priv_475e7203_pkey ON public.audit_priv_475e7203 USING btree (sequence_number)"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "idx_audit_priv_475e7203_component",
+      "definition": "CREATE INDEX idx_audit_priv_475e7203_component ON public.audit_priv_475e7203 USING btree (component)"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "idx_audit_priv_475e7203_payload_sha256",
+      "definition": "CREATE INDEX idx_audit_priv_475e7203_payload_sha256 ON public.audit_priv_475e7203 USING btree (payload_sha256)"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "idx_audit_priv_475e7203_request_id",
+      "definition": "CREATE INDEX idx_audit_priv_475e7203_request_id ON public.audit_priv_475e7203 USING btree (request_id)"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "idx_audit_priv_475e7203_timestamp",
+      "definition": "CREATE INDEX idx_audit_priv_475e7203_timestamp ON public.audit_priv_475e7203 USING btree (\"timestamp\")"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "audit_priv_9f4161fc_audit_id_key",
+      "definition": "CREATE UNIQUE INDEX audit_priv_9f4161fc_audit_id_key ON public.audit_priv_9f4161fc USING btree (audit_id)"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "audit_priv_9f4161fc_pkey",
+      "definition": "CREATE UNIQUE INDEX audit_priv_9f4161fc_pkey ON public.audit_priv_9f4161fc USING btree (sequence_number)"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "idx_audit_priv_9f4161fc_component",
+      "definition": "CREATE INDEX idx_audit_priv_9f4161fc_component ON public.audit_priv_9f4161fc USING btree (component)"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "idx_audit_priv_9f4161fc_payload_sha256",
+      "definition": "CREATE INDEX idx_audit_priv_9f4161fc_payload_sha256 ON public.audit_priv_9f4161fc USING btree (payload_sha256)"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "idx_audit_priv_9f4161fc_request_id",
+      "definition": "CREATE INDEX idx_audit_priv_9f4161fc_request_id ON public.audit_priv_9f4161fc USING btree (request_id)"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "idx_audit_priv_9f4161fc_timestamp",
+      "definition": "CREATE INDEX idx_audit_priv_9f4161fc_timestamp ON public.audit_priv_9f4161fc USING btree (\"timestamp\")"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "audit_priv_b070e3b2_audit_id_key",
+      "definition": "CREATE UNIQUE INDEX audit_priv_b070e3b2_audit_id_key ON public.audit_priv_b070e3b2 USING btree (audit_id)"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "audit_priv_b070e3b2_pkey",
+      "definition": "CREATE UNIQUE INDEX audit_priv_b070e3b2_pkey ON public.audit_priv_b070e3b2 USING btree (sequence_number)"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "idx_audit_priv_b070e3b2_component",
+      "definition": "CREATE INDEX idx_audit_priv_b070e3b2_component ON public.audit_priv_b070e3b2 USING btree (component)"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "idx_audit_priv_b070e3b2_payload_sha256",
+      "definition": "CREATE INDEX idx_audit_priv_b070e3b2_payload_sha256 ON public.audit_priv_b070e3b2 USING btree (payload_sha256)"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "idx_audit_priv_b070e3b2_request_id",
+      "definition": "CREATE INDEX idx_audit_priv_b070e3b2_request_id ON public.audit_priv_b070e3b2 USING btree (request_id)"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "idx_audit_priv_b070e3b2_timestamp",
+      "definition": "CREATE INDEX idx_audit_priv_b070e3b2_timestamp ON public.audit_priv_b070e3b2 USING btree (\"timestamp\")"
+    },
+    {
+      "table": "evidence_records",
+      "name": "evidence_records_pkey",
+      "definition": "CREATE UNIQUE INDEX evidence_records_pkey ON public.evidence_records USING btree (evidence_id)"
+    },
+    {
+      "table": "evidence_records",
+      "name": "idx_evidence_entity",
+      "definition": "CREATE INDEX idx_evidence_entity ON public.evidence_records USING btree (entity_type, entity_id)"
+    },
+    {
+      "table": "evidence_records",
+      "name": "idx_evidence_lot_barcode",
+      "definition": "CREATE INDEX idx_evidence_lot_barcode ON public.evidence_records USING btree (lot_or_barcode)"
+    },
+    {
+      "table": "evidence_records",
+      "name": "idx_evidence_review_status",
+      "definition": "CREATE INDEX idx_evidence_review_status ON public.evidence_records USING btree (review_status)"
+    },
+    {
+      "table": "evidence_records",
+      "name": "idx_evidence_tenant",
+      "definition": "CREATE INDEX idx_evidence_tenant ON public.evidence_records USING btree (tenant_id)"
+    }
+  ],
+  "triggers": [
+    {
+      "table": "audit_bench_5285c2ae",
+      "trigger": "trg_prevent_audit_bench_5285c2ae_modification",
+      "timing": "BEFORE",
+      "events": "DELETE,UPDATE"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "trigger": "trg_prevent_audit_bench_a467cb12_modification",
+      "timing": "BEFORE",
+      "events": "DELETE,UPDATE"
+    },
+    {
+      "table": "audit_log_entries",
+      "trigger": "trg_prevent_audit_log_modification",
+      "timing": "BEFORE",
+      "events": "UPDATE,DELETE"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "trigger": "trg_prevent_audit_priv_08c9aade_modification",
+      "timing": "BEFORE",
+      "events": "DELETE,UPDATE"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "trigger": "trg_prevent_audit_priv_1c9a4dca_modification",
+      "timing": "BEFORE",
+      "events": "UPDATE,DELETE"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "trigger": "trg_prevent_audit_priv_475e7203_modification",
+      "timing": "BEFORE",
+      "events": "DELETE,UPDATE"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "trigger": "trg_prevent_audit_priv_9f4161fc_modification",
+      "timing": "BEFORE",
+      "events": "DELETE,UPDATE"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "trigger": "trg_prevent_audit_priv_b070e3b2_modification",
+      "timing": "BEFORE",
+      "events": "UPDATE,DELETE"
+    },
+    {
+      "table": "evidence_records",
+      "trigger": "trg_protect_verified_evidence",
+      "timing": "BEFORE",
+      "events": "DELETE,UPDATE"
+    }
+  ],
+  "policies": [],
+  "roles": [
+    {
+      "name": "anon",
+      "super": false,
+      "canlogin": false,
+      "bypassrls": false
+    },
+    {
+      "name": "authenticated",
+      "super": false,
+      "canlogin": false,
+      "bypassrls": false
+    },
+    {
+      "name": "postgres",
+      "super": true,
+      "canlogin": true,
+      "bypassrls": true
+    },
+    {
+      "name": "service_role",
+      "super": false,
+      "canlogin": false,
+      "bypassrls": false
+    },
+    {
+      "name": "test_app_role",
+      "super": false,
+      "canlogin": true,
+      "bypassrls": false
+    }
+  ],
+  "row_counts": {
+    "audit_bench_5285c2ae": 10,
+    "audit_bench_a467cb12": 0,
+    "audit_log_entries": 0,
+    "audit_priv_08c9aade": 1,
+    "audit_priv_1c9a4dca": 0,
+    "audit_priv_475e7203": 0,
+    "audit_priv_9f4161fc": 0,
+    "audit_priv_b070e3b2": 1,
+    "evidence_records": 14
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "timestamp_utc": "2026-11-24T17:09:08.731882+00:00",
+  "test_venv": "scratch/test_venv_p15",
+  "packages_installed": 25,
+  "install_command": "pip install --no-cache-dir --require-hashes -r requirements.lock",
+  "pip_check": "No broken requirements found.",
+  "app_import": "SUCCESS",
+  "health_live_probe": {
+    "status": "UP",
+    "service": "terra-trace-staging",
+    "code": 200
+  },
+  "health_llm_probe": {
+    "active_mode": "HERMETIC_OFFLINE_FALLBACK",
+    "circuit_breaker": "CLOSED",
+    "code": 200
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "timestamp_utc": "2026-11-25T11:39:06.160521+00:00",
+  "cold_import_ms": 88.96,
+  "health_live": {
+    "code": 200,
+    "body": {
+      "status": "UP",
+      "service": "terra-trace-staging",
+      "timestamp": "2026-11-25T11:39:07.278683+00:00"
+    }
+  },
+  "health_ready": {
+    "code": 200,
+    "body": {
+      "status": "READY",
+      "database": "postgresql-18.6",
+      "pgvector": "0.8.6",
+      "pool": {
+        "use_pool": true,
+        "min_size": 2,
+        "max_size": 10,
+        "timeout": 5.0,
+        "stats": {
+          "requests_num": 3,
+          "requests_queued": 1,
+          "connections_num": 3,
+          "connections_ms": 138,
+          "requests_wait_ms": 69,
+          "usage_ms": 25,
+          "pool_min": 2,
+          "pool_max": 10,
+          "pool_size": 3,
+          "pool_available": 2,
+          "requests_waiting": 0
+        }
+      }
+    }
+  },
+  "health_llm": {
+    "code": 200,
+    "body": {
+      "gemini_api_key_configured": false,
+      "active_mode": "HERMETIC_OFFLINE_FALLBACK",
+      "router": "ModelTaskRouter",
+      "circuit_breaker": "CLOSED"
+    }
+  },
+  "verify_benchmark_n30": {
+    "status_codes": {
+      "200": 30
+    },
+    "min_ms": 8.39,
+    "p50_ms": 9.4,
+    "p95_ms": 18.39,
+    "max_ms": 137.03,
+    "mean_ms": 15.12
+  }
+}

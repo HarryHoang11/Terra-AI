@@ -1,0 +1,9 @@
+{
+  "timestamp_utc": "2026-11-24T13:27:40.016749+00:00",
+  "syft_cli_available_on_host": false,
+  "cloudbuild_stage": "Stage C4 (aquasec/trivy:latest image --format spdx-json)",
+  "target_format": "SPDX 2.3 JSON",
+  "output_filename": "sbom.spdx.json",
+  "local_execution": "UNEXECUTED_CLI_UNAVAILABLE",
+  "status": "STATIC_POLICY_VERIFIED_CI_GATED"
+}

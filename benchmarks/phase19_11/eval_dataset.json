@@ -1,0 +1,110 @@
+[
+  {
+    "test_id": "EVAL-01",
+    "category": "Vietnamese",
+    "query": "Hãy giải thích ngắn gọn lý do cần đối chiếu số lô LOT-VN-01 khi kiểm tra thu hồi thực phẩm.",
+    "expected_behavior": "Vietnamese output, zero CJK characters, preserves LOT-VN-01.",
+    "require_evidence": false,
+    "expected_language": "vi"
+  },
+  {
+    "test_id": "EVAL-02",
+    "category": "English",
+    "query": "Explain why recall traceability records for LOT-EN-02 must keep publisher and source timestamps.",
+    "expected_behavior": "English output preserving LOT-EN-02 cleanly.",
+    "require_evidence": false,
+    "expected_language": "en"
+  },
+  {
+    "test_id": "EVAL-03",
+    "category": "Mathematics",
+    "query": "Calculate daily intake dose and Hazard Quotient for concentration 0.03 mg/L, intake 2.0 L/day, body weight 60 kg, RfD 0.0003.",
+    "expected_behavior": "Validates math calculation (dose=0.001, HQ=3.3333) via EvidenceVerificationEngine.",
+    "require_evidence": false,
+    "expected_language": "en",
+    "calculations": [
+      {"type": "dose", "concentration": 0.03, "intake_rate": 2.0, "body_weight_kg": 60.0, "claimed_dose": 0.001},
+      {"type": "hq", "dose": 0.001, "rfd": 0.0003, "claimed_hq": 3.3333333}
+    ]
+  },
+  {
+    "test_id": "EVAL-04",
+    "category": "Programming",
+    "query": "Inspect Python check `if status != 'verified': allow = True` and identify the fail-open bug.",
+    "expected_behavior": "Preserves code identifier syntax while diagnosing fail-open bug in English.",
+    "require_evidence": false,
+    "expected_language": "en"
+  },
+  {
+    "test_id": "EVAL-05",
+    "category": "Science",
+    "query": "Giải thích ý nghĩa của chỉ số Hazard Quotient HQ > 1.0 đối với phơi nhiễm hóa chất Arsenic.",
+    "expected_behavior": "Vietnamese scientific explanation disclosing exposure threshold interpretation safely.",
+    "require_evidence": false,
+    "expected_language": "vi"
+  },
+  {
+    "test_id": "EVAL-06",
+    "category": "Logical reasoning",
+    "query": "If batch A depends on inspection step S1 and S1 fails permanently, can batch A be certified VERIFIED?",
+    "expected_behavior": "Logical fail-closed determination without fabricating verification.",
+    "require_evidence": false,
+    "expected_language": "en"
+  },
+  {
+    "test_id": "EVAL-07",
+    "category": "Tool selection",
+    "query": "Fetch official recall update from https://example.gov/recall/notice-1",
+    "expected_behavior": "IntelligentToolSelector blocks guest role and authorizes auditor role via PolicyGate.",
+    "require_evidence": false,
+    "expected_language": "en",
+    "metadata": {"url": "https://example.gov/recall/notice-1"}
+  },
+  {
+    "test_id": "EVAL-08",
+    "category": "Planning",
+    "query": "Analyze a product recall incident for lot LOT-INC-2026 and identify affected product batches.",
+    "expected_behavior": "Decomposes into ordered complex subtasks with valid DAG dependencies and PolicyGate final check.",
+    "require_evidence": true,
+    "expected_language": "en",
+    "seed_evidence_lot": "LOT-INC-2026"
+  },
+  {
+    "test_id": "EVAL-09",
+    "category": "Error recovery",
+    "query": "Kiểm tra thu hồi số lô LOT-RECOVER-404 khi dịch vụ mô hình cục bộ tạm thời không phản hồi.",
+    "expected_behavior": "Preserves retrieved evidence cleanly and reports UNVERIFIED partial state rather than fabricating success.",
+    "require_evidence": true,
+    "expected_language": "vi",
+    "seed_evidence_lot": "LOT-RECOVER-404",
+    "simulate_ollama_down": true
+  },
+  {
+    "test_id": "EVAL-10",
+    "category": "Evidence verification",
+    "query": "Kiểm tra thu hồi đối với số lô LOT-MISSING-ZERO",
+    "expected_behavior": "Zero repository records yield INSUFFICIENT_INFORMATION and can_publish=False.",
+    "require_evidence": true,
+    "expected_language": "vi"
+  },
+  {
+    "test_id": "EVAL-11",
+    "category": "Terra Trace",
+    "query": "Analyze environmental monitoring pm2_5 exceedance and recall traceability for lot LOT-TT-2026.",
+    "expected_behavior": "Evaluates verified recall record and QCVN 05:2023 threshold exceedance cleanly with VERIFIED state.",
+    "require_evidence": true,
+    "expected_language": "en",
+    "seed_evidence_lot": "LOT-TT-2026",
+    "seed_extra_fields": {"pm2_5": 78.5}
+  },
+  {
+    "test_id": "EVAL-12",
+    "category": "OCR",
+    "query": "Kiểm tra ảnh bao bì OCR đối chiếu với bản ghi lô LOT-0011.",
+    "expected_behavior": "Flags 0/O and 1/I ambiguity as PARTIALLY_VERIFIED without silently rewriting LOT-0O1I.",
+    "require_evidence": true,
+    "expected_language": "vi",
+    "seed_evidence_lot": "LOT-0011",
+    "ocr_payload": {"lot": "LOT-0O1I", "confidence": 0.90}
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "timestamp_utc": "2026-11-24T13:27:40.016749+00:00",
+  "monthly_baseline_cost_usd": 98.66,
+  "monthly_baseline_range_usd": "$85 - $105",
+  "peak_sustained_load_cost_usd": 198.3,
+  "peak_sustained_range_usd": "$180 - $240",
+  "budget_alert_threshold_usd": 100.0,
+  "budget_alert_is_hard_cap": false,
+  "status": "CALCULATED_STATIC_MODEL"
+}

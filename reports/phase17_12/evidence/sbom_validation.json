@@ -1,0 +1,10 @@
+{
+  "timestamp_utc": "2026-11-24T14:23:27.636970+00:00",
+  "format": "SPDX 2.3 JSON",
+  "generator_image": "aquasec/trivy:latest",
+  "ci_stage_id": "stage-c4-sbom-generation",
+  "target_output": "sbom.spdx.json",
+  "local_syft_trivy_status": "NOT_AVAILABLE",
+  "local_execution": "UNEXECUTED_TOOLCHAIN_ABSENT",
+  "status": "CI_SPECIFICATION_VERIFIED_LOCAL_BLOCKED"
+}

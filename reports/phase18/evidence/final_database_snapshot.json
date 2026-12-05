@@ -1,0 +1,394 @@
+{
+  "timestamp_utc": "2026-11-25T12:11:18.279018+00:00",
+  "status": "VERIFIED",
+  "server_version": "18.6",
+  "extensions": [
+    {
+      "name": "plpgsql",
+      "version": "1.0"
+    },
+    {
+      "name": "vector",
+      "version": "0.8.6"
+    }
+  ],
+  "schema_migrations": [
+    {
+      "version": "001",
+      "filename": "001_initial_schema.sql",
+      "checksum_sha256": "a24b5159315e539e0c06a5d5633e73401f7319c0f2105fc0de90b95380561d18",
+      "applied_at": "2026-11-25 18:53:06.346885+07"
+    },
+    {
+      "version": "002",
+      "filename": "002_hnsw_and_dedupe_indexes.sql",
+      "checksum_sha256": "26bd2f001b3123aa217d4af1e6e40c5e0a4c509098f7c93ac0d017d878a9a327",
+      "applied_at": "2026-11-25 18:53:06.346885+07"
+    },
+    {
+      "version": "003",
+      "filename": "003_tenant_rls_policies.sql",
+      "checksum_sha256": "e111bb2e1193b09b6ab069e02b74034ed71607bd8266c41fc66eb9cc7d28590c",
+      "applied_at": "2026-11-25 18:53:06.346885+07"
+    }
+  ],
+  "checksum_verification": {
+    "ok": true,
+    "message": "Verified 3 applied migrations (0 pending)."
+  },
+  "tables": [
+    {
+      "name": "audit_bench_5285c2ae",
+      "rls_enabled": false,
+      "force_rls": false
+    },
+    {
+      "name": "audit_bench_a467cb12",
+      "rls_enabled": false,
+      "force_rls": false
+    },
+    {
+      "name": "audit_log_entries",
+      "rls_enabled": false,
+      "force_rls": false
+    },
+    {
+      "name": "audit_priv_08c9aade",
+      "rls_enabled": false,
+      "force_rls": false
+    },
+    {
+      "name": "audit_priv_1c9a4dca",
+      "rls_enabled": false,
+      "force_rls": false
+    },
+    {
+      "name": "audit_priv_475e7203",
+      "rls_enabled": false,
+      "force_rls": false
+    },
+    {
+      "name": "audit_priv_9f4161fc",
+      "rls_enabled": false,
+      "force_rls": false
+    },
+    {
+      "name": "audit_priv_b070e3b2",
+      "rls_enabled": false,
+      "force_rls": false
+    },
+    {
+      "name": "evidence_records",
+      "rls_enabled": true,
+      "force_rls": false
+    },
+    {
+      "name": "schema_migrations",
+      "rls_enabled": false,
+      "force_rls": false
+    }
+  ],
+  "indexes": [
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "audit_bench_5285c2ae_audit_id_key",
+      "def": "CREATE UNIQUE INDEX audit_bench_5285c2ae_audit_id_key ON public.audit_bench_5285c2ae USING btree (audit_id)"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "audit_bench_5285c2ae_pkey",
+      "def": "CREATE UNIQUE INDEX audit_bench_5285c2ae_pkey ON public.audit_bench_5285c2ae USING btree (sequence_number)"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "idx_audit_bench_5285c2ae_component",
+      "def": "CREATE INDEX idx_audit_bench_5285c2ae_component ON public.audit_bench_5285c2ae USING btree (component)"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "idx_audit_bench_5285c2ae_payload_sha256",
+      "def": "CREATE INDEX idx_audit_bench_5285c2ae_payload_sha256 ON public.audit_bench_5285c2ae USING btree (payload_sha256)"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "idx_audit_bench_5285c2ae_request_id",
+      "def": "CREATE INDEX idx_audit_bench_5285c2ae_request_id ON public.audit_bench_5285c2ae USING btree (request_id)"
+    },
+    {
+      "table": "audit_bench_5285c2ae",
+      "name": "idx_audit_bench_5285c2ae_timestamp",
+      "def": "CREATE INDEX idx_audit_bench_5285c2ae_timestamp ON public.audit_bench_5285c2ae USING btree (\"timestamp\")"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "audit_bench_a467cb12_audit_id_key",
+      "def": "CREATE UNIQUE INDEX audit_bench_a467cb12_audit_id_key ON public.audit_bench_a467cb12 USING btree (audit_id)"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "audit_bench_a467cb12_pkey",
+      "def": "CREATE UNIQUE INDEX audit_bench_a467cb12_pkey ON public.audit_bench_a467cb12 USING btree (sequence_number)"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "idx_audit_bench_a467cb12_component",
+      "def": "CREATE INDEX idx_audit_bench_a467cb12_component ON public.audit_bench_a467cb12 USING btree (component)"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "idx_audit_bench_a467cb12_payload_sha256",
+      "def": "CREATE INDEX idx_audit_bench_a467cb12_payload_sha256 ON public.audit_bench_a467cb12 USING btree (payload_sha256)"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "idx_audit_bench_a467cb12_request_id",
+      "def": "CREATE INDEX idx_audit_bench_a467cb12_request_id ON public.audit_bench_a467cb12 USING btree (request_id)"
+    },
+    {
+      "table": "audit_bench_a467cb12",
+      "name": "idx_audit_bench_a467cb12_timestamp",
+      "def": "CREATE INDEX idx_audit_bench_a467cb12_timestamp ON public.audit_bench_a467cb12 USING btree (\"timestamp\")"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "audit_log_entries_audit_id_key",
+      "def": "CREATE UNIQUE INDEX audit_log_entries_audit_id_key ON public.audit_log_entries USING btree (audit_id)"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "audit_log_entries_pkey",
+      "def": "CREATE UNIQUE INDEX audit_log_entries_pkey ON public.audit_log_entries USING btree (sequence_number)"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "idx_audit_log_entries_component",
+      "def": "CREATE INDEX idx_audit_log_entries_component ON public.audit_log_entries USING btree (component)"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "idx_audit_log_entries_payload_sha256",
+      "def": "CREATE INDEX idx_audit_log_entries_payload_sha256 ON public.audit_log_entries USING btree (payload_sha256)"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "idx_audit_log_entries_request_id",
+      "def": "CREATE INDEX idx_audit_log_entries_request_id ON public.audit_log_entries USING btree (request_id)"
+    },
+    {
+      "table": "audit_log_entries",
+      "name": "idx_audit_log_entries_timestamp",
+      "def": "CREATE INDEX idx_audit_log_entries_timestamp ON public.audit_log_entries USING btree (\"timestamp\")"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "audit_priv_08c9aade_audit_id_key",
+      "def": "CREATE UNIQUE INDEX audit_priv_08c9aade_audit_id_key ON public.audit_priv_08c9aade USING btree (audit_id)"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "audit_priv_08c9aade_pkey",
+      "def": "CREATE UNIQUE INDEX audit_priv_08c9aade_pkey ON public.audit_priv_08c9aade USING btree (sequence_number)"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "idx_audit_priv_08c9aade_component",
+      "def": "CREATE INDEX idx_audit_priv_08c9aade_component ON public.audit_priv_08c9aade USING btree (component)"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "idx_audit_priv_08c9aade_payload_sha256",
+      "def": "CREATE INDEX idx_audit_priv_08c9aade_payload_sha256 ON public.audit_priv_08c9aade USING btree (payload_sha256)"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "idx_audit_priv_08c9aade_request_id",
+      "def": "CREATE INDEX idx_audit_priv_08c9aade_request_id ON public.audit_priv_08c9aade USING btree (request_id)"
+    },
+    {
+      "table": "audit_priv_08c9aade",
+      "name": "idx_audit_priv_08c9aade_timestamp",
+      "def": "CREATE INDEX idx_audit_priv_08c9aade_timestamp ON public.audit_priv_08c9aade USING btree (\"timestamp\")"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "audit_priv_1c9a4dca_audit_id_key",
+      "def": "CREATE UNIQUE INDEX audit_priv_1c9a4dca_audit_id_key ON public.audit_priv_1c9a4dca USING btree (audit_id)"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "audit_priv_1c9a4dca_pkey",
+      "def": "CREATE UNIQUE INDEX audit_priv_1c9a4dca_pkey ON public.audit_priv_1c9a4dca USING btree (sequence_number)"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "idx_audit_priv_1c9a4dca_component",
+      "def": "CREATE INDEX idx_audit_priv_1c9a4dca_component ON public.audit_priv_1c9a4dca USING btree (component)"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "idx_audit_priv_1c9a4dca_payload_sha256",
+      "def": "CREATE INDEX idx_audit_priv_1c9a4dca_payload_sha256 ON public.audit_priv_1c9a4dca USING btree (payload_sha256)"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "idx_audit_priv_1c9a4dca_request_id",
+      "def": "CREATE INDEX idx_audit_priv_1c9a4dca_request_id ON public.audit_priv_1c9a4dca USING btree (request_id)"
+    },
+    {
+      "table": "audit_priv_1c9a4dca",
+      "name": "idx_audit_priv_1c9a4dca_timestamp",
+      "def": "CREATE INDEX idx_audit_priv_1c9a4dca_timestamp ON public.audit_priv_1c9a4dca USING btree (\"timestamp\")"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "audit_priv_475e7203_audit_id_key",
+      "def": "CREATE UNIQUE INDEX audit_priv_475e7203_audit_id_key ON public.audit_priv_475e7203 USING btree (audit_id)"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "audit_priv_475e7203_pkey",
+      "def": "CREATE UNIQUE INDEX audit_priv_475e7203_pkey ON public.audit_priv_475e7203 USING btree (sequence_number)"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "idx_audit_priv_475e7203_component",
+      "def": "CREATE INDEX idx_audit_priv_475e7203_component ON public.audit_priv_475e7203 USING btree (component)"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "idx_audit_priv_475e7203_payload_sha256",
+      "def": "CREATE INDEX idx_audit_priv_475e7203_payload_sha256 ON public.audit_priv_475e7203 USING btree (payload_sha256)"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "idx_audit_priv_475e7203_request_id",
+      "def": "CREATE INDEX idx_audit_priv_475e7203_request_id ON public.audit_priv_475e7203 USING btree (request_id)"
+    },
+    {
+      "table": "audit_priv_475e7203",
+      "name": "idx_audit_priv_475e7203_timestamp",
+      "def": "CREATE INDEX idx_audit_priv_475e7203_timestamp ON public.audit_priv_475e7203 USING btree (\"timestamp\")"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "audit_priv_9f4161fc_audit_id_key",
+      "def": "CREATE UNIQUE INDEX audit_priv_9f4161fc_audit_id_key ON public.audit_priv_9f4161fc USING btree (audit_id)"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "audit_priv_9f4161fc_pkey",
+      "def": "CREATE UNIQUE INDEX audit_priv_9f4161fc_pkey ON public.audit_priv_9f4161fc USING btree (sequence_number)"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "idx_audit_priv_9f4161fc_component",
+      "def": "CREATE INDEX idx_audit_priv_9f4161fc_component ON public.audit_priv_9f4161fc USING btree (component)"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "idx_audit_priv_9f4161fc_payload_sha256",
+      "def": "CREATE INDEX idx_audit_priv_9f4161fc_payload_sha256 ON public.audit_priv_9f4161fc USING btree (payload_sha256)"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "idx_audit_priv_9f4161fc_request_id",
+      "def": "CREATE INDEX idx_audit_priv_9f4161fc_request_id ON public.audit_priv_9f4161fc USING btree (request_id)"
+    },
+    {
+      "table": "audit_priv_9f4161fc",
+      "name": "idx_audit_priv_9f4161fc_timestamp",
+      "def": "CREATE INDEX idx_audit_priv_9f4161fc_timestamp ON public.audit_priv_9f4161fc USING btree (\"timestamp\")"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "audit_priv_b070e3b2_audit_id_key",
+      "def": "CREATE UNIQUE INDEX audit_priv_b070e3b2_audit_id_key ON public.audit_priv_b070e3b2 USING btree (audit_id)"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "audit_priv_b070e3b2_pkey",
+      "def": "CREATE UNIQUE INDEX audit_priv_b070e3b2_pkey ON public.audit_priv_b070e3b2 USING btree (sequence_number)"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "idx_audit_priv_b070e3b2_component",
+      "def": "CREATE INDEX idx_audit_priv_b070e3b2_component ON public.audit_priv_b070e3b2 USING btree (component)"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "idx_audit_priv_b070e3b2_payload_sha256",
+      "def": "CREATE INDEX idx_audit_priv_b070e3b2_payload_sha256 ON public.audit_priv_b070e3b2 USING btree (payload_sha256)"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "idx_audit_priv_b070e3b2_request_id",
+      "def": "CREATE INDEX idx_audit_priv_b070e3b2_request_id ON public.audit_priv_b070e3b2 USING btree (request_id)"
+    },
+    {
+      "table": "audit_priv_b070e3b2",
+      "name": "idx_audit_priv_b070e3b2_timestamp",
+      "def": "CREATE INDEX idx_audit_priv_b070e3b2_timestamp ON public.audit_priv_b070e3b2 USING btree (\"timestamp\")"
+    },
+    {
+      "table": "evidence_records",
+      "name": "evidence_records_pkey",
+      "def": "CREATE UNIQUE INDEX evidence_records_pkey ON public.evidence_records USING btree (evidence_id)"
+    },
+    {
+      "table": "evidence_records",
+      "name": "idx_evidence_entity",
+      "def": "CREATE INDEX idx_evidence_entity ON public.evidence_records USING btree (entity_type, entity_id)"
+    },
+    {
+      "table": "evidence_records",
+      "name": "idx_evidence_lot_barcode",
+      "def": "CREATE INDEX idx_evidence_lot_barcode ON public.evidence_records USING btree (lot_or_barcode)"
+    },
+    {
+      "table": "evidence_records",
+      "name": "idx_evidence_review_status",
+      "def": "CREATE INDEX idx_evidence_review_status ON public.evidence_records USING btree (review_status)"
+    },
+    {
+      "table": "evidence_records",
+      "name": "idx_evidence_tenant",
+      "def": "CREATE INDEX idx_evidence_tenant ON public.evidence_records USING btree (tenant_id)"
+    },
+    {
+      "table": "evidence_records",
+      "name": "idx_evidence_tenant_status",
+      "def": "CREATE INDEX idx_evidence_tenant_status ON public.evidence_records USING btree (tenant_id, review_status)"
+    },
+    {
+      "table": "evidence_records",
+      "name": "idx_evidence_vector_hnsw",
+      "def": "CREATE INDEX idx_evidence_vector_hnsw ON public.evidence_records USING hnsw (vector_embedding vector_cosine_ops)"
+    },
+    {
+      "table": "schema_migrations",
+      "name": "schema_migrations_pkey",
+      "def": "CREATE UNIQUE INDEX schema_migrations_pkey ON public.schema_migrations USING btree (version)"
+    }
+  ],
+  "audit_log_indexes": [
+    "audit_log_entries_audit_id_key",
+    "audit_log_entries_pkey",
+    "idx_audit_log_entries_component",
+    "idx_audit_log_entries_payload_sha256",
+    "idx_audit_log_entries_request_id",
+    "idx_audit_log_entries_timestamp"
+  ],
+  "evidence_indexes": [
+    "evidence_records_pkey",
+    "idx_evidence_entity",
+    "idx_evidence_lot_barcode",
+    "idx_evidence_review_status",
+    "idx_evidence_tenant",
+    "idx_evidence_tenant_status",
+    "idx_evidence_vector_hnsw"
+  ],
+  "row_counts": {
+    "evidence_records": 14,
+    "audit_log_entries": 108
+  }
+}

@@ -1,0 +1,94 @@
+﻿=== 1. NESTED terra-trace/terra-trace TREE ===
+D:\Terra_ai\terra-trace\terra-trace\reports
+D:\Terra_ai\terra-trace\terra-trace\reports\phase17_2_7
+D:\Terra_ai\terra-trace\terra-trace\reports\phase17_2_7\rag_benchmark_100_results.json
+=== 2. DIFF ON NESTED rag_benchmark_100_results.json ===
+diff --git a/terra-trace/terra-trace/reports/phase17_2_7/rag_benchmark_100_results.json b/terra-trace/terra-trace/reports/phase17_2_7/rag_benchmark_100_results.json
+index 9055531..3088cf6 100644
+--- a/terra-trace/terra-trace/reports/phase17_2_7/rag_benchmark_100_results.json
++++ b/terra-trace/terra-trace/reports/phase17_2_7/rag_benchmark_100_results.json
+@@ -8,9 +8,9 @@
+     "recall_at_10": 0.144,
+     "mrr": 0.0648,
+     "ndcg_at_10": 0.0694,
+-    "latency_p50_ms": 32.314,
+-    "latency_p95_ms": 110.592,
+-    "latency_mean_ms": 46.894
++    "latency_p50_ms": 19.385,
++    "latency_p95_ms": 24.811,
++    "latency_mean_ms": 20.213
+   },
+   "bm25_only": {
+     "pipeline_name": "bm25_only",
+@@ -19,9 +19,9 @@
+     "recall_at_10": 0.82,
+     "mrr": 0.8033,
+     "ndcg_at_10": 0.8124,
+-    "latency_p50_ms": 0.321,
+-    "latency_p95_ms": 0.96,
+-    "latency_mean_ms": 0.441
++    "latency_p50_ms": 0.193,
++    "latency_p95_ms": 0.337,
++    "latency_mean_ms": 0.219
+   },
+   "static_hybrid": {
+     "pipeline_name": "static_hybrid",
+@@ -30,9 +30,9 @@
+     "recall_at_10": 0.8,
+     "mrr": 0.3501,
+     "ndcg_at_10": 0.4397,
+-    "latency_p50_ms": 35.853,
+-    "latency_p95_ms": 100.748,
+-    "latency_mean_ms": 47.914
++    "latency_p50_ms": 20.047,
++    "latency_p95_ms": 24.401,
++    "latency_mean_ms": 20.684
+   },
+   "adaptive_selector": {
+     "pipeline_name": "adaptive_selector",
+@@ -41,9 +41,9 @@
+     "recall_at_10": 0.878,
+     "mrr": 0.8583,
+     "ndcg_at_10": 0.8633,
+-    "latency_p50_ms": 0.546,
+-    "latency_p95_ms": 88.817,
+-    "latency_mean_ms": 14.016
++    "latency_p50_ms": 0.363,
++    "latency_p95_ms": 21.524,
++    "latency_mean_ms": 4.71
+   },
+   "delta_ndcg_over_bm25_pct": 6.27,
+   "delta_ndcg_over_static_hybrid_pct": 96.34
+=== 3. TESTS REFERENCING scratch/ ===
+=== 4. ALL .enc/.salt/.dump IN git ls-files ===
+.tmp.driveupload/313139
+.tmp.driveupload/313171
+.tmp.driveupload/313185
+.tmp.driveupload/313203
+.tmp.driveupload/313213
+terra-trace/temp_test_keystore.enc
+terra-trace/temp_test_keystore.salt
+=== 5. VALIDATE CLOUDBUILD REFERENCED PATHS UNDER terra-trace/ ===
+terra-trace\packages => exists=True
+terra-trace\services => exists=True
+terra-trace\apps => exists=True
+terra-trace\tests => exists=True
+terra-trace\benchmarks => exists=True
+terra-trace\requirements.lock => exists=True
+terra-trace\tests\security => exists=True
+terra-trace\tests\test_packaging_and_runtime_boundaries.py => exists=True
+terra-trace\tests\test_audit_integrity.py => exists=True
+terra-trace\tests\test_prompt_injection.py => exists=True
+terra-trace\tests\test_policy_gate.py => exists=True
+terra-trace\deploy\terraform\staging => exists=True
+terra-trace\Dockerfile => exists=True
+terra-trace\.dockerignore => exists=True
+terra-trace\deploy => exists=True
+terra-trace\deploy\terraform\staging\main.tf => exists=True
+terra-trace\deploy\staging_service.yaml => exists=True
+=== 6. CHECK EXISTING .tmp.driveupload DIFF STATUS ===
+.tmp.driveupload/313139 (exists_on_disk=False)
+.tmp.driveupload/313171 (exists_on_disk=False)
+.tmp.driveupload/313185 (exists_on_disk=False)
+.tmp.driveupload/313203 (exists_on_disk=False)
+.tmp.driveupload/313213 (exists_on_disk=False)

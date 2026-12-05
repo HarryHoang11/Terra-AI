@@ -1,0 +1,31 @@
+{
+  "timestamp_utc": "2026-11-24T00:16:49.795100+00:00",
+  "directory": "deploy/terraform/staging",
+  "provider_version": "hashicorp/google ~> 5.30.0",
+  "terraform_version_constraint": "~> 1.5.0",
+  "resources_analyzed": [
+    "google_service_account.staging_sa",
+    "google_project_iam_member.secret_accessor",
+    "google_project_iam_member.cloudsql_client",
+    "google_project_iam_member.log_writer",
+    "google_secret_manager_secret.db_url",
+    "google_secret_manager_secret.gemini_api_key",
+    "google_secret_manager_secret.staging_api_tokens",
+    "google_sql_database_instance.staging_db",
+    "google_sql_database.terra_db",
+    "google_cloud_run_v2_service.api_service"
+  ],
+  "security_attributes": {
+    "deletion_protection": true,
+    "private_ip_only": true,
+    "ipv4_public_disabled": true,
+    "require_ssl": true,
+    "automated_backups": true,
+    "pitr_enabled": true,
+    "min_scale": 1,
+    "max_scale": 10,
+    "container_concurrency": 80,
+    "zero_hardcoded_secrets": true
+  },
+  "verdict": "STATIC_CONTRACT_VERIFIED"
+}

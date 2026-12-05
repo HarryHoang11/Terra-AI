@@ -1,0 +1,1339 @@
+{
+  "total_python_files": 110,
+  "core_python_files": 91,
+  "total_lines": 36291,
+  "core_lines": 27818,
+  "bak_files_count": 26,
+  "bak_files": [
+    "packages\\agents\\critic.py.bak_phase17_2_7",
+    "packages\\agents\\query_normalizer.py.bak_phase17_2_2",
+    "packages\\agents\\query_normalizer.py.bak_phase17_2_5",
+    "packages\\agents\\query_normalizer.py.bak_phase17_2_7",
+    "packages\\agents\\supervisor.py.bak_phase17_2",
+    "packages\\agents\\supervisor.py.bak_phase17_2_2",
+    "packages\\orchestrator\\adaptive_reasoning.py.bak_phase17_2_7",
+    "packages\\orchestrator\\adaptive_reasoning.py.bak_phase17_2_9",
+    "packages\\orchestrator\\compound_system.py.bak_phase17_2_4",
+    "packages\\orchestrator\\publisher.py.bak_phase17_2_9",
+    "packages\\providers\\llm.py.bak_phase17_2_4",
+    "packages\\providers\\llm.py.bak_phase17_2_5",
+    "packages\\providers\\llm.py.bak_phase17_2_7",
+    "packages\\providers\\llm.py.bak_phase17_2_9",
+    "packages\\schemas\\answer.py.bak_phase17_2_4",
+    "packages\\schemas\\answer.py.bak_phase17_2_7",
+    "packages\\schemas\\answer.py.bak_phase17_2_9",
+    "packages\\schemas\\evidence.py.bak_phase17_2_9",
+    "packages\\schemas\\llm.py.bak_phase17_2_5",
+    "services\\retrieval\\adaptive_selector.py.bak_phase17_2_7",
+    "services\\retrieval\\adaptive_selector.py.bak_phase17_2_9",
+    "services\\retrieval\\hybrid_retrieval.py.bak_phase17_2_5",
+    "services\\retrieval\\repository_contract.py.bak_phase17_2_4",
+    "services\\retrieval\\repository_contract.py.bak_phase17_2_9",
+    "services\\verifier\\policy_gate.py.bak_phase17_2_2",
+    "services\\verifier\\policy_gate.py.bak_phase17_2_4"
+  ],
+  "core_import_cycles": [
+    [
+      "packages.schemas",
+      "packages.schemas.cross_domain",
+      "packages.schemas.cross_domain_router",
+      "packages.schemas.embedding",
+      "packages.schemas.exposure",
+      "packages.schemas.unified_evidence"
+    ],
+    [
+      "packages.providers",
+      "packages.providers.embedding"
+    ],
+    [
+      "packages.security",
+      "packages.security.crypto_engine",
+      "packages.security.health_privacy",
+      "packages.security.http_fetcher",
+      "packages.security.kms_provider"
+    ],
+    [
+      "packages.audit",
+      "packages.audit.privacy_logger",
+      "packages.audit.storage_backend",
+      "services.retrieval",
+      "services.retrieval.evaluator",
+      "services.retrieval.hybrid_retrieval",
+      "services.retrieval.semantic_retrieval"
+    ],
+    [
+      "services.verifier"
+    ],
+    [
+      "services.exposure",
+      "services.exposure.engine",
+      "services.exposure.risk_engine"
+    ],
+    [
+      "services.reasoning",
+      "services.reasoning.conflict_detector",
+      "services.reasoning.engine",
+      "services.reasoning.temporal_spatial",
+      "services.reasoning.uncertainty"
+    ],
+    [
+      "packages.prompts"
+    ],
+    [
+      "packages.orchestrator",
+      "packages.orchestrator.compound_system",
+      "packages.orchestrator.executor",
+      "packages.orchestrator.planner",
+      "packages.orchestrator.replanner",
+      "packages.orchestrator.tools"
+    ],
+    [
+      "packages.agents",
+      "packages.agents.base",
+      "packages.agents.context",
+      "packages.agents.domain",
+      "packages.agents.domain.environmental",
+      "packages.agents.domain.product",
+      "packages.agents.domain.substance",
+      "packages.agents.domain.synthetic_clinical",
+      "packages.agents.orchestrator",
+      "packages.agents.registry",
+      "packages.agents.supervisor",
+      "packages.agents.synthesizer"
+    ],
+    [
+      "packages.memory"
+    ],
+    [
+      "training.evaluation"
+    ]
+  ],
+  "large_modules_ge_450": [
+    {
+      "rel": "services\\retrieval\\repository_contract.py",
+      "module": "services.retrieval.repository_contract",
+      "lines": 1346,
+      "classes": 8,
+      "functions": 3,
+      "is_core": true
+    },
+    {
+      "rel": "services\\verifier\\policy_gate.py",
+      "module": "services.verifier.policy_gate",
+      "lines": 1143,
+      "classes": 2,
+      "functions": 0,
+      "is_core": true
+    },
+    {
+      "rel": "packages\\security\\kms_provider.py",
+      "module": "packages.security.kms_provider",
+      "lines": 1142,
+      "classes": 15,
+      "functions": 1,
+      "is_core": true
+    },
+    {
+      "rel": "packages\\providers\\llm.py",
+      "module": "packages.providers.llm",
+      "lines": 1133,
+      "classes": 19,
+      "functions": 5,
+      "is_core": true
+    },
+    {
+      "rel": "scripts\\run_phase12e_benchmark.py",
+      "module": "scripts.run_phase12e_benchmark",
+      "lines": 1075,
+      "classes": 0,
+      "functions": 2,
+      "is_core": false
+    },
+    {
+      "rel": "packages\\orchestrator\\tools.py",
+      "module": "packages.orchestrator.tools",
+      "lines": 933,
+      "classes": 19,
+      "functions": 1,
+      "is_core": true
+    },
+    {
+      "rel": "scripts\\run_phase12d_benchmark.py",
+      "module": "scripts.run_phase12d_benchmark",
+      "lines": 907,
+      "classes": 0,
+      "functions": 2,
+      "is_core": false
+    },
+    {
+      "rel": "packages\\orchestrator\\executor.py",
+      "module": "packages.orchestrator.executor",
+      "lines": 844,
+      "classes": 3,
+      "functions": 0,
+      "is_core": true
+    },
+    {
+      "rel": "scripts\\run_cross_domain_benchmark.py",
+      "module": "scripts.run_cross_domain_benchmark",
+      "lines": 812,
+      "classes": 2,
+      "functions": 2,
+      "is_core": false
+    },
+    {
+      "rel": "scripts\\run_phase15_reasoning_audit.py",
+      "module": "scripts.run_phase15_reasoning_audit",
+      "lines": 802,
+      "classes": 0,
+      "functions": 2,
+      "is_core": false
+    },
+    {
+      "rel": "packages\\providers\\embedding.py",
+      "module": "packages.providers.embedding",
+      "lines": 776,
+      "classes": 13,
+      "functions": 1,
+      "is_core": true
+    },
+    {
+      "rel": "packages\\audit\\storage_backend.py",
+      "module": "packages.audit.storage_backend",
+      "lines": 754,
+      "classes": 6,
+      "functions": 2,
+      "is_core": true
+    },
+    {
+      "rel": "packages\\orchestrator\\adaptive_reasoning.py",
+      "module": "packages.orchestrator.adaptive_reasoning",
+      "lines": 681,
+      "classes": 4,
+      "functions": 0,
+      "is_core": true
+    },
+    {
+      "rel": "services\\vision\\extraction.py",
+      "module": "services.vision.extraction",
+      "lines": 664,
+      "classes": 9,
+      "functions": 1,
+      "is_core": true
+    },
+    {
+      "rel": "packages\\security\\crypto_engine.py",
+      "module": "packages.security.crypto_engine",
+      "lines": 657,
+      "classes": 8,
+      "functions": 4,
+      "is_core": true
+    },
+    {
+      "rel": "services\\vision\\ocr_harness.py",
+      "module": "services.vision.ocr_harness",
+      "lines": 657,
+      "classes": 5,
+      "functions": 0,
+      "is_core": true
+    },
+    {
+      "rel": "scripts\\onboard_packaging_data.py",
+      "module": "scripts.onboard_packaging_data",
+      "lines": 652,
+      "classes": 2,
+      "functions": 2,
+      "is_core": false
+    },
+    {
+      "rel": "services\\retrieval\\hybrid_retrieval.py",
+      "module": "services.retrieval.hybrid_retrieval",
+      "lines": 644,
+      "classes": 12,
+      "functions": 2,
+      "is_core": true
+    },
+    {
+      "rel": "packages\\orchestrator\\publisher.py",
+      "module": "packages.orchestrator.publisher",
+      "lines": 640,
+      "classes": 7,
+      "functions": 1,
+      "is_core": true
+    },
+    {
+      "rel": "services\\verifier\\independent_verifier.py",
+      "module": "services.verifier.independent_verifier",
+      "lines": 637,
+      "classes": 1,
+      "functions": 0,
+      "is_core": true
+    },
+    {
+      "rel": "scripts\\run_verification_benchmark.py",
+      "module": "scripts.run_verification_benchmark",
+      "lines": 627,
+      "classes": 1,
+      "functions": 2,
+      "is_core": false
+    },
+    {
+      "rel": "packages\\orchestrator\\planner.py",
+      "module": "packages.orchestrator.planner",
+      "lines": 557,
+      "classes": 2,
+      "functions": 0,
+      "is_core": true
+    },
+    {
+      "rel": "services\\vision\\ingestion.py",
+      "module": "services.vision.ingestion",
+      "lines": 543,
+      "classes": 9,
+      "functions": 0,
+      "is_core": true
+    },
+    {
+      "rel": "scripts\\run_phase15_benchmark_50.py",
+      "module": "scripts.run_phase15_benchmark_50",
+      "lines": 500,
+      "classes": 0,
+      "functions": 2,
+      "is_core": false
+    },
+    {
+      "rel": "packages\\agents\\query_normalizer.py",
+      "module": "packages.agents.query_normalizer",
+      "lines": 497,
+      "classes": 2,
+      "functions": 7,
+      "is_core": true
+    },
+    {
+      "rel": "scripts\\restore_db.py",
+      "module": "scripts.restore_db",
+      "lines": 487,
+      "classes": 4,
+      "functions": 4,
+      "is_core": false
+    },
+    {
+      "rel": "scripts\\run_phase12e2_verifier_matrix.py",
+      "module": "scripts.run_phase12e2_verifier_matrix",
+      "lines": 459,
+      "classes": 0,
+      "functions": 1,
+      "is_core": false
+    },
+    {
+      "rel": "services\\reasoning\\engine.py",
+      "module": "services.reasoning.engine",
+      "lines": 455,
+      "classes": 1,
+      "functions": 0,
+      "is_core": true
+    }
+  ],
+  "duplicate_core_symbols": {},
+  "findings_counts": {
+    "silent_except_return": 27,
+    "sql_fstring_heuristic": 6,
+    "silent_except_pass": 38
+  },
+  "findings": {
+    "silent_except_return": [
+      {
+        "file": "apps\\staging_app.py",
+        "line": 219,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\audit\\external_anchoring.py",
+        "line": 127,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\audit\\external_anchoring.py",
+        "line": 121,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\audit\\storage_backend.py",
+        "line": 273,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\tools.py",
+        "line": 175,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\tools.py",
+        "line": 300,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\tools.py",
+        "line": 407,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\tools.py",
+        "line": 494,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\tools.py",
+        "line": 601,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\tools.py",
+        "line": 712,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\tools.py",
+        "line": 780,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\tools.py",
+        "line": 850,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\tools.py",
+        "line": 227,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\security\\url_validator.py",
+        "line": 107,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\security\\url_validator.py",
+        "line": 66,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\retrieval\\repository_contract.py",
+        "line": 175,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\verifier\\policy_gate.py",
+        "line": 259,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\verifier\\policy_gate.py",
+        "line": 153,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\vision\\extraction.py",
+        "line": 290,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\vision\\ocr_harness.py",
+        "line": 176,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\vision\\ocr_harness.py",
+        "line": 337,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\backup_db.py",
+        "line": 126,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\onboard_packaging_data.py",
+        "line": 361,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\onboard_packaging_data.py",
+        "line": 384,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\release_gate.py",
+        "line": 71,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\release_gate.py",
+        "line": 187,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\release_gate.py",
+        "line": 218,
+        "type": "Exception"
+      }
+    ],
+    "sql_fstring_heuristic": [
+      {
+        "file": "packages\\audit\\storage_backend.py",
+        "line": 300,
+        "snippet": "\nCREATE TABLE IF NOT EXISTS  (\n    sequence_number BIGSERIAL PRIMARY KEY,\n    audit_id VARCHAR(64) U"
+      },
+      {
+        "file": "packages\\audit\\storage_backend.py",
+        "line": 469,
+        "snippet": "\n                        INSERT INTO  (\n                            audit_id, timestamp, request_id,"
+      },
+      {
+        "file": "packages\\audit\\storage_backend.py",
+        "line": 543,
+        "snippet": "\n                        INSERT INTO  (\n                            audit_id, timestamp, request_id,"
+      },
+      {
+        "file": "packages\\audit\\storage_backend.py",
+        "line": 520,
+        "snippet": "SELECT payload_sha256 FROM  ORDER BY sequence_number DESC LIMIT 1;"
+      },
+      {
+        "file": "packages\\audit\\storage_backend.py",
+        "line": 693,
+        "snippet": "SELECT COUNT(*) FROM ;"
+      },
+      {
+        "file": "services\\retrieval\\repository_contract.py",
+        "line": 386,
+        "snippet": "Evidence ID '' already exists with different payload hash (existing: '', incoming: ''). Set allow_ov"
+      }
+    ],
+    "silent_except_pass": [
+      {
+        "file": "packages\\audit\\storage_backend.py",
+        "line": 423,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\audit\\storage_backend.py",
+        "line": 432,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\publisher.py",
+        "line": 436,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\publisher.py",
+        "line": 490,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\providers\\llm.py",
+        "line": 662,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\security\\crypto_engine.py",
+        "line": 566,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\security\\iam.py",
+        "line": 260,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\security\\iam.py",
+        "line": 248,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\security\\kms_provider.py",
+        "line": 234,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\retrieval\\evaluator.py",
+        "line": 147,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\retrieval\\evaluator.py",
+        "line": 209,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\retrieval\\hybrid_retrieval.py",
+        "line": 633,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\retrieval\\repository_contract.py",
+        "line": 157,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\retrieval\\repository_contract.py",
+        "line": 563,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\retrieval\\repository_contract.py",
+        "line": 1065,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\retrieval\\repository_contract.py",
+        "line": 642,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\retrieval\\repository_contract.py",
+        "line": 652,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\vision\\extraction.py",
+        "line": 273,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\vision\\extraction.py",
+        "line": 310,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\vision\\extraction.py",
+        "line": 332,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\backup_db.py",
+        "line": 44,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\backup_db.py",
+        "line": 107,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\backup_db.py",
+        "line": 157,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\backup_db.py",
+        "line": 282,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\backup_db.py",
+        "line": 264,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\backup_db.py",
+        "line": 273,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\evaluate_ocr.py",
+        "line": 35,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\evaluate_retrieval.py",
+        "line": 36,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\migrate_audit_ledger.py",
+        "line": 39,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\onboard_packaging_data.py",
+        "line": 54,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\onboard_packaging_data.py",
+        "line": 452,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\onboard_packaging_data.py",
+        "line": 407,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\restore_db.py",
+        "line": 47,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\restore_db.py",
+        "line": 138,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\run_cross_domain_benchmark.py",
+        "line": 50,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\run_phase10_benchmark.py",
+        "line": 29,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\run_reasoning_benchmark.py",
+        "line": 31,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\run_verification_benchmark.py",
+        "line": 40,
+        "type": "Exception"
+      }
+    ]
+  },
+  "core_dependency_edges": {
+    "apps.staging_app": [
+      "packages.agents",
+      "packages.agents.critic",
+      "packages.agents.query_normalizer",
+      "packages.audit",
+      "packages.audit.privacy_logger",
+      "packages.audit.storage_backend",
+      "packages.orchestrator",
+      "packages.orchestrator.adaptive_reasoning",
+      "services.retrieval",
+      "services.retrieval.adaptive_selector",
+      "services.retrieval.repository_contract",
+      "services.verifier",
+      "services.verifier.policy_gate"
+    ],
+    "packages.agents": [
+      "packages.agents",
+      "packages.agents.base",
+      "packages.agents.context",
+      "packages.agents.exceptions",
+      "packages.agents.models",
+      "packages.agents.orchestrator",
+      "packages.agents.registry",
+      "packages.agents.supervisor",
+      "packages.agents.synthesizer"
+    ],
+    "packages.agents.base": [
+      "packages.agents",
+      "packages.agents.context",
+      "packages.agents.exceptions",
+      "packages.agents.models",
+      "packages.agents.registry",
+      "packages.orchestrator",
+      "packages.orchestrator.tools",
+      "packages.providers",
+      "packages.providers.llm",
+      "packages.schemas",
+      "packages.schemas.domain"
+    ],
+    "packages.agents.context": [
+      "packages.agents",
+      "packages.agents.exceptions"
+    ],
+    "packages.agents.critic": [
+      "packages.schemas",
+      "packages.schemas.answer",
+      "packages.schemas.domain",
+      "packages.schemas.evidence"
+    ],
+    "packages.agents.domain": [
+      "packages.agents.domain",
+      "packages.agents.domain.environmental",
+      "packages.agents.domain.product",
+      "packages.agents.domain.substance",
+      "packages.agents.domain.synthetic_clinical"
+    ],
+    "packages.agents.domain.environmental": [
+      "packages.agents",
+      "packages.agents.base",
+      "packages.agents.context",
+      "packages.agents.models",
+      "packages.orchestrator",
+      "packages.orchestrator.tools",
+      "packages.providers",
+      "packages.providers.llm",
+      "packages.schemas",
+      "packages.schemas.domain",
+      "packages.schemas.evidence"
+    ],
+    "packages.agents.domain.product": [
+      "packages.agents",
+      "packages.agents.base",
+      "packages.agents.context",
+      "packages.agents.models",
+      "packages.orchestrator",
+      "packages.orchestrator.tools",
+      "packages.providers",
+      "packages.providers.llm",
+      "packages.schemas",
+      "packages.schemas.domain",
+      "packages.schemas.evidence"
+    ],
+    "packages.agents.domain.substance": [
+      "packages.agents",
+      "packages.agents.base",
+      "packages.agents.context",
+      "packages.agents.models",
+      "packages.orchestrator",
+      "packages.orchestrator.tools",
+      "packages.providers",
+      "packages.providers.llm",
+      "packages.schemas",
+      "packages.schemas.domain",
+      "packages.schemas.evidence"
+    ],
+    "packages.agents.domain.synthetic_clinical": [
+      "packages.agents",
+      "packages.agents.base",
+      "packages.agents.context",
+      "packages.agents.exceptions",
+      "packages.agents.models",
+      "packages.orchestrator",
+      "packages.orchestrator.tools",
+      "packages.providers",
+      "packages.providers.llm",
+      "packages.schemas",
+      "packages.schemas.domain",
+      "packages.schemas.evidence",
+      "packages.security",
+      "packages.security.health_privacy"
+    ],
+    "packages.agents.models": [
+      "packages.schemas",
+      "packages.schemas.domain",
+      "packages.schemas.evidence"
+    ],
+    "packages.agents.orchestrator": [
+      "packages.agents",
+      "packages.agents.domain",
+      "packages.agents.domain.environmental",
+      "packages.agents.domain.product",
+      "packages.agents.domain.substance",
+      "packages.agents.domain.synthetic_clinical",
+      "packages.agents.models",
+      "packages.agents.registry",
+      "packages.agents.supervisor",
+      "packages.agents.synthesizer",
+      "packages.orchestrator",
+      "packages.orchestrator.compound_system",
+      "packages.orchestrator.tools",
+      "packages.providers",
+      "packages.providers.llm",
+      "packages.schemas",
+      "packages.schemas.plan",
+      "packages.schemas.router",
+      "services.verifier",
+      "services.verifier.policy_gate"
+    ],
+    "packages.agents.query_normalizer": [
+      "packages.schemas",
+      "packages.schemas.domain"
+    ],
+    "packages.agents.registry": [
+      "packages.agents",
+      "packages.agents.exceptions",
+      "packages.agents.models",
+      "packages.orchestrator",
+      "packages.orchestrator.tools",
+      "packages.schemas",
+      "packages.schemas.domain"
+    ],
+    "packages.agents.supervisor": [
+      "packages.agents",
+      "packages.agents.base",
+      "packages.agents.context",
+      "packages.agents.exceptions",
+      "packages.agents.models",
+      "packages.agents.query_normalizer",
+      "packages.agents.registry",
+      "packages.agents.synthesizer",
+      "packages.orchestrator",
+      "packages.orchestrator.tools",
+      "packages.providers",
+      "packages.providers.llm",
+      "packages.schemas",
+      "packages.schemas.domain",
+      "packages.security",
+      "packages.security.health_privacy",
+      "services.verifier",
+      "services.verifier.policy_gate"
+    ],
+    "packages.agents.synthesizer": [
+      "packages.agents",
+      "packages.agents.context",
+      "packages.agents.models",
+      "packages.providers",
+      "packages.providers.llm",
+      "packages.schemas",
+      "packages.schemas.answer",
+      "packages.schemas.evidence",
+      "packages.schemas.verification",
+      "services.verifier",
+      "services.verifier.policy_gate"
+    ],
+    "packages.audit": [
+      "packages.audit",
+      "packages.audit.privacy_logger",
+      "packages.audit.storage_backend"
+    ],
+    "packages.audit.external_anchoring": [
+      "packages.audit",
+      "packages.audit.privacy_logger"
+    ],
+    "packages.audit.privacy_logger": [
+      "packages.audit",
+      "packages.audit.storage_backend"
+    ],
+    "packages.audit.storage_backend": [
+      "packages.audit",
+      "packages.audit.privacy_logger",
+      "services.retrieval",
+      "services.retrieval.repository_contract"
+    ],
+    "packages.memory": [
+      "packages.memory",
+      "packages.memory.grounded_memory"
+    ],
+    "packages.memory.grounded_memory": [
+      "packages.schemas",
+      "packages.schemas.evidence"
+    ],
+    "packages.orchestrator": [
+      "packages.orchestrator",
+      "packages.orchestrator.compound_system",
+      "packages.orchestrator.executor",
+      "packages.orchestrator.planner",
+      "packages.orchestrator.publisher",
+      "packages.orchestrator.safe_parser",
+      "packages.orchestrator.tools",
+      "packages.providers",
+      "packages.providers.llm"
+    ],
+    "packages.orchestrator.adaptive_reasoning": [
+      "packages.agents",
+      "packages.agents.critic",
+      "packages.agents.query_normalizer",
+      "packages.orchestrator",
+      "packages.orchestrator.publisher",
+      "packages.schemas",
+      "packages.schemas.answer",
+      "packages.schemas.domain",
+      "packages.schemas.evidence",
+      "packages.schemas.verification",
+      "services.retrieval",
+      "services.retrieval.adaptive_selector",
+      "services.retrieval.repository_contract",
+      "services.verifier",
+      "services.verifier.policy_gate"
+    ],
+    "packages.orchestrator.compound_system": [
+      "packages.audit",
+      "packages.audit.privacy_logger",
+      "packages.orchestrator",
+      "packages.orchestrator.executor",
+      "packages.orchestrator.planner",
+      "packages.orchestrator.publisher",
+      "packages.orchestrator.safe_parser",
+      "packages.orchestrator.tools",
+      "packages.prompts",
+      "packages.prompts.registry",
+      "packages.schemas",
+      "packages.schemas.answer",
+      "packages.schemas.evidence",
+      "packages.schemas.llm",
+      "packages.schemas.plan",
+      "packages.schemas.router",
+      "services.retrieval",
+      "services.retrieval.repository_contract",
+      "services.verifier",
+      "services.verifier.independent_verifier",
+      "services.verifier.policy_gate"
+    ],
+    "packages.orchestrator.executor": [
+      "packages.audit",
+      "packages.audit.privacy_logger",
+      "packages.audit.storage_backend",
+      "packages.orchestrator",
+      "packages.orchestrator.failure_classifier",
+      "packages.orchestrator.replanner",
+      "packages.orchestrator.safe_parser",
+      "packages.orchestrator.tools",
+      "packages.prompts",
+      "packages.prompts.registry",
+      "packages.schemas",
+      "packages.schemas.answer",
+      "packages.schemas.evidence",
+      "packages.schemas.llm",
+      "packages.schemas.plan",
+      "packages.schemas.verification",
+      "services.verifier",
+      "services.verifier.policy_gate"
+    ],
+    "packages.orchestrator.failure_classifier": [
+      "packages.audit",
+      "packages.audit.storage_backend",
+      "packages.security",
+      "packages.security.http_fetcher",
+      "services.vision.extraction"
+    ],
+    "packages.orchestrator.planner": [
+      "packages.orchestrator",
+      "packages.orchestrator.safe_parser",
+      "packages.schemas",
+      "packages.schemas.cross_domain_router",
+      "packages.schemas.domain",
+      "packages.schemas.llm",
+      "packages.schemas.plan",
+      "packages.schemas.router"
+    ],
+    "packages.orchestrator.publisher": [
+      "packages.audit",
+      "packages.audit.privacy_logger",
+      "packages.schemas",
+      "packages.schemas.answer",
+      "packages.schemas.evidence",
+      "packages.schemas.verification",
+      "services.retrieval",
+      "services.retrieval.repository_contract",
+      "services.verifier",
+      "services.verifier.independent_verifier",
+      "services.verifier.policy_gate"
+    ],
+    "packages.orchestrator.replanner": [
+      "packages.orchestrator",
+      "packages.orchestrator.failure_classifier",
+      "packages.orchestrator.planner",
+      "packages.orchestrator.tools",
+      "packages.schemas",
+      "packages.schemas.plan"
+    ],
+    "packages.orchestrator.safe_parser": [
+      "packages.schemas",
+      "packages.schemas.answer",
+      "packages.schemas.router"
+    ],
+    "packages.orchestrator.tools": [
+      "packages.orchestrator",
+      "packages.orchestrator.publisher",
+      "packages.schemas",
+      "packages.schemas.answer",
+      "packages.schemas.domain",
+      "packages.schemas.evidence",
+      "packages.schemas.exposure",
+      "packages.schemas.extraction",
+      "packages.schemas.unified_evidence",
+      "packages.schemas.verification",
+      "packages.security",
+      "packages.security.http_fetcher",
+      "services.exposure",
+      "services.exposure.engine",
+      "services.exposure.risk_engine",
+      "services.reasoning",
+      "services.reasoning.engine",
+      "services.retrieval",
+      "services.retrieval.hybrid_retrieval",
+      "services.retrieval.repository_contract",
+      "services.verifier",
+      "services.verifier.policy_gate",
+      "services.vision.extraction"
+    ],
+    "packages.prompts": [
+      "packages.prompts",
+      "packages.prompts.registry"
+    ],
+    "packages.providers": [
+      "packages.providers",
+      "packages.providers.embedding",
+      "packages.providers.llm"
+    ],
+    "packages.providers.embedding": [
+      "packages.providers",
+      "packages.providers.llm",
+      "packages.schemas",
+      "packages.schemas.embedding"
+    ],
+    "packages.providers.llm": [
+      "packages.schemas",
+      "packages.schemas.llm"
+    ],
+    "packages.schemas": [
+      "packages.schemas",
+      "packages.schemas.answer",
+      "packages.schemas.cross_domain",
+      "packages.schemas.cross_domain_router",
+      "packages.schemas.domain",
+      "packages.schemas.embedding",
+      "packages.schemas.evidence",
+      "packages.schemas.exposure",
+      "packages.schemas.extraction",
+      "packages.schemas.llm",
+      "packages.schemas.plan",
+      "packages.schemas.retrieval_eval",
+      "packages.schemas.router",
+      "packages.schemas.substance",
+      "packages.schemas.unified_evidence",
+      "packages.schemas.verification"
+    ],
+    "packages.schemas.cross_domain": [
+      "packages.schemas",
+      "packages.schemas.domain",
+      "packages.schemas.evidence",
+      "packages.schemas.unified_evidence"
+    ],
+    "packages.schemas.cross_domain_router": [
+      "packages.schemas",
+      "packages.schemas.domain",
+      "packages.schemas.router"
+    ],
+    "packages.schemas.embedding": [
+      "packages.schemas",
+      "packages.schemas.evidence"
+    ],
+    "packages.schemas.exposure": [
+      "packages.schemas",
+      "packages.schemas.domain",
+      "packages.schemas.unified_evidence"
+    ],
+    "packages.schemas.unified_evidence": [
+      "packages.schemas",
+      "packages.schemas.domain",
+      "packages.schemas.evidence"
+    ],
+    "packages.security": [
+      "packages.security",
+      "packages.security.crypto_engine",
+      "packages.security.health_privacy",
+      "packages.security.http_fetcher",
+      "packages.security.iam",
+      "packages.security.kms_provider",
+      "packages.security.url_validator"
+    ],
+    "packages.security.crypto_engine": [
+      "packages.security",
+      "packages.security.iam",
+      "packages.security.kms_provider"
+    ],
+    "packages.security.health_privacy": [
+      "packages.schemas",
+      "packages.schemas.domain",
+      "packages.schemas.unified_evidence",
+      "packages.security",
+      "packages.security.crypto_engine",
+      "packages.security.kms_provider"
+    ],
+    "packages.security.http_fetcher": [
+      "packages.security",
+      "packages.security.url_validator"
+    ],
+    "packages.security.kms_provider": [
+      "packages.security",
+      "packages.security.iam"
+    ],
+    "packages.security.migration": [
+      "packages.security",
+      "packages.security.crypto_engine",
+      "packages.security.health_privacy"
+    ],
+    "services.exposure": [
+      "services.exposure",
+      "services.exposure.engine",
+      "services.exposure.risk_engine",
+      "services.exposure.uncertainty",
+      "services.exposure.unit_converter"
+    ],
+    "services.exposure.engine": [
+      "packages.schemas",
+      "packages.schemas.exposure",
+      "services.exposure",
+      "services.exposure.uncertainty",
+      "services.exposure.unit_converter"
+    ],
+    "services.exposure.risk_engine": [
+      "packages.schemas",
+      "packages.schemas.exposure",
+      "services.exposure",
+      "services.exposure.unit_converter"
+    ],
+    "services.exposure.uncertainty": [
+      "packages.schemas",
+      "packages.schemas.exposure"
+    ],
+    "services.reasoning": [
+      "services.reasoning",
+      "services.reasoning.collector",
+      "services.reasoning.conflict_detector",
+      "services.reasoning.engine",
+      "services.reasoning.matcher",
+      "services.reasoning.temporal_spatial",
+      "services.reasoning.uncertainty"
+    ],
+    "services.reasoning.collector": [
+      "packages.schemas",
+      "packages.schemas.cross_domain",
+      "packages.schemas.domain",
+      "packages.schemas.evidence",
+      "packages.schemas.unified_evidence"
+    ],
+    "services.reasoning.conflict_detector": [
+      "packages.schemas",
+      "packages.schemas.cross_domain",
+      "packages.schemas.unified_evidence",
+      "services.reasoning",
+      "services.reasoning.matcher"
+    ],
+    "services.reasoning.engine": [
+      "packages.schemas",
+      "packages.schemas.cross_domain",
+      "packages.schemas.domain",
+      "packages.schemas.evidence",
+      "packages.schemas.unified_evidence",
+      "packages.security",
+      "packages.security.health_privacy",
+      "services.reasoning",
+      "services.reasoning.collector",
+      "services.reasoning.conflict_detector",
+      "services.reasoning.matcher",
+      "services.reasoning.temporal_spatial",
+      "services.reasoning.uncertainty"
+    ],
+    "services.reasoning.matcher": [
+      "packages.schemas",
+      "packages.schemas.evidence",
+      "packages.schemas.substance",
+      "packages.schemas.unified_evidence"
+    ],
+    "services.reasoning.temporal_spatial": [
+      "packages.schemas",
+      "packages.schemas.domain",
+      "packages.schemas.evidence",
+      "packages.schemas.unified_evidence",
+      "services.reasoning",
+      "services.reasoning.matcher"
+    ],
+    "services.reasoning.uncertainty": [
+      "packages.schemas",
+      "packages.schemas.cross_domain",
+      "packages.schemas.evidence",
+      "packages.schemas.unified_evidence",
+      "services.reasoning",
+      "services.reasoning.collector",
+      "services.reasoning.temporal_spatial"
+    ],
+    "services.retrieval": [
+      "services.retrieval",
+      "services.retrieval.evaluator",
+      "services.retrieval.hybrid_retrieval",
+      "services.retrieval.repository_contract",
+      "services.retrieval.semantic_retrieval"
+    ],
+    "services.retrieval.adaptive_selector": [
+      "packages.agents",
+      "packages.agents.query_normalizer",
+      "packages.schemas",
+      "packages.schemas.domain",
+      "packages.schemas.evidence",
+      "services.retrieval",
+      "services.retrieval.hybrid_retrieval",
+      "services.retrieval.repository_contract",
+      "services.retrieval.semantic_retrieval"
+    ],
+    "services.retrieval.evaluator": [
+      "packages.schemas",
+      "packages.schemas.evidence",
+      "packages.schemas.retrieval_eval",
+      "services.retrieval",
+      "services.retrieval.semantic_retrieval"
+    ],
+    "services.retrieval.hybrid_retrieval": [
+      "packages.audit",
+      "packages.audit.privacy_logger",
+      "packages.schemas",
+      "packages.schemas.domain",
+      "packages.schemas.evidence",
+      "packages.schemas.unified_evidence",
+      "packages.security",
+      "packages.security.health_privacy",
+      "services.retrieval",
+      "services.retrieval.repository_contract"
+    ],
+    "services.retrieval.repository_contract": [
+      "packages.schemas",
+      "packages.schemas.evidence"
+    ],
+    "services.retrieval.semantic_retrieval": [
+      "packages.audit",
+      "packages.audit.privacy_logger",
+      "packages.providers",
+      "packages.providers.embedding",
+      "packages.schemas",
+      "packages.schemas.embedding",
+      "packages.schemas.evidence",
+      "services.retrieval",
+      "services.retrieval.repository_contract"
+    ],
+    "services.verifier": [
+      "packages.schemas",
+      "packages.schemas.verification",
+      "services.verifier",
+      "services.verifier.independent_verifier",
+      "services.verifier.policy_gate"
+    ],
+    "services.verifier.independent_verifier": [
+      "packages.schemas",
+      "packages.schemas.answer",
+      "packages.schemas.evidence",
+      "packages.schemas.verification",
+      "packages.security",
+      "packages.security.url_validator"
+    ],
+    "services.verifier.policy_gate": [
+      "packages.schemas",
+      "packages.schemas.answer",
+      "packages.schemas.domain",
+      "packages.schemas.evidence",
+      "packages.schemas.verification",
+      "packages.security",
+      "packages.security.url_validator"
+    ],
+    "services.vision.document_intelligence": [
+      "packages.schemas",
+      "packages.schemas.evidence"
+    ],
+    "services.vision.extraction": [
+      "packages.schemas",
+      "packages.schemas.evidence",
+      "packages.schemas.extraction"
+    ],
+    "services.vision.ingestion": [
+      "packages.schemas",
+      "packages.schemas.evidence",
+      "packages.schemas.extraction",
+      "services.vision.extraction",
+      "services.vision.ocr_harness"
+    ],
+    "services.vision.ocr_harness": [
+      "services.vision.extraction"
+    ],
+    "training.evaluation": [
+      "training.evaluation",
+      "training.evaluation.benchmark_runner"
+    ]
+  }
+}

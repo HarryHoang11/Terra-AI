@@ -1,0 +1,14 @@
+{
+  "timestamp_utc": "2026-11-24T13:27:40.016749+00:00",
+  "pipeline_file": "cloudbuild.yaml",
+  "total_stages": 5,
+  "discrete_steps": 11,
+  "failure_propagation_exit_code": 1,
+  "contains_terraform_apply": false,
+  "contains_gcloud_run_deploy": false,
+  "contains_automatic_deployment": false,
+  "artifact_registry_push": false,
+  "cloud_execution_triggered": false,
+  "cost_incurred_usd": 0.0,
+  "status": "VERIFIED_BY_STATIC_INSPECTION"
+}

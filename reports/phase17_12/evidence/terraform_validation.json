@@ -1,0 +1,30 @@
+{
+  "timestamp_utc": "2026-11-24T14:23:27.636970+00:00",
+  "target_directory": "deploy/terraform/staging",
+  "files_audited": [
+    "main.tf",
+    "variables.tf",
+    "outputs.tf",
+    "versions.tf"
+  ],
+  "local_terraform_cli_status": "NOT_AVAILABLE",
+  "local_cli_execution": "UNEXECUTED_TOOLCHAIN_ABSENT",
+  "ci_pipeline_stages": [
+    "stage-b1-terraform-fmt",
+    "stage-b2-terraform-init",
+    "stage-b3-terraform-validate"
+  ],
+  "ci_runner_image": "hashicorp/terraform:1.5.7",
+  "security_invariants_verified": {
+    "private_ip_only": true,
+    "ssl_enforced": true,
+    "deletion_protection_enabled": true,
+    "pitr_enabled_7_days": true,
+    "retained_backups_count": 14,
+    "iam_least_privilege_enforced": true,
+    "secret_manager_references_only": true
+  },
+  "cloud_plan_executed": false,
+  "cloud_apply_executed": false,
+  "status": "SPECIFICATION_VERIFIED_LOCAL_BLOCKED"
+}

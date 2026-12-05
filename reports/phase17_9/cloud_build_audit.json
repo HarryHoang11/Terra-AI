@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-11-24T07:12:36.520630+00:00",
+  "stages_audited": {
+    "Stage A (Source)": "Syntax compilation, ancestry, and test execution wired with exit-code propagation.",
+    "Stage B (Terraform)": "fmt, init (-backend=false), and validate wired. No apply.",
+    "Stage C (Container)": "Build, non-root check (UID 10001), Trivy critical check, and SPDX SBOM generation wired.",
+    "Stage D (Security)": "Grep checks for AIzaSy and plaintext passwords present, but noted as heuristic (subject to bypasses).",
+    "Stage E (Evidence)": "JSON summary generated only on pipeline success."
+  },
+  "execution_status": "NOT_EXECUTED_ON_CLOUD (Zero paid Cloud Build jobs triggered)",
+  "verdict": "SPECIFICATION_VALID"
+}

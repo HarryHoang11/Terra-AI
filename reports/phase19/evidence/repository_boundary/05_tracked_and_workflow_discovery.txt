@@ -1,0 +1,45 @@
+﻿=== TRACKED FILES BY TOP-LEVEL SEGMENT ===
+
+Name             Count
+----             -----
+terra-trace        961
+reports             22
+.tmp.driveupload     5
+.github              1
+README.md            1
+.gitignore           1
+.vscode              1
+
+
+
+=== WORKFLOW / CLOUDBUILD / DOCKERFILE / GITIGNORE / ENV DISCOVERY ===
+
+FullName                                                                                         Length
+--------                                                                                         ------
+D:\Terra_ai\.github\workflows\ci.yml                                                               5090
+D:\Terra_ai\.gitignore                                                                              124
+D:\Terra_ai\.pytest_cache\.gitignore                                                                 37
+D:\Terra_ai\.venv\.gitignore                                                                          2
+D:\Terra_ai\.venv\Lib\site-packages\pip\_vendor\certifi\cacert.pem                               234354
+D:\Terra_ai\cloudbuild.yaml                                                                        7334
+D:\Terra_ai\terra-trace\.dockerignore                                                               358
+D:\Terra_ai\terra-trace\.env.example                                                                401
+D:\Terra_ai\terra-trace\.env.local                                                                   76
+D:\Terra_ai\terra-trace\.github\workflows\ci.yml                                                   5090
+D:\Terra_ai\terra-trace\.pytest_cache\.gitignore                                                     37
+D:\Terra_ai\terra-trace\backups\terra_ai_test_20261025_103912Z_f8277c0d.dump                       4096
+D:\Terra_ai\terra-trace\cloudbuild.yaml                                                            7334
+D:\Terra_ai\terra-trace\Dockerfile                                                                 2253
+D:\Terra_ai\terra-trace\scratch\test_venv_p15\.gitignore                                             71
+D:\Terra_ai\terra-trace\scratch\test_venv_p15\Lib\site-packages\certifi\cacert.pem               223646
+D:\Terra_ai\terra-trace\scratch\test_venv_p15\Lib\site-packages\pip\_vendor\certifi\cacert.pem   234354
+D:\Terra_ai\terra-trace\scratch\venv_phase17_14\.gitignore                                           71
+D:\Terra_ai\terra-trace\scratch\venv_phase17_14\Lib\site-packages\certifi\cacert.pem             223646
+D:\Terra_ai\terra-trace\scratch\venv_phase17_14\Lib\site-packages\pip\_vendor\certifi\cacert.pem 234354
+D:\Terra_ai\terra-trace\temp_test_keystore.enc                                                     1645
+D:\Terra_ai\terra-trace\temp_test_keystore.salt                                                      16
+
+
+
+=== STAGED FILES CHECK ===
+STAGED_COUNT: 0

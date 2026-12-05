@@ -1,0 +1,35 @@
+﻿=== 1. COMPILEALL ===
+COMPILEALL_EXIT:0
+=== 2. PIP CHECK & AUDIT ===
+No broken requirements found.
+PIP_CHECK_EXIT:0
+No known vulnerabilities found
+PIP_AUDIT_EXIT:0
+=== 3. TOOLING AVAILABILITY ===
+docker : MISSING
+trivy : MISSING
+terraform : MISSING
+gcloud : MISSING
+ruff : MISSING
+mypy : MISSING
+pyright : MISSING
+bandit : MISSING
+semgrep : MISSING
+coverage : MISSING
+=== 4. AST & DB SNAPSHOT ===
+AST FILES: 118 CORE: 99 CORE_LINES: 28557
+AST FINDINGS: {'silent_except_return': 26, 'sql_fstring_heuristic': 6, 'silent_except_pass': 30}
+LEAF CYCLES: [] INVERSIONS: [{'source': 'packages.agents.orchestrator', 'target': 'services.verifier.policy_gate', 'line': 21}, {'source': 'packages.agents.supervisor', 'target': 'services.verifier.policy_gate', 'line': 44}, {'source': 'packages.agents.synthesizer', 'target': 'services.verifier.policy_gate', 'line': 37}, {'source': 'packages.orchestrator.adaptive_reasoning', 'target': 'services.retrieval.adaptive_selector', 'line': 33}, {'source': 'packages.orchestrator.adaptive_reasoning', 'target': 'services.retrieval.repository_contract', 'line': 34}, {'source': 'packages.orchestrator.adaptive_reasoning', 'target': 'services.verifier.policy_gate', 'line': 35}, {'source': 'packages.orchestrator.compound_system', 'target': 'services.retrieval.repository_contract', 'line': 36}, {'source': 'packages.orchestrator.compound_system', 'target': 'services.verifier.independent_verifier', 'line': 37}, {'source': 'packages.orchestrator.compound_system', 'target': 'services.verifier.policy_gate', 'line': 38}, {'source': 'packages.orchestrator.executor', 'target': 'services.verifier.policy_gate', 'line': 38}, {'source': 'packages.orchestrator.failure_classifier', 'target': 'services.vision.extraction', 'line': 29}, {'source': 'packages.orchestrator.publisher', 'target': 'services.verifier.independent_verifier', 'line': 33}, {'source': 'packages.orchestrator.publisher', 'target': 'services.verifier.policy_gate', 'line': 34}, {'source': 'packages.orchestrator.publisher', 'target': 'services.retrieval.repository_contract', 'line': 45}, {'source': 'packages.orchestrator.tools', 'target': 'services.verifier.policy_gate', 'line': 38}, {'source': 'packages.orchestrator.tools', 'target': 'services.vision.extraction', 'line': 39}, {'source': 'packages.orchestrator.tools', 'target': 'services.retrieval.repository_contract', 'line': 113}, {'source': 'packages.orchestrator.tools', 'target': 'services.reasoning.engine', 'line': 551}, {'source': 'packages.orchestrator.tools', 'target': 'services.retrieval.hybrid_retrieval', 'line': 661}, {'source': 'packages.orchestrator.tools', 'target': 'services.exposure.engine', 'line': 759}, {'source': 'packages.orchestrator.tools', 'target': 'services.exposure.risk_engine', 'line': 828}]
+FUNC ANNOT: 96.99 % | DOCSTRING: 53.46 %
+DB CHECKSUMS: {'ok': True, 'message': 'Verified 3 applied migrations (0 pending).'} | MIGRATIONS: 3
+DB AUDIT INDEXES: ['audit_log_entries_audit_id_key', 'audit_log_entries_pkey', 'idx_audit_log_entries_component', 'idx_audit_log_entries_payload_sha256', 'idx_audit_log_entries_request_id', 'idx_audit_log_entries_timestamp']
+DB EVIDENCE INDEXES: ['evidence_records_pkey', 'idx_evidence_entity', 'idx_evidence_lot_barcode', 'idx_evidence_review_status', 'idx_evidence_tenant', 'idx_evidence_tenant_status', 'idx_evidence_vector_hnsw']
+COLLECTOR_EXIT:0
+=== 5. LOAD & LIVE DR BENCHMARK ===
+2026-11-25 19:11:21,138 [INFO] httpx: HTTP Request: POST http://testserver/api/v1/verify "HTTP/1.1 200 OK"
+2026-11-25 19:11:21,138 [INFO] httpx: HTTP Request: POST http://testserver/api/v1/verify "HTTP/1.1 200 OK"
+2026-11-25 19:11:21,147 [INFO] terra_trace_staging: Graceful shutdown: closing database connection pools...
+2026-11-25 19:11:21,149 [INFO] terra_trace_staging: Subsystems cleanly stopped.
+CONCURRENT LOAD: 109.81 req/s | p50: 71.72 p95: 86.97 p99: 90.07 errors%: 0.0
+LIVE DR: PASS | RTO: 0.79 s | RPO=0: True | counts: {'evidence_records': 14, 'audit_log_entries': 233}
+LOAD_DR_EXIT:0

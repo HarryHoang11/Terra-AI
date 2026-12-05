@@ -2,43 +2,90 @@ name: Terra AI CI / Release Gate
 
 on:
   push:
-    branches: [ master, main ]
+    branches: [ main, master ]
   pull_request:
-    branches: [ master, main ]
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  release-gate:
-    name: Release Gate & Adversarial Tests
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ ubuntu-latest, windows-latest ]
-        python-version: [ "3.11", "3.12" ]
+  linux-release-gate:
+    name: Full Release Gate, DB Integration & Supply Chain (Ubuntu / Py 3.14)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_ephemeral_postgres_pw
+          POSTGRES_DB: terra_ai_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d terra_ai_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    env:
+      TERRA_ENV: test
+      ENVIRONMENT: test
+      TERRA_TEST_DB_URL: postgresql://postgres:ci_ephemeral_postgres_pw@127.0.0.1:5432/terra_ai_test
 
     steps:
       - name: Checkout Source
         uses: actions/checkout@v4
 
-      - name: Set up Python ${{ matrix.python-version }}
+      - name: Set up Python 3.14
         uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: "3.14"
           cache: 'pip'
-          cache-dependency-path: 'terra-trace/pyproject.toml'
+          cache-dependency-path: 'requirements.lock'
 
-      - name: Install Dependencies
+      - name: Install PostgreSQL 18 Client Tools (pg_dump / pg_restore)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends curl ca-certificates gnupg postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y --no-install-recommends postgresql-client-18
+
+      - name: Install Hash-Locked Runtime & Dev Verification Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pydantic pytest pytest-asyncio
+          pip install --no-cache-dir --require-hashes -r requirements.lock
+          pip install --no-cache-dir "pytest>=8.0.0" "pytest-cov>=5.0.0" "ruff>=0.6.0" "mypy>=1.11.0" "bandit>=1.7.9" "pip-audit>=2.7.0"
 
-      - name: Run Pytest Test Suite
-        working-directory: ./terra-trace
+      - name: Bytecode Compile, Dependency & Supply-Chain Audit
+        run: |
+          python -m compileall -q apps packages services scripts tests
+          python -m pip check
+          python -m pip_audit -r requirements.lock
+          ruff check apps packages services
+
+      - name: Advisory Type & SAST Diagnostics (Non-Blocking Initial Baseline)
+        continue-on-error: true
+        run: |
+          mypy --config-file pyproject.toml apps packages services
+          bandit -c pyproject.toml -r apps packages services -ll
+
+      - name: Apply Versioned PostgreSQL Migrations
+        run: |
+          python -c "import os; from packages.db.migrator import SchemaMigrator; m = SchemaMigrator(os.environ['TERRA_TEST_DB_URL']); res = m.migrate(); print('Applied migrations:', [r.filename for r in res]); ok, msg = m.verify_checksums(); print(msg); assert ok"
+
+      - name: Run Full Pytest Suite
         run: |
           python -m pytest -v
 
       - name: Run Enterprise Release Gate
-        working-directory: ./terra-trace
         run: |
           python scripts/release_gate.py
 
@@ -46,6 +93,40 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: release-gate-summary-${{ matrix.os }}-py${{ matrix.python-version }}
-          path: terra-trace/reports/phase3/release-gate-summary.json
+          name: release-gate-summary-linux-py3.14
+          path: reports/phase3/release-gate-summary.json
+          retention-days: 30
 
+  windows-unit-smoke:
+    name: Windows Wheel & Offline Security Verification (Py 3.14)
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    env:
+      TERRA_ENV: test
+      ENVIRONMENT: test
+
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: 'pip'
+          cache-dependency-path: 'requirements.lock'
+
+      - name: Install Hash-Locked Dependencies on Windows
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir --require-hashes -r requirements.lock
+          pip install --no-cache-dir "pytest>=8.0.0" "ruff>=0.6.0" "pip-audit>=2.7.0"
+
+      - name: Compile Check, Lock Verify & Core Offline Tests
+        run: |
+          python -m compileall -q apps packages services scripts tests
+          python -m pip check
+          python -m pip_audit -r requirements.lock
+          ruff check apps packages services
+          python -m pytest tests/agents/ tests/security/ tests/prompts/ tests/test_phase12e_exposure_assessment.py tests/test_llm_provider_adapter.py tests/test_ssrf_advanced.py tests/test_policy_gate.py tests/test_prompt_injection.py tests/test_prompt_registry.py tests/test_schema_contracts.py tests/test_packaging_and_runtime_boundaries.py tests/test_phase18_hardening_and_domain.py -v

@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-11-24T15:08:42.674335+00:00",
+  "target_path": "deploy/terraform/staging",
+  "files_audited": [
+    "main.tf",
+    "variables.tf",
+    "outputs.tf",
+    "versions.tf"
+  ],
+  "host_cli_available": false,
+  "local_cli_execution": "BLOCKED_HOST_CLI_ABSENT",
+  "ci_execution_target": "Cloud Build Stage B (hashicorp/terraform:1.5.7)",
+  "security_invariants": {
+    "private_ip_cloud_sql": true,
+    "ssl_enforced": true,
+    "deletion_protection": true,
+    "pitr_enabled": true,
+    "least_privilege_iam": true
+  },
+  "status": "SPECIFICATION_VERIFIED_LOCAL_BLOCKED"
+}

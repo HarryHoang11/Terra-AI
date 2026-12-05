@@ -1,0 +1,22 @@
+{
+  "timestamp_utc": "2026-11-24T14:23:27.636970+00:00",
+  "clean_room_specification": {
+    "prerequisites": [
+      "Python 3.14.x",
+      "PostgreSQL 18.6 + pgvector",
+      "Git 2.40+"
+    ],
+    "ci_runner_dependencies": [
+      "Docker 24+",
+      "Terraform 1.5.7",
+      "Trivy 0.50+"
+    ],
+    "verification_command_sequence": [
+      "git rev-parse HEAD",
+      "git merge-base 363e99b2 HEAD",
+      "python -m compileall",
+      "python -m pytest -q"
+    ]
+  },
+  "status": "SPECIFICATION_ESTABLISHED"
+}

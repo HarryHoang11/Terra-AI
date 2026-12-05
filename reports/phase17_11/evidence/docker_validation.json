@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-11-24T13:27:40.016749+00:00",
+  "dockerfile_path": "Dockerfile",
+  "multi_stage_build": true,
+  "builder_base": "python:3.14-slim",
+  "runtime_base": "python:3.14-slim",
+  "non_root_uid": 10001,
+  "non_root_gid": 10001,
+  "non_root_user": "appuser:appgroup",
+  "shell_disabled": true,
+  "exposed_port": 8080,
+  "build_tools_isolated": true,
+  "healthcheck_defined": true,
+  "local_docker_available": false,
+  "cloud_build_verification_stage": "Stage C (c1 build, c2 non-root check)",
+  "status": "VERIFIED_BY_STATIC_INSPECTION"
+}

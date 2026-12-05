@@ -1,0 +1,15 @@
+{
+  "timestamp_utc": "2026-11-24T13:27:40.016749+00:00",
+  "local_database": "PostgreSQL 18.6 with pgvector 0.8.6 on Port 2402",
+  "cloud_database_tier": "db-custom-2-7680",
+  "max_connections_ceiling": 500,
+  "app_connection_demand": 200,
+  "auxiliary_connection_demand": 25,
+  "total_peak_connection_demand": 225,
+  "headroom_percentage": 55.0,
+  "immutability_triggers_verified": true,
+  "rls_tenant_isolation_verified": true,
+  "local_dr_rto_seconds": 1.75,
+  "local_dr_rpo_records": 0,
+  "status": "VERIFIED_BY_EXECUTION"
+}

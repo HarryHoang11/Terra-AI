@@ -1,0 +1,447 @@
+{
+  "timestamp_utc": "2026-11-25T12:11:17.895256+00:00",
+  "total_python_files": 118,
+  "core_python_files": 99,
+  "total_lines": 37030,
+  "core_lines": 28557,
+  "bak_files_count": 26,
+  "findings_counts": {
+    "silent_except_return": 26,
+    "sql_fstring_heuristic": 6,
+    "silent_except_pass": 30
+  },
+  "findings": {
+    "silent_except_return": [
+      {
+        "file": "packages\\audit\\external_anchoring.py",
+        "line": 127,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\audit\\external_anchoring.py",
+        "line": 121,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\audit\\storage_backend.py",
+        "line": 277,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\config\\settings.py",
+        "line": 44,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\tools.py",
+        "line": 175,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\tools.py",
+        "line": 300,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\tools.py",
+        "line": 407,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\tools.py",
+        "line": 494,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\tools.py",
+        "line": 601,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\tools.py",
+        "line": 712,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\tools.py",
+        "line": 780,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\tools.py",
+        "line": 850,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\orchestrator\\tools.py",
+        "line": 227,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\security\\url_validator.py",
+        "line": 107,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\security\\url_validator.py",
+        "line": 66,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\verifier\\policy_gate.py",
+        "line": 259,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\verifier\\policy_gate.py",
+        "line": 153,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\vision\\extraction.py",
+        "line": 290,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\vision\\ocr_harness.py",
+        "line": 176,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\vision\\ocr_harness.py",
+        "line": 337,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\backup_db.py",
+        "line": 126,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\onboard_packaging_data.py",
+        "line": 361,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\onboard_packaging_data.py",
+        "line": 384,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\release_gate.py",
+        "line": 71,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\release_gate.py",
+        "line": 187,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\release_gate.py",
+        "line": 218,
+        "type": "Exception"
+      }
+    ],
+    "sql_fstring_heuristic": [
+      {
+        "file": "packages\\audit\\storage_backend.py",
+        "line": 307,
+        "snippet": "\nCREATE TABLE IF NOT EXISTS  (\n    sequence_number BIGSERIAL PRIMARY KEY,\n    audit_id VARCHAR(64) U"
+      },
+      {
+        "file": "packages\\audit\\storage_backend.py",
+        "line": 475,
+        "snippet": "\n                        INSERT INTO  (\n                            audit_id, timestamp, request_id,"
+      },
+      {
+        "file": "packages\\audit\\storage_backend.py",
+        "line": 551,
+        "snippet": "\n                        INSERT INTO  (\n                            audit_id, timestamp, request_id,"
+      },
+      {
+        "file": "packages\\audit\\storage_backend.py",
+        "line": 526,
+        "snippet": "SELECT payload_sha256 FROM  ORDER BY sequence_number DESC LIMIT 1;"
+      },
+      {
+        "file": "packages\\audit\\storage_backend.py",
+        "line": 701,
+        "snippet": "SELECT COUNT(*) FROM ;"
+      },
+      {
+        "file": "services\\retrieval\\repository_contract.py",
+        "line": 332,
+        "snippet": "Evidence ID '' already exists with different payload hash (existing: '', incoming: ''). Set allow_ov"
+      }
+    ],
+    "silent_except_pass": [
+      {
+        "file": "packages\\audit\\storage_backend.py",
+        "line": 429,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\audit\\storage_backend.py",
+        "line": 438,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\security\\crypto_engine.py",
+        "line": 566,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\security\\iam.py",
+        "line": 260,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\security\\iam.py",
+        "line": 248,
+        "type": "Exception"
+      },
+      {
+        "file": "packages\\security\\kms_provider.py",
+        "line": 244,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\retrieval\\evaluator.py",
+        "line": 209,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\retrieval\\repository_contract.py",
+        "line": 588,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\retrieval\\repository_contract.py",
+        "line": 598,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\vision\\extraction.py",
+        "line": 273,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\vision\\extraction.py",
+        "line": 310,
+        "type": "Exception"
+      },
+      {
+        "file": "services\\vision\\extraction.py",
+        "line": 332,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\backup_db.py",
+        "line": 44,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\backup_db.py",
+        "line": 107,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\backup_db.py",
+        "line": 157,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\backup_db.py",
+        "line": 282,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\backup_db.py",
+        "line": 264,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\backup_db.py",
+        "line": 273,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\evaluate_ocr.py",
+        "line": 35,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\evaluate_retrieval.py",
+        "line": 36,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\migrate_audit_ledger.py",
+        "line": 39,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\onboard_packaging_data.py",
+        "line": 54,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\onboard_packaging_data.py",
+        "line": 452,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\onboard_packaging_data.py",
+        "line": 407,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\restore_db.py",
+        "line": 47,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\restore_db.py",
+        "line": 138,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\run_cross_domain_benchmark.py",
+        "line": 50,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\run_phase10_benchmark.py",
+        "line": 29,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\run_reasoning_benchmark.py",
+        "line": 31,
+        "type": "Exception"
+      },
+      {
+        "file": "scripts\\run_verification_benchmark.py",
+        "line": 40,
+        "type": "Exception"
+      }
+    ]
+  },
+  "leaf_architecture": {
+    "leaf_core_modules": 80,
+    "leaf_import_cycles": [],
+    "upward_layer_inversions": [
+      {
+        "source": "packages.agents.orchestrator",
+        "target": "services.verifier.policy_gate",
+        "line": 21
+      },
+      {
+        "source": "packages.agents.supervisor",
+        "target": "services.verifier.policy_gate",
+        "line": 44
+      },
+      {
+        "source": "packages.agents.synthesizer",
+        "target": "services.verifier.policy_gate",
+        "line": 37
+      },
+      {
+        "source": "packages.orchestrator.adaptive_reasoning",
+        "target": "services.retrieval.adaptive_selector",
+        "line": 33
+      },
+      {
+        "source": "packages.orchestrator.adaptive_reasoning",
+        "target": "services.retrieval.repository_contract",
+        "line": 34
+      },
+      {
+        "source": "packages.orchestrator.adaptive_reasoning",
+        "target": "services.verifier.policy_gate",
+        "line": 35
+      },
+      {
+        "source": "packages.orchestrator.compound_system",
+        "target": "services.retrieval.repository_contract",
+        "line": 36
+      },
+      {
+        "source": "packages.orchestrator.compound_system",
+        "target": "services.verifier.independent_verifier",
+        "line": 37
+      },
+      {
+        "source": "packages.orchestrator.compound_system",
+        "target": "services.verifier.policy_gate",
+        "line": 38
+      },
+      {
+        "source": "packages.orchestrator.executor",
+        "target": "services.verifier.policy_gate",
+        "line": 38
+      },
+      {
+        "source": "packages.orchestrator.failure_classifier",
+        "target": "services.vision.extraction",
+        "line": 29
+      },
+      {
+        "source": "packages.orchestrator.publisher",
+        "target": "services.verifier.independent_verifier",
+        "line": 33
+      },
+      {
+        "source": "packages.orchestrator.publisher",
+        "target": "services.verifier.policy_gate",
+        "line": 34
+      },
+      {
+        "source": "packages.orchestrator.publisher",
+        "target": "services.retrieval.repository_contract",
+        "line": 45
+      },
+      {
+        "source": "packages.orchestrator.tools",
+        "target": "services.verifier.policy_gate",
+        "line": 38
+      },
+      {
+        "source": "packages.orchestrator.tools",
+        "target": "services.vision.extraction",
+        "line": 39
+      },
+      {
+        "source": "packages.orchestrator.tools",
+        "target": "services.retrieval.repository_contract",
+        "line": 113
+      },
+      {
+        "source": "packages.orchestrator.tools",
+        "target": "services.reasoning.engine",
+        "line": 551
+      },
+      {
+        "source": "packages.orchestrator.tools",
+        "target": "services.retrieval.hybrid_retrieval",
+        "line": 661
+      },
+      {
+        "source": "packages.orchestrator.tools",
+        "target": "services.exposure.engine",
+        "line": 759
+      },
+      {
+        "source": "packages.orchestrator.tools",
+        "target": "services.exposure.risk_engine",
+        "line": 828
+      }
+    ],
+    "total_core_functions_and_methods": 664,
+    "type_annotated_functions": 644,
+    "type_annotation_pct": 96.99,
+    "documented_functions": 355,
+    "function_docstring_pct": 53.46
+  }
+}

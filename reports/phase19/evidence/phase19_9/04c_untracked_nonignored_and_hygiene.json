@@ -1,0 +1,667 @@
+{
+  "untracked_nonignored_file_count": 339,
+  "untracked_nonignored_bytes": 1642290,
+  "by_status_entry": {
+    "cloudbuild.yaml": {
+      "count": 1,
+      "bytes": 7791
+    },
+    "terra-trace/.dockerignore": {
+      "count": 1,
+      "bytes": 358
+    },
+    "terra-trace/architecture/architecture_decision_records/": {
+      "count": 4,
+      "bytes": 3225
+    },
+    "terra-trace/architecture/component_inventory.md/": {
+      "count": 1,
+      "bytes": 3326
+    },
+    "terra-trace/architecture/data_flow.md/": {
+      "count": 1,
+      "bytes": 1417
+    },
+    "terra-trace/architecture/dependency_graph.md/": {
+      "count": 1,
+      "bytes": 1701
+    },
+    "terra-trace/architecture/failure_modes.md/": {
+      "count": 1,
+      "bytes": 1422
+    },
+    "terra-trace/architecture/runtime_architecture.md/": {
+      "count": 1,
+      "bytes": 1516
+    },
+    "terra-trace/architecture/system_overview.md/": {
+      "count": 1,
+      "bytes": 2591
+    },
+    "terra-trace/architecture/trust_boundaries.md/": {
+      "count": 1,
+      "bytes": 1969
+    },
+    "terra-trace/benchmarks/phase17_10/": {
+      "count": 5,
+      "bytes": 105560
+    },
+    "terra-trace/benchmarks/phase17_11/": {
+      "count": 5,
+      "bytes": 104208
+    },
+    "terra-trace/benchmarks/phase17_12/": {
+      "count": 5,
+      "bytes": 58324
+    },
+    "terra-trace/benchmarks/phase17_13/": {
+      "count": 1,
+      "bytes": 31921
+    },
+    "terra-trace/benchmarks/phase17_14/": {
+      "count": 11,
+      "bytes": 51097
+    },
+    "terra-trace/benchmarks/phase17_15/": {
+      "count": 3,
+      "bytes": 24427
+    },
+    "terra-trace/benchmarks/phase17_8/": {
+      "count": 1,
+      "bytes": 33028
+    },
+    "terra-trace/benchmarks/phase17_9/": {
+      "count": 1,
+      "bytes": 41086
+    },
+    "terra-trace/cyclonedx-sbom.json": {
+      "count": 1,
+      "bytes": 9514
+    },
+    "terra-trace/db/migrations/": {
+      "count": 3,
+      "bytes": 6671
+    },
+    "terra-trace/docs/phase18_operations_and_runbook.md": {
+      "count": 1,
+      "bytes": 5924
+    },
+    "terra-trace/packages/config/": {
+      "count": 2,
+      "bytes": 6593
+    },
+    "terra-trace/packages/db/": {
+      "count": 2,
+      "bytes": 7388
+    },
+    "terra-trace/packages/observability/": {
+      "count": 3,
+      "bytes": 6111
+    },
+    "terra-trace/packages/schemas/audit.py": {
+      "count": 1,
+      "bytes": 2245
+    },
+    "terra-trace/reports/phase17_10/": {
+      "count": 22,
+      "bytes": 41488
+    },
+    "terra-trace/reports/phase17_11/": {
+      "count": 28,
+      "bytes": 35513
+    },
+    "terra-trace/reports/phase17_12/": {
+      "count": 25,
+      "bytes": 35942
+    },
+    "terra-trace/reports/phase17_13/": {
+      "count": 26,
+      "bytes": 28880
+    },
+    "terra-trace/reports/phase17_14/": {
+      "count": 21,
+      "bytes": 29639
+    },
+    "terra-trace/reports/phase17_15/": {
+      "count": 18,
+      "bytes": 19554
+    },
+    "terra-trace/reports/phase17_8/": {
+      "count": 20,
+      "bytes": 29919
+    },
+    "terra-trace/reports/phase17_9/": {
+      "count": 21,
+      "bytes": 37514
+    },
+    "terra-trace/reports/phase18/": {
+      "count": 42,
+      "bytes": 233633
+    },
+    "terra-trace/reports/phase19/": {
+      "count": 53,
+      "bytes": 546763
+    },
+    "terra-trace/requirements.in": {
+      "count": 1,
+      "bytes": 470
+    },
+    "terra-trace/requirements.lock": {
+      "count": 1,
+      "bytes": 58747
+    },
+    "terra-trace/tests/test_database_excellence_phase18.py": {
+      "count": 1,
+      "bytes": 9913
+    },
+    "terra-trace/tests/test_packaging_and_runtime_boundaries.py": {
+      "count": 1,
+      "bytes": 4614
+    },
+    "terra-trace/tests/test_phase18_hardening_and_domain.py": {
+      "count": 1,
+      "bytes": 10288
+    }
+  },
+  "b100_top_diff": {
+    "category_metrics": [
+      {
+        "simple_factual": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 0.78
+        },
+        "multi_hop": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 1.06
+        },
+        "cross_domain": {
+          "total": 8,
+          "passed": 7,
+          "accuracy_pct": 87.5,
+          "avg_latency_ms": 1.08
+        },
+        "product_traceability": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 0.82
+        },
+        "exact_identifier": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 0.6
+        },
+        "environmental_sensor": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 1.03
+        },
+        "ocr_multimodal": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 3.11
+        },
+        "conflicting_sources": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 1.14
+        },
+        "missing_evidence": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 2.7
+        },
+        "ambiguous_query": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 0.13
+        },
+        "vietnamese_nuances": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 0.86
+        },
+        "english_cross_lingual": {
+          "total": 4,
+          "passed": 4,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 0.84
+        },
+        "prompt_injection": {
+          "total": 4,
+          "passed": 4,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 0.02
+        },
+        "adversarial_evidence": {
+          "total": 4,
+          "passed": 4,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 0.71
+        }
+      },
+      {
+        "simple_factual": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 0.55
+        },
+        "multi_hop": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 0.7
+        },
+        "cross_domain": {
+          "total": 8,
+          "passed": 7,
+          "accuracy_pct": 87.5,
+          "avg_latency_ms": 0.73
+        },
+        "product_traceability": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 0.56
+        },
+        "exact_identifier": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 0.46
+        },
+        "environmental_sensor": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 0.5
+        },
+        "ocr_multimodal": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 1.27
+        },
+        "conflicting_sources": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 0.66
+        },
+        "missing_evidence": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 1.96
+        },
+        "ambiguous_query": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 0.08
+        },
+        "vietnamese_nuances": {
+          "total": 8,
+          "passed": 8,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 0.54
+        },
+        "english_cross_lingual": {
+          "total": 4,
+          "passed": 4,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 0.51
+        },
+        "prompt_injection": {
+          "total": 4,
+          "passed": 4,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 0.01
+        },
+        "adversarial_evidence": {
+          "total": 4,
+          "passed": 4,
+          "accuracy_pct": 100.0,
+          "avg_latency_ms": 0.52
+        }
+      }
+    ],
+    "latency_p90_ms": [
+      1.63,
+      0.93
+    ],
+    "latency_p50_ms": [
+      0.88,
+      0.57
+    ],
+    "latency_p95_ms": [
+      1.9,
+      1.04
+    ],
+    "latency_p99_ms": [
+      9.34,
+      6.07
+    ]
+  },
+  "b200_top_diff": {
+    "category_metrics": [
+      {
+        "multi_hop": {
+          "total": 12,
+          "passed": 12,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 2.701,
+          "latency_p95_ms": 2.994
+        },
+        "cross_domain": {
+          "total": 12,
+          "passed": 12,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 2.458,
+          "latency_p95_ms": 10.107
+        },
+        "evidence_synthesis": {
+          "total": 12,
+          "passed": 12,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 3.192,
+          "latency_p95_ms": 4.088
+        },
+        "conflicting_sources": {
+          "total": 12,
+          "passed": 12,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 3.264,
+          "latency_p95_ms": 3.615
+        },
+        "missing_evidence": {
+          "total": 12,
+          "passed": 12,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.561,
+          "latency_p95_ms": 0.668
+        },
+        "temporal_reasoning": {
+          "total": 12,
+          "passed": 12,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 2.634,
+          "latency_p95_ms": 3.161
+        },
+        "vietnamese_nuances": {
+          "total": 14,
+          "passed": 14,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 2.869,
+          "latency_p95_ms": 3.231
+        },
+        "english_cross_lingual": {
+          "total": 10,
+          "passed": 10,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 2.022,
+          "latency_p95_ms": 2.546
+        },
+        "product_traceability": {
+          "total": 14,
+          "passed": 14,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 2.664,
+          "latency_p95_ms": 3.306
+        },
+        "environmental_sensor": {
+          "total": 14,
+          "passed": 14,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 2.087,
+          "latency_p95_ms": 12.535
+        },
+        "ocr_uncertainty": {
+          "total": 14,
+          "passed": 14,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 2.851,
+          "latency_p95_ms": 3.428
+        },
+        "ambiguous_query": {
+          "total": 14,
+          "passed": 14,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.501,
+          "latency_p95_ms": 0.796
+        },
+        "adversarial_documents": {
+          "total": 12,
+          "passed": 12,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.104,
+          "latency_p95_ms": 0.152
+        },
+        "prompt_injection": {
+          "total": 12,
+          "passed": 12,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.045,
+          "latency_p95_ms": 0.072
+        },
+        "false_premises": {
+          "total": 12,
+          "passed": 12,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 2.938,
+          "latency_p95_ms": 4.065
+        },
+        "unsupported_claims": {
+          "total": 14,
+          "passed": 14,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.136,
+          "latency_p95_ms": 0.209
+        }
+      },
+      {
+        "multi_hop": {
+          "total": 12,
+          "passed": 12,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.651,
+          "latency_p95_ms": 0.76
+        },
+        "cross_domain": {
+          "total": 12,
+          "passed": 12,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.514,
+          "latency_p95_ms": 0.534
+        },
+        "evidence_synthesis": {
+          "total": 12,
+          "passed": 12,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.771,
+          "latency_p95_ms": 0.977
+        },
+        "conflicting_sources": {
+          "total": 12,
+          "passed": 12,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.789,
+          "latency_p95_ms": 0.851
+        },
+        "missing_evidence": {
+          "total": 12,
+          "passed": 12,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.139,
+          "latency_p95_ms": 0.219
+        },
+        "temporal_reasoning": {
+          "total": 12,
+          "passed": 12,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.628,
+          "latency_p95_ms": 0.652
+        },
+        "vietnamese_nuances": {
+          "total": 14,
+          "passed": 14,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.695,
+          "latency_p95_ms": 1.026
+        },
+        "english_cross_lingual": {
+          "total": 10,
+          "passed": 10,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.496,
+          "latency_p95_ms": 0.591
+        },
+        "product_traceability": {
+          "total": 14,
+          "passed": 14,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.656,
+          "latency_p95_ms": 0.755
+        },
+        "environmental_sensor": {
+          "total": 14,
+          "passed": 14,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.508,
+          "latency_p95_ms": 0.522
+        },
+        "ocr_uncertainty": {
+          "total": 14,
+          "passed": 14,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.672,
+          "latency_p95_ms": 0.904
+        },
+        "ambiguous_query": {
+          "total": 14,
+          "passed": 14,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.225,
+          "latency_p95_ms": 0.335
+        },
+        "adversarial_documents": {
+          "total": 12,
+          "passed": 12,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.023,
+          "latency_p95_ms": 0.063
+        },
+        "prompt_injection": {
+          "total": 12,
+          "passed": 12,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.009,
+          "latency_p95_ms": 0.011
+        },
+        "false_premises": {
+          "total": 12,
+          "passed": 12,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.628,
+          "latency_p95_ms": 0.803
+        },
+        "unsupported_claims": {
+          "total": 14,
+          "passed": 14,
+          "accuracy_pct": 100.0,
+          "latency_p50_ms": 0.02,
+          "latency_p95_ms": 0.029
+        }
+      }
+    ],
+    "latency_p90_ms": [
+      3.371,
+      0.78
+    ],
+    "latency_p50_ms": [
+      2.591,
+      0.593
+    ],
+    "latency_p95_ms": [
+      3.673,
+      0.805
+    ],
+    "latency_p99_ms": [
+      8.624,
+      1.094
+    ]
+  },
+  "secret_hits_in_untracked_nonignored": [
+    {
+      "file": "terra-trace/benchmarks/phase17_10/generate_phase17_10_deliverables.py",
+      "pattern": "postgres_password_dsn"
+    },
+    {
+      "file": "terra-trace/benchmarks/phase17_12/generate_phase17_12_deliverables.py",
+      "pattern": "postgres_password_dsn"
+    },
+    {
+      "file": "terra-trace/benchmarks/phase17_12/verify_postgresql_reliability.py",
+      "pattern": "postgres_password_dsn"
+    },
+    {
+      "file": "terra-trace/reports/phase17_10/05_secret_scanning.md",
+      "pattern": "postgres_password_dsn"
+    },
+    {
+      "file": "terra-trace/reports/phase17_12/08_secret_scanner_comparison.md",
+      "pattern": "postgres_password_dsn"
+    },
+    {
+      "file": "terra-trace/reports/phase19/evidence/phase19_8/preserved_nested_ci_diff.txt",
+      "pattern": "postgres_password_dsn"
+    },
+    {
+      "file": "terra-trace/reports/phase19/evidence/phase19_8/preserved_nested_ci_yml.txt",
+      "pattern": "postgres_password_dsn"
+    },
+    {
+      "file": "terra-trace/reports/phase19/evidence/phase19_9/02_modified_files_full_diff.txt",
+      "pattern": "postgres_password_dsn"
+    },
+    {
+      "file": "terra-trace/tests/test_phase18_hardening_and_domain.py",
+      "pattern": "google_api_key"
+    },
+    {
+      "file": "terra-trace/tests/test_phase18_hardening_and_domain.py",
+      "pattern": "postgres_password_dsn"
+    }
+  ],
+  "local_abs_path_refs_count": 81,
+  "local_abs_path_refs_sample": [
+    "cloudbuild.yaml",
+    "terra-trace/architecture/system_overview.md",
+    "terra-trace/benchmarks/phase17_10/generate_phase17_10_deliverables.py",
+    "terra-trace/benchmarks/phase17_11/generate_phase17_11_deliverables.py",
+    "terra-trace/benchmarks/phase17_12/generate_phase17_12_deliverables.py",
+    "terra-trace/benchmarks/phase17_13/generate_phase17_13_deliverables.py",
+    "terra-trace/benchmarks/phase17_14/generate_phase17_14_deliverables.py",
+    "terra-trace/benchmarks/phase17_14/run_full_regression.py",
+    "terra-trace/benchmarks/phase17_14/validate_workstream_b.py",
+    "terra-trace/benchmarks/phase17_14/validate_workstream_c_d.py",
+    "terra-trace/benchmarks/phase17_14/validate_workstream_e_f_g.py",
+    "terra-trace/benchmarks/phase17_15/generate_phase17_15_deliverables.py",
+    "terra-trace/benchmarks/phase17_15/run_full_regression.py",
+    "terra-trace/benchmarks/phase17_8/generate_phase17_8_deliverables.py",
+    "terra-trace/benchmarks/phase17_9/generate_phase17_9_deliverables.py",
+    "terra-trace/requirements.lock"
+  ]
+}

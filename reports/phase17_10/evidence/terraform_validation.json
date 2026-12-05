@@ -1,0 +1,27 @@
+{
+  "timestamp_utc": "2026-11-24T10:08:14.027714+00:00",
+  "target_directory": "deploy/terraform/staging",
+  "files_audited": [
+    "main.tf",
+    "variables.tf",
+    "outputs.tf",
+    "versions.tf"
+  ],
+  "terraform_cli_available_on_host": false,
+  "static_inspection_status": "PASS_VERIFIED",
+  "deletion_protection_enabled": true,
+  "pitr_enabled": true,
+  "transaction_log_retention_days": 7,
+  "backup_count": 14,
+  "private_ip_enforced": true,
+  "ssl_required": true,
+  "secret_manager_references": [
+    "db_url",
+    "gemini_api_key",
+    "staging_api_tokens"
+  ],
+  "cloud_backed_plan_executed": false,
+  "cloud_apply_executed": false,
+  "verification_method": "Static HCL AST & security parameter audit",
+  "status": "VERIFIED_BY_STATIC_INSPECTION"
+}

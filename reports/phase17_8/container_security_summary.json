@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-11-24T00:16:49.795100+00:00",
+  "dockerfile_path": "Dockerfile",
+  "build_type": "Multi-stage (builder -> runtime)",
+  "base_image": "python:3.14-slim",
+  "runtime_user": "appuser:appgroup (UID:GID 10001:10001)",
+  "minimal_packages": [
+    "libpq5",
+    "curl"
+  ],
+  "dev_dependencies_omitted": [
+    "gcc",
+    "libpq-dev"
+  ],
+  "exposed_port": 8080,
+  "healthcheck_defined": true,
+  "healthcheck_cmd": "curl -f http://127.0.0.1:8080/health/live || exit 1",
+  "ci_trivy_scanning_configured": true,
+  "fail_on_severity": "CRITICAL",
+  "verdict": "VERIFIED_HARDENED"
+}

@@ -1,0 +1,15 @@
+{
+  "captured_at_utc": "2026-12-04T06:52:11.596494+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+  "python_version": "3.14.8",
+  "psutil": {
+    "ram_total_gb": 31.76,
+    "ram_available_gb": 10.99,
+    "ram_used_percent": 65.4,
+    "cpu_count_logical": 12,
+    "cpu_count_physical": 6
+  },
+  "gpu_nvidia_smi": "Quadro P2000, 512.36, 4096 MiB, 2948 MiB, 1070 MiB, 8 %",
+  "ollama_ps": "NAME              ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL              \ndeepseek-r1:8b    6995872bfe4c    6.0 GB    57%/43% CPU/GPU    4096       llamacpp    4 minutes from now"
+}

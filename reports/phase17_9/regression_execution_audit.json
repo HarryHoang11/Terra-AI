@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-11-24T07:12:36.520630+00:00",
+  "compileall_exit_code": 0,
+  "pytest_exit_code": 0,
+  "tests_passed": 1106,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "warnings": 1,
+  "runtime_seconds": 146.54,
+  "modules_tested": 59,
+  "verdict": "100_PERCENT_REPRODUCIBLE"
+}

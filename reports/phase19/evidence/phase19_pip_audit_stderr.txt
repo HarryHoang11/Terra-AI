@@ -1,0 +1,7 @@
+﻿python.exe : No known vulnerabilities found
+At line:7 char:1
++ & $py -m pip_audit -r requirements.lock --format json --output "$ev\p ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (No known vulnerabilities found:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

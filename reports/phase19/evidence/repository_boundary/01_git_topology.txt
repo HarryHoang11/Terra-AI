@@ -1,0 +1,61 @@
+﻿=== FROM D:\Terra_ai\terra-trace ===
+show-toplevel: D:/Terra_ai
+show-prefix: 'terra-trace/'
+show-cdup: '../'
+branch: main
+HEAD: ba2e223058bf5be705ae2fc2acc6827aec9d32f5
+ancestor_363e99b2_exit: 0
+--- remote -v ---
+origin	https://github.com/HarryHoang11/Terra-AI.git (fetch)
+origin	https://github.com/HarryHoang11/Terra-AI.git (push)
+--- worktree list ---
+D:/Terra_ai ba2e223 [main]
+--- submodule status ---
+=== FROM D:\Terra_ai ===
+show-toplevel: D:/Terra_ai
+show-prefix: ''
+show-cdup: ''
+=== .GIT DIRECTORY PROBES ===
+D:\.git exists: False
+D:\Terra_ai\.git exists: True
+D:\Terra_ai\terra-trace\.git exists: False
+=== NESTED .GIT DIRECTORIES UNDER D:\Terra_ai ===
+D:\Terra_ai\.git
+=== D:\Terra_ai TOP-LEVEL CHILDREN ===
+
+Mode   Name              
+----   ----              
+d-rh-- .git              
+d-r--- .github           
+d-r--- .pytest_cache     
+d--h-- .tmp.drivedownload
+d--h-- .tmp.driveupload  
+d-r--- .venv             
+d-r--- .vscode           
+d-r--- backups           
+d-r--- reports           
+d-r--- terra-trace       
+-a---- .gitignore        
+-a---- cloudbuild.yaml   
+-a---- README.md         
+
+
+
+=== D:\Terra_ai\.git\config (sanitized remotes/core) ===
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[user]
+	name = Terra AI Auditor
+	email = auditor@terra.ai
+[remote "origin"]
+	url = https://github.com/HarryHoang11/Terra-AI.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "main"]
+	remote = origin
+	merge = refs/heads/main
+TOTAL_TRACKED_FILES: 992

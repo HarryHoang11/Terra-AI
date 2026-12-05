@@ -1,0 +1,21 @@
+{
+  "existing_components_count": 17,
+  "regenerated_components_count": 17,
+  "components_match": true,
+  "package_diff": {
+    "in_existing_not_regen": [],
+    "in_regen_not_existing": [],
+    "version_mismatches": {}
+  },
+  "nondeterministic_fields": {
+    "existing_serial": "urn:uuid:0f2a2b1e-d50d-41c6-aab4-589c9ad326f6",
+    "regenerated_serial": "urn:uuid:df691907-7f88-47cc-b2a2-0bc3dd529559",
+    "serial_matched": false,
+    "note": "serialNumber is a generated UUID per execution, expected to differ between runs."
+  },
+  "spec_version": {
+    "existing": "1.4",
+    "regenerated": "1.4"
+  },
+  "scope_limitation": "SBOM reflects only Python packages in requirements.lock; does NOT include OS packages or base container layers."
+}

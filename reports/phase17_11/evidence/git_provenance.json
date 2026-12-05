@@ -1,0 +1,11 @@
+{
+  "timestamp_utc": "2026-11-24T13:27:40.016749+00:00",
+  "protected_baseline": "363e99b27102d5a142a8241d2dc8033d59778b60",
+  "current_head": "ba2e223058bf5be705ae2fc2acc6827aec9d32f5",
+  "merge_base": "363e99b27102d5a142a8241d2dc8033d59778b60",
+  "branch": "main",
+  "is_baseline_ancestor": true,
+  "linear_ancestry_confirmed": true,
+  "verification_command": "git merge-base 363e99b27102d5a142a8241d2dc8033d59778b60 HEAD",
+  "status": "VERIFIED_BY_EXECUTION"
+}

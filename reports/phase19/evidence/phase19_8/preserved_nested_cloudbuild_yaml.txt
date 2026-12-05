@@ -1,0 +1,191 @@
+# ==============================================================================
+# Google Cloud Build CI/CD Verification Pipeline for Terra Trace (Phase 17.8)
+#
+# STRICT SAFETY CONSTRAINTS:
+# 1. Non-destructive only: Never executes 'terraform apply' or 'gcloud run deploy'.
+# 2. Never creates paid resources or triggers automated deployments.
+# 3. Fails closed on any security failure, test failure, or critical vulnerability.
+#
+# Compliance: Supports selected data-integrity controls relevant to US FDA 21 CFR Part 11
+# ==============================================================================
+
+substitutions:
+  _REGION: "asia-southeast1"
+  _CONTAINER_IMAGE: "asia-southeast1-docker.pkg.dev/${PROJECT_ID}/terra-trace-repo/terra-trace"
+  _PROTECTED_BASELINE: "363e99b27102d5a142a8241d2dc8033d59778b60"
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+steps:
+  # ============================================================================
+  # Stage A — Source Validation
+  # ============================================================================
+  - name: 'python:3.14-slim'
+    id: 'stage-a1-source-compilation'
+    entrypoint: 'python'
+    args: ['-m', 'compileall', 'packages', 'services', 'apps', 'tests', 'benchmarks']
+
+  - name: 'gcr.io/cloud-builders/git'
+    id: 'stage-a2-git-provenance'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        echo "Verifying baseline ancestry against ${_PROTECTED_BASELINE}..."
+        git merge-base HEAD ${_PROTECTED_BASELINE} || exit 1
+        echo "Git provenance check PASSED: Protected baseline is a verified linear ancestor."
+
+  - name: 'python:3.14-slim'
+    id: 'stage-a3-unit-and-security-tests'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        pip install --no-cache-dir --require-hashes -r requirements.lock
+        pip install --no-cache-dir pytest>=8.0.0 pip-audit>=2.7.0
+        python -m pip_audit -r requirements.lock
+        python -m pytest tests/security/ tests/test_packaging_and_runtime_boundaries.py tests/test_audit_integrity.py tests/test_prompt_injection.py tests/test_policy_gate.py -q
+
+  # ============================================================================
+  # Stage B — Terraform Validation (Non-destructive, No backend, No apply)
+  # ============================================================================
+  - name: 'hashicorp/terraform:1.5.7'
+    id: 'stage-b1-terraform-fmt'
+    entrypoint: 'terraform'
+    args: ['fmt', '-check']
+    dir: 'deploy/terraform/staging'
+
+  - name: 'hashicorp/terraform:1.5.7'
+    id: 'stage-b2-terraform-init'
+    entrypoint: 'terraform'
+    args: ['init', '-backend=false']
+    dir: 'deploy/terraform/staging'
+
+  - name: 'hashicorp/terraform:1.5.7'
+    id: 'stage-b3-terraform-validate'
+    entrypoint: 'terraform'
+    args: ['validate']
+    dir: 'deploy/terraform/staging'
+
+  # ============================================================================
+  # Stage C — Container Verification & Vulnerability Scanning
+  # ============================================================================
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'stage-c1-container-build'
+    args:
+      - 'build'
+      - '-t'
+      - '${_CONTAINER_IMAGE}:${SHORT_SHA}'
+      - '-f'
+      - 'Dockerfile'
+      - '.'
+
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'stage-c2-verify-nonroot'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        RUN_UID=$$(docker run --rm ${_CONTAINER_IMAGE}:${SHORT_SHA} id -u)
+        RUN_GID=$$(docker run --rm ${_CONTAINER_IMAGE}:${SHORT_SHA} id -g)
+        echo "Container runtime user: UID=$${RUN_UID}, GID=$${RUN_GID}"
+        if [ "$${RUN_UID}" != "10001" ] || [ "$${RUN_GID}" != "10001" ]; then
+          echo "SECURITY VIOLATION: Container not executing as non-root UID:GID 10001:10001"
+          exit 1
+        fi
+        echo "Non-root verification PASSED."
+
+  - name: 'aquasec/trivy:0.50.1'
+    id: 'stage-c3-vulnerability-scan'
+    args:
+      - 'image'
+      - '--exit-code'
+      - '1'
+      - '--severity'
+      - 'CRITICAL,HIGH'
+      - '--format'
+      - 'json'
+      - '--output'
+      - 'trivy-staging-report.json'
+      - '${_CONTAINER_IMAGE}:${SHORT_SHA}'
+
+  - name: 'aquasec/trivy:0.50.1'
+    id: 'stage-c4-sbom-generation'
+    args:
+      - 'image'
+      - '--format'
+      - 'spdx-json'
+      - '--output'
+      - 'sbom.spdx.json'
+      - '${_CONTAINER_IMAGE}:${SHORT_SHA}'
+
+  # ============================================================================
+  # Stage D — Security Checks & Secrets Audit
+  # ============================================================================
+  - name: 'python:3.14-slim'
+    id: 'stage-d1-secrets-audit'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        echo "Auditing configuration files for hardcoded secrets or credentials..."
+        # Assert no Google Cloud API keys or private keys committed
+        if grep -rn "AIzaSy" deploy/ apps/ packages/ services/ 2>/dev/null; then
+          echo "SECURITY VIOLATION: Exposed Google API key pattern detected!"
+          exit 1
+        fi
+        # Assert no database passwords embedded in YAML or Terraform
+        if grep -rn "password.*=" deploy/ 2>/dev/null; then
+          echo "SECURITY VIOLATION: Plaintext database password detected in deploy/!"
+          exit 1
+        fi
+        echo "Secrets audit PASSED: Zero committed credentials detected."
+
+  - name: 'python:3.14-slim'
+    id: 'stage-d2-networking-and-scaling-audit'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        echo "Verifying private networking and connection pool invariants..."
+        # Check Cloud SQL private IP enforcement
+        grep -q 'ipv4_enabled.*=.*false' deploy/terraform/staging/main.tf || {
+          echo "SECURITY VIOLATION: Cloud SQL public IPv4 is not disabled!"
+          exit 1
+        }
+        # Check connection pool bounds in YAML
+        grep -q 'name: DB_POOL_MAX' deploy/staging_service.yaml || {
+          echo "CONFIG ERROR: Missing DB_POOL_MAX in staging_service.yaml"
+          exit 1
+        }
+        echo "Networking and scaling invariant audit PASSED."
+
+  # ============================================================================
+  # Stage E — Artifact and Evidence Generation
+  # ============================================================================
+  - name: 'python:3.14-slim'
+    id: 'stage-e1-evidence-generation'
+    entrypoint: 'python'
+    args:
+      - '-c'
+      - |
+        import json, time
+        evidence = {
+            "build_timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "git_commit": "${SHORT_SHA}",
+            "stages_completed": [
+                "Stage A: Source & Unit Tests",
+                "Stage B: Terraform Static Validation",
+                "Stage C: Container Non-Root & Vulnerability Scan",
+                "Stage D: Secrets & Networking Audit"
+            ],
+            "automatic_deployment_triggered": False,
+            "next_gate": "EXPLICIT_PROJECT_OWNER_AUTHORIZATION_REQUIRED"
+        }
+        with open("cloud_build_verification_summary.json", "w") as f:
+            json.dump(evidence, f, indent=2)
+        print("Generated cloud_build_verification_summary.json")
+
+# Note: No 'images' push or deployment trigger configured.
+# Image publishing and staging deployment strictly require human owner authorization.

@@ -1,0 +1,18 @@
+{
+  "timestamp_utc": "2026-11-24T10:04:07.620143+00:00",
+  "offline_tests": "PASS_VERIFIED",
+  "network_connectivity": {
+    "status": "PASS",
+    "host": "generativelanguage.googleapis.com",
+    "port": 443,
+    "tls_version": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "latency_ms": 211.53
+  },
+  "auth_credential_available": false,
+  "live_api_status": "BLOCKED_KEY_UNAVAILABLE",
+  "request_sent": false,
+  "cost_incurred_usd": 0.0,
+  "response_metadata": null,
+  "error": "GEMINI_API_KEY not present in environment. Safe cost-controlled termination without paid API calls."
+}

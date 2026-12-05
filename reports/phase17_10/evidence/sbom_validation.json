@@ -1,0 +1,10 @@
+{
+  "timestamp_utc": "2026-11-24T10:08:14.027714+00:00",
+  "trivy_cli_available_on_host": false,
+  "syft_cli_available_on_host": false,
+  "cloudbuild_sbom_step": "Stage C4 (aquasec/trivy:latest image --format spdx-json --output sbom.spdx.json)",
+  "sbom_specification": "SPDX 2.3 JSON",
+  "local_generation_executed": false,
+  "reason": "Container and SBOM generation tooling is provided in Cloud Build container images, not host PATH.",
+  "status": "NOT_VERIFIED_BLOCKED_ON_CI"
+}

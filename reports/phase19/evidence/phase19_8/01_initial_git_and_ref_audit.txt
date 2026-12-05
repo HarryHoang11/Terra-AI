@@ -1,0 +1,205 @@
+﻿=== INITIAL GIT STATE ===
+TOPLEVEL: D:/Terra_ai
+BRANCH: main
+HEAD: ba2e223058bf5be705ae2fc2acc6827aec9d32f5
+EXPECTED_HEAD_MATCH: True
+ANCESTOR_EXIT: 0
+STAGED_COUNT: 0
+--- git status --short --branch ---
+## main...origin/main
+ M .github/workflows/ci.yml
+ D .tmp.driveupload/313139
+ D .tmp.driveupload/313171
+ D .tmp.driveupload/313185
+ D .tmp.driveupload/313203
+ D .tmp.driveupload/313213
+ M terra-trace/.github/workflows/ci.yml
+ M terra-trace/Dockerfile
+ M terra-trace/README.md
+ M terra-trace/apps/staging_app.py
+ M terra-trace/deploy/terraform/staging/main.tf
+ M terra-trace/packages/audit/external_anchoring.py
+ M terra-trace/packages/audit/privacy_logger.py
+ M terra-trace/packages/audit/storage_backend.py
+ M terra-trace/packages/orchestrator/publisher.py
+ M terra-trace/packages/providers/llm.py
+ M terra-trace/packages/schemas/__init__.py
+ M terra-trace/packages/security/http_fetcher.py
+ M terra-trace/packages/security/kms_provider.py
+ M terra-trace/pyproject.toml
+ M terra-trace/reports/phase17_2_5/benchmark_100_results.json
+ M terra-trace/reports/phase17_2_6/benchmark_200_results.json
+ M terra-trace/reports/phase3/release-gate-summary.json
+ M terra-trace/services/exposure/engine.py
+ M terra-trace/services/exposure/unit_converter.py
+ M terra-trace/services/retrieval/evaluator.py
+ M terra-trace/services/retrieval/hybrid_retrieval.py
+ M terra-trace/services/retrieval/repository_contract.py
+ M terra-trace/terra-trace/reports/phase17_2_7/rag_benchmark_100_results.json
+?? .tmp.driveupload/371932
+?? .tmp.driveupload/371934
+?? .tmp.driveupload/371966
+?? .tmp.driveupload/371968
+?? .tmp.driveupload/372082
+?? cloudbuild.yaml
+?? reports/phase17_10/
+?? reports/phase17_11/
+?? reports/phase17_12/
+?? reports/phase17_13/
+?? reports/phase17_14/
+?? reports/phase17_15/
+?? reports/phase17_2_10/
+?? reports/phase17_2_11/
+?? reports/phase17_2_12/
+?? reports/phase17_2_13/
+?? reports/phase17_2_14/
+?? reports/phase17_2_15/
+?? reports/phase17_2_16/
+?? reports/phase17_2_17/
+?? reports/phase17_2_17_1/
+?? reports/phase17_2_18/
+?? reports/phase17_2_9/
+?? reports/phase17_3/
+?? reports/phase17_4/
+?? reports/phase17_5/
+?? reports/phase17_6/
+?? reports/phase17_7/
+?? reports/phase17_8/
+?? reports/phase17_9/
+?? terra-trace/.dockerignore
+?? terra-trace/architecture/
+?? terra-trace/benchmarks/phase17_10/
+?? terra-trace/benchmarks/phase17_11/
+?? terra-trace/benchmarks/phase17_12/
+?? terra-trace/benchmarks/phase17_13/
+?? terra-trace/benchmarks/phase17_14/
+?? terra-trace/benchmarks/phase17_15/
+?? terra-trace/benchmarks/phase17_8/
+?? terra-trace/benchmarks/phase17_9/
+?? terra-trace/cloudbuild.yaml
+?? terra-trace/cyclonedx-sbom.json
+?? terra-trace/db/
+?? terra-trace/docs/phase18_operations_and_runbook.md
+?? terra-trace/packages/config/
+?? terra-trace/packages/db/
+?? terra-trace/packages/observability/
+?? terra-trace/packages/schemas/audit.py
+?? terra-trace/reports/phase17_10/
+?? terra-trace/reports/phase17_11/
+?? terra-trace/reports/phase17_12/
+?? terra-trace/reports/phase17_13/
+?? terra-trace/reports/phase17_14/
+?? terra-trace/reports/phase17_15/
+?? terra-trace/reports/phase17_8/
+?? terra-trace/reports/phase17_9/
+?? terra-trace/reports/phase18/
+?? terra-trace/reports/phase19/
+?? terra-trace/requirements.in
+?? terra-trace/requirements.lock
+?? terra-trace/scratch/
+?? terra-trace/tests/test_database_excellence_phase18.py
+?? terra-trace/tests/test_packaging_and_runtime_boundaries.py
+?? terra-trace/tests/test_phase18_hardening_and_domain.py
+=== KEYSTORE & TEMP FILE METADATA (NO SECRETS PRINTED) ===
+terra-trace\temp_test_keystore.enc | tracked=True | bytes=1645 | mtime=2026-11-18T13:08:05.2454687Z | sha256=E69A91E2490BBBEE0B4D6D4D98512753AB4F4D544097197EF32E82C24C69682F
+terra-trace\temp_test_keystore.salt | tracked=True | bytes=16 | mtime=2026-11-17T15:29:36.7890888Z | sha256=BA0DA4AD4214BB2918B1334F489F9E9B73B6C8E3D2BB57AB1A0EAB0D2B270AEA
+terra-trace\terra-trace\reports\phase17_2_7\rag_benchmark_100_results.json | tracked=True | bytes=1288 | mtime=2026-11-25T12:51:12.6233907Z | sha256=B855C0B2C632639BA90130E25FEE1BD45E4420BD107FFE48B02D228289D89A05
+=== D:\Terra_ai\terra-trace\scratch INVENTORY ===
+d-r--- | dr_p18_test | bytes=DIR | mtime=2026-11-25T12:11:23.1916079Z
+d-r--- | test_venv_p15 | bytes=DIR | mtime=2026-11-24T16:59:07.9777240Z
+d-r--- | venv_phase17_14 | bytes=DIR | mtime=2026-11-24T16:29:53.6826713Z
+d-r--- | __pycache__ | bytes=DIR | mtime=2026-11-25T12:02:25.3054894Z
+-a---- | clean_runner.py | bytes=1712 | mtime=2026-11-24T16:59:52.4937350Z
+-a---- | phase18_0_live_probes.py | bytes=10482 | mtime=2026-11-25T11:38:56.8800498Z
+-a---- | phase18_0_static_audit.py | bytes=10291 | mtime=2026-11-25T11:37:02.9334478Z
+-a---- | phase18_10_collect_evidence.py | bytes=7761 | mtime=2026-11-25T12:01:28.2507607Z
+-a---- | phase18_8_load_and_dr_benchmark.py | bytes=7238 | mtime=2026-11-25T11:58:54.9824854Z
+-a---- | phase18_sbom_license_audit.py | bytes=2956 | mtime=2026-11-25T11:55:32.2975958Z
+-a---- | test_clean_boot.py | bytes=3187 | mtime=2026-11-24T16:59:02.5212848Z
+-a---- | test_requirements.in | bytes=231 | mtime=2026-11-24T16:58:05.8437481Z
+-a---- | test_requirements.lock | bytes=58747 | mtime=2026-11-24T16:58:17.3573210Z
+=== REFERENCE SEARCH (temp_test_keystore, .tmp.driveupload, terra-trace/terra-trace, cloudbuild.yaml, .github/workflows, reports/phase17_) ===
+-- PATTERN: temp_test_keystore --
+  (no code/script/test matches)
+-- PATTERN: tmp\.driveupload --
+  (no code/script/test matches)
+-- PATTERN: terra-trace/terra-trace --
+  (no code/script/test matches)
+-- PATTERN: terra-trace\\terra-trace --
+  (no code/script/test matches)
+-- PATTERN: cloudbuild\.yaml --
+D:\Terra_ai\terra-trace\README.md:78: - [Container & IaC Verification Pipeline](cloudbuild.yaml) and [Staging Terraform](deploy/terraform/staging/main.tf)
+D:\Terra_ai\terra-trace\architecture\architecture_decision_records\ADR-004-psycopg-binary-and-hash-locked-packaging.md:5: - **Decision:** Declare `psycopg[pool,binary]>=3.2.0` plus complete application runtime packages (`cryptography`, `pgvec
+D:\Terra_ai\terra-trace\benchmarks\phase17_10\generate_phase17_10_deliverables.py:228: ?? ../cloudbuild.yaml
+D:\Terra_ai\terra-trace\benchmarks\phase17_10\generate_phase17_10_deliverables.py:233: ?? cloudbuild.yaml
+D:\Terra_ai\terra-trace\benchmarks\phase17_10\generate_phase17_10_deliverables.py:253: **Pipeline File:** `cloudbuild.yaml` (196 lines)
+D:\Terra_ai\terra-trace\benchmarks\phase17_10\generate_phase17_10_deliverables.py:260: The `cloudbuild.yaml` configuration defines a multi-stage, non-destructive verification pipeline intended for execution 
+D:\Terra_ai\terra-trace\benchmarks\phase17_10\generate_phase17_10_deliverables.py:303: - **Artifact Registry Publishing:** NONE. No `images:` block in `cloudbuild.yaml`. Images built during CI are discarded 
+D:\Terra_ai\terra-trace\benchmarks\phase17_10\generate_phase17_10_deliverables.py:422: - **CI Enforcement:** `cloudbuild.yaml` Stage C2 runs `docker run ... id -u` and enforces UID 10001.
+D:\Terra_ai\terra-trace\benchmarks\phase17_10\generate_phase17_10_deliverables.py:509: In `cloudbuild.yaml`, automated vulnerability scanning and SBOM generation are built into Stage C:
+D:\Terra_ai\terra-trace\benchmarks\phase17_10\generate_phase17_10_deliverables.py:726: | 9 | Cloud Build execution | **VERIFIED BY STATIC INSPECTION** | `cloudbuild.yaml` has 5 discrete stages; Google Cloud 
+D:\Terra_ai\terra-trace\benchmarks\phase17_10\generate_phase17_10_deliverables.py:765: - **Justification:** All cloud deployment artifacts (`cloudbuild.yaml`, `Dockerfile`, `main.tf`, `staging_service.yaml`,
+D:\Terra_ai\terra-trace\benchmarks\phase17_10\generate_phase17_10_deliverables.py:795: - *Description:* While `cloudbuild.yaml` has been statically validated, it has not yet run inside Google Cloud Build.
+D:\Terra_ai\terra-trace\benchmarks\phase17_10\generate_phase17_10_deliverables.py:875: 4. **Cloud Build Architecture:** Validated `cloudbuild.yaml` (5 stages, genuine exit code 1 failure propagation, non-des
+D:\Terra_ai\terra-trace\benchmarks\phase17_11\generate_phase17_11_deliverables.py:96: "pipeline_file": "cloudbuild.yaml",
+D:\Terra_ai\terra-trace\benchmarks\phase17_11\generate_phase17_11_deliverables.py:240: 6. **Cloud Build CI/CD:** Audited `cloudbuild.yaml` (5 stages, 11 discrete steps, fail-closed exit code 1 gates, zero au
+D:\Terra_ai\terra-trace\benchmarks\phase17_11\generate_phase17_11_deliverables.py:312: ?? ../cloudbuild.yaml
+D:\Terra_ai\terra-trace\benchmarks\phase17_11\generate_phase17_11_deliverables.py:317: ?? cloudbuild.yaml
+D:\Terra_ai\terra-trace\benchmarks\phase17_11\generate_phase17_11_deliverables.py:367: - **CI Enforcement:** `cloudbuild.yaml` Stage C2 runs `docker run --rm ${{_CONTAINER_IMAGE}}:${{SHORT_SHA}} id -u` and e
+D:\Terra_ai\terra-trace\benchmarks\phase17_11\generate_phase17_11_deliverables.py:397: In `cloudbuild.yaml`, Stages C3 and C4 specify automated scanning:
+D:\Terra_ai\terra-trace\benchmarks\phase17_11\generate_phase17_11_deliverables.py:493: **Pipeline File:** `cloudbuild.yaml` (196 lines)
+D:\Terra_ai\terra-trace\benchmarks\phase17_11\generate_phase17_11_deliverables.py:749: | 9 | Cloud Build CI/CD | **VERIFIED BY STATIC INSPECTION** | `cloudbuild.yaml` audited (5 stages, 11 steps, fail-closed
+D:\Terra_ai\terra-trace\benchmarks\phase17_11\generate_phase17_11_deliverables.py:779: - *Description:* `cloudbuild.yaml` has not run inside an active Google Cloud Build worker.
+D:\Terra_ai\terra-trace\benchmarks\phase17_11\generate_phase17_11_deliverables.py:851: - **Justification:** CI/CD pipeline (`cloudbuild.yaml`), container specification (`Dockerfile`), IaC (`deploy/terraform/
+D:\Terra_ai\terra-trace\benchmarks\phase17_12\generate_phase17_12_deliverables.py:156: "pipeline_file": "cloudbuild.yaml",
+D:\Terra_ai\terra-trace\benchmarks\phase17_12\generate_phase17_12_deliverables.py:373: In the official CI/CD pipeline (`cloudbuild.yaml`), every missing tool is natively supplied via official container image
+-- PATTERN: \.github/workflows --
+D:\Terra_ai\terra-trace\docs\phase18_operations_and_runbook.md:72: - **GitHub Actions (`.github/workflows/ci.yml`):** Compiles source, verifies `requirements.lock` via `pip_audit`, lints 
+D:\Terra_ai\terra-trace\docs\ai\phase4-audit-report.md:193: - The GitHub Actions workflow in `.github/workflows/ci.yml` is prepared to execute all 7 stages on pull requests.
+D:\Terra_ai\terra-trace\reports\phase3\phase3-final-report.md:75: | **CI Automation** | [`.github/workflows/ci.yml`](file:///D:/Terra_ai/.github/workflows/ci.yml) | Multi-OS GitHub Actio
+D:\Terra_ai\terra-trace\reports\phase3\release-gate-report.md:130: A multi-OS GitHub Actions workflow has been deployed to `.github/workflows/ci.yml`:
+-- PATTERN: phase19_8 --
+  (no code/script/test matches)
+-- PATTERN: test_venv_p15 --
+D:\Terra_ai\terra-trace\benchmarks\phase17_15\generate_phase17_15_deliverables.py:61: - Created a fresh isolated virtual environment (`scratch/test_venv_p15`).
+D:\Terra_ai\terra-trace\benchmarks\phase17_15\generate_phase17_15_deliverables.py:208: - Environment: Isolated clean venv (`scratch/test_venv_p15`)
+D:\Terra_ai\terra-trace\benchmarks\phase17_15\generate_phase17_15_deliverables.py:246: In `scratch/test_venv_p15` containing ONLY `requirements.lock` packages:
+D:\Terra_ai\terra-trace\benchmarks\phase17_15\generate_phase17_15_deliverables.py:413: "test_venv": "scratch/test_venv_p15",
+D:\Terra_ai\terra-trace\reports\phase17_15\00_master_report.md:28: - Created a fresh isolated virtual environment (`scratch/test_venv_p15`).
+D:\Terra_ai\terra-trace\reports\phase17_15\04_hash_locked_installation.md:10: - Environment: Isolated clean venv (`scratch/test_venv_p15`)
+D:\Terra_ai\terra-trace\reports\phase17_15\06_clean_environment_import.md:10: In `scratch/test_venv_p15` containing ONLY `requirements.lock` packages:
+D:\Terra_ai\terra-trace\scratch\phase18_sbom_license_audit.py:8: VENV_SITE = Path(r"D:\Terra_ai\terra-trace\scratch\test_venv_p15\Lib\site-packages")
+D:\Terra_ai\terra-trace\scratch\test_clean_boot.py:6: test_venv = r"D:\Terra_ai\terra-trace\scratch\test_venv_p15"
+-- PATTERN: venv_phase17_14 --
+D:\Terra_ai\terra-trace\benchmarks\phase17_14\generate_phase17_14_deliverables.py:295: A clean virtual environment was instantiated at `scratch/venv_phase17_14`.
+D:\Terra_ai\terra-trace\benchmarks\phase17_14\validate_workstream_b.py:9: scratch_venv = r"D:\Terra_ai\terra-trace\scratch\venv_phase17_14"
+D:\Terra_ai\terra-trace\reports\phase17_14\08_reproducibility_evidence.md:10: A clean virtual environment was instantiated at `scratch/venv_phase17_14`.
+=== CHECK ROOT vs SUBDIR DUPLICATE REPORT DIRS ===
+phase17_10 | root_files=22 | root_tracked=0 | sub_exists=True | sub_files=22
+phase17_11 | root_files=28 | root_tracked=0 | sub_exists=True | sub_files=28
+phase17_12 | root_files=25 | root_tracked=0 | sub_exists=True | sub_files=25
+phase17_13 | root_files=26 | root_tracked=0 | sub_exists=True | sub_files=26
+phase17_14 | root_files=21 | root_tracked=0 | sub_exists=True | sub_files=21
+phase17_15 | root_files=18 | root_tracked=0 | sub_exists=True | sub_files=18
+phase17_2_10 | root_files=14 | root_tracked=0 | sub_exists=True | sub_files=14
+phase17_2_11 | root_files=15 | root_tracked=0 | sub_exists=True | sub_files=15
+phase17_2_12 | root_files=15 | root_tracked=0 | sub_exists=True | sub_files=15
+phase17_2_13 | root_files=15 | root_tracked=0 | sub_exists=True | sub_files=15
+phase17_2_14 | root_files=16 | root_tracked=0 | sub_exists=True | sub_files=16
+phase17_2_15 | root_files=18 | root_tracked=0 | sub_exists=True | sub_files=18
+phase17_2_16 | root_files=17 | root_tracked=0 | sub_exists=True | sub_files=17
+phase17_2_17 | root_files=28 | root_tracked=0 | sub_exists=True | sub_files=28
+phase17_2_17_1 | root_files=13 | root_tracked=0 | sub_exists=True | sub_files=13
+phase17_2_18 | root_files=14 | root_tracked=0 | sub_exists=True | sub_files=14
+phase17_2_7 | root_files=1 | root_tracked=1 | sub_exists=True | sub_files=15
+phase17_2_8 | root_files=18 | root_tracked=18 | sub_exists=True | sub_files=18
+phase17_2_9 | root_files=26 | root_tracked=0 | sub_exists=True | sub_files=26
+phase17_3 | root_files=17 | root_tracked=0 | sub_exists=True | sub_files=17
+phase17_4 | root_files=20 | root_tracked=0 | sub_exists=True | sub_files=20
+phase17_5 | root_files=22 | root_tracked=0 | sub_exists=True | sub_files=22
+phase17_6 | root_files=22 | root_tracked=0 | sub_exists=True | sub_files=23
+phase17_7 | root_files=22 | root_tracked=0 | sub_exists=True | sub_files=22
+phase17_8 | root_files=20 | root_tracked=0 | sub_exists=True | sub_files=20
+phase17_9 | root_files=21 | root_tracked=0 | sub_exists=True | sub_files=21
+=== CHECK PYYAML AVAILABILITY ===
+yaml module: True

@@ -12,4 +12,19 @@ htmlcov/
 backups/
 *.dump
 
+# Local virtual environments & local dev keystore/salt artifacts
+/.venv/
+venv/
+*_venv*/
+venv_*/
+temp_test_keystore.*
+*.enc
+*.salt
 
+# Cloud Drive sync staging artifacts
+/.tmp.driveupload/
+/.tmp.drivedownload/
+
+# Local scratch scripts/venvs
+/scratch/
+scratch/

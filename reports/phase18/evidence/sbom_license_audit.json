@@ -1,0 +1,163 @@
+{
+  "total_components": 26,
+  "verified_licenses": 26,
+  "unknown_licenses": 0,
+  "components": [
+    {
+      "name": "annotated-types",
+      "sbom_version": "0.8.0",
+      "license": "MIT",
+      "metadata_source": "dist_metadata:License-Expression"
+    },
+    {
+      "name": "anyio",
+      "sbom_version": "4.16.0",
+      "license": "MIT",
+      "metadata_source": "dist_metadata:License-Expression"
+    },
+    {
+      "name": "certifi",
+      "sbom_version": "2026.11.20",
+      "license": "MPL-2.0",
+      "metadata_source": "dist_metadata:License"
+    },
+    {
+      "name": "cffi",
+      "sbom_version": "2.1.1",
+      "license": "MIT-0",
+      "metadata_source": "dist_metadata:License-Expression"
+    },
+    {
+      "name": "charset-normalizer",
+      "sbom_version": "3.5.3",
+      "license": "MIT",
+      "metadata_source": "dist_metadata:License"
+    },
+    {
+      "name": "click",
+      "sbom_version": "8.5.1",
+      "license": "BSD-3-Clause",
+      "metadata_source": "dist_metadata:License-Expression"
+    },
+    {
+      "name": "cryptography",
+      "sbom_version": "50.0.2",
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "metadata_source": "dist_metadata:License-Expression"
+    },
+    {
+      "name": "h11",
+      "sbom_version": "0.16.0",
+      "license": "MIT",
+      "metadata_source": "dist_metadata:License"
+    },
+    {
+      "name": "httpcore",
+      "sbom_version": "1.0.9",
+      "license": "BSD-3-Clause",
+      "metadata_source": "dist_metadata:License-Expression"
+    },
+    {
+      "name": "httpx",
+      "sbom_version": "0.28.1",
+      "license": "BSD-3-Clause",
+      "metadata_source": "dist_metadata:License"
+    },
+    {
+      "name": "idna",
+      "sbom_version": "3.20",
+      "license": "BSD-3-Clause",
+      "metadata_source": "dist_metadata:License-Expression"
+    },
+    {
+      "name": "pgvector",
+      "sbom_version": "0.5.1",
+      "license": "MIT",
+      "metadata_source": "dist_metadata:License-Expression"
+    },
+    {
+      "name": "pillow",
+      "sbom_version": "13.0.0",
+      "license": "MIT-CMU",
+      "metadata_source": "dist_metadata:License-Expression"
+    },
+    {
+      "name": "psycopg",
+      "sbom_version": "3.3.9",
+      "license": "LGPL-3.0-only",
+      "metadata_source": "dist_metadata:License-Expression"
+    },
+    {
+      "name": "psycopg-binary",
+      "sbom_version": "3.3.9",
+      "license": "LGPL-3.0-only",
+      "metadata_source": "dist_metadata:License-Expression"
+    },
+    {
+      "name": "psycopg-pool",
+      "sbom_version": "3.3.3",
+      "license": "LGPL-3.0-only",
+      "metadata_source": "dist_metadata:License-Expression"
+    },
+    {
+      "name": "pycparser",
+      "sbom_version": "3.12",
+      "license": "BSD-3-Clause",
+      "metadata_source": "dist_metadata:License-Expression"
+    },
+    {
+      "name": "pydantic",
+      "sbom_version": "2.14.4",
+      "license": "MIT",
+      "metadata_source": "dist_metadata:License-Expression"
+    },
+    {
+      "name": "pydantic_core",
+      "sbom_version": "2.50.5",
+      "license": "MIT",
+      "metadata_source": "dist_metadata:License-Expression"
+    },
+    {
+      "name": "requests",
+      "sbom_version": "2.34.2",
+      "license": "Apache-2.0",
+      "metadata_source": "dist_metadata:License"
+    },
+    {
+      "name": "starlette",
+      "sbom_version": "1.10.0",
+      "license": "BSD-3-Clause",
+      "metadata_source": "dist_metadata:License-Expression"
+    },
+    {
+      "name": "typing-inspection",
+      "sbom_version": "0.4.5",
+      "license": "MIT",
+      "metadata_source": "dist_metadata:License-Expression"
+    },
+    {
+      "name": "typing_extensions",
+      "sbom_version": "4.16.0",
+      "license": "PSF-2.0",
+      "metadata_source": "dist_metadata:License-Expression"
+    },
+    {
+      "name": "tzdata",
+      "sbom_version": "2026.6",
+      "license": "Apache-2.0",
+      "metadata_source": "dist_metadata:License"
+    },
+    {
+      "name": "urllib3",
+      "sbom_version": "2.8.0",
+      "license": "MIT",
+      "metadata_source": "dist_metadata:License-Expression"
+    },
+    {
+      "name": "uvicorn",
+      "sbom_version": "0.54.0",
+      "license": "BSD-3-Clause",
+      "metadata_source": "dist_metadata:License-Expression"
+    }
+  ]
+}

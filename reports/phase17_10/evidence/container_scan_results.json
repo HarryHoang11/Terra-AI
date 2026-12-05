@@ -1,0 +1,13 @@
+{
+  "timestamp_utc": "2026-11-24T10:08:14.027714+00:00",
+  "dockerfile_path": "Dockerfile",
+  "base_image": "python:3.14-slim",
+  "multi_stage_build": true,
+  "non_root_user": "appuser:appgroup (UID:GID 10001:10001)",
+  "build_tools_discarded_in_builder": true,
+  "healthcheck_configured": true,
+  "local_docker_daemon_available": false,
+  "cloudbuild_verification_stage": "Stage C (c1 build, c2 non-root check, c3 trivy scan)",
+  "verification_method": "Static Dockerfile inspection",
+  "status": "VERIFIED_BY_STATIC_INSPECTION"
+}

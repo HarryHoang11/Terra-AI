@@ -1,0 +1,72 @@
+{
+  "timestamp_utc": "2026-11-24T07:12:36.520630+00:00",
+  "matrix": [
+    {
+      "claim": "Cloud Build CI/CD Pipeline",
+      "phase17_8_claim": "Ready & Delivered",
+      "phase17_9_status": "VERIFIED BY STATIC INSPECTION",
+      "execution_evidence": "cloudbuild.yaml authored with 5 discrete stages; execution on Google Cloud Build has NOT occurred (zero paid jobs triggered)."
+    },
+    {
+      "claim": "Terraform Staging IaC",
+      "phase17_8_claim": "Validated",
+      "phase17_9_status": "VERIFIED BY STATIC INSPECTION",
+      "execution_evidence": "HCL syntax and security parameters verified; local Terraform CLI not installed; cloud-backed plan has NOT been run."
+    },
+    {
+      "claim": "Container Build & Non-Root UID 10001",
+      "phase17_8_claim": "Hardened",
+      "phase17_9_status": "VERIFIED BY STATIC INSPECTION",
+      "execution_evidence": "Multi-stage Dockerfile specifies UID/GID 10001:10001; local Docker daemon not installed; image not built locally."
+    },
+    {
+      "claim": "Trivy Vulnerability Scan",
+      "phase17_8_claim": "Gated",
+      "phase17_9_status": "NOT VERIFIED",
+      "execution_evidence": "Trivy binary not installed on host; stage is defined in cloudbuild.yaml awaiting Cloud Build execution."
+    },
+    {
+      "claim": "SBOM Generation",
+      "phase17_8_claim": "Supported",
+      "phase17_9_status": "NOT VERIFIED",
+      "execution_evidence": "Syft/Trivy SPDX generation wired into cloudbuild.yaml; not executed on local workstation."
+    },
+    {
+      "claim": "Gemini Live API Integration",
+      "phase17_8_claim": "Fault-tolerant",
+      "phase17_9_status": "BLOCKED",
+      "execution_evidence": "DNS/TLSv1.3 verified; live API request blocked due to intentional local omission of GEMINI_API_KEY. Offline fallback verified."
+    },
+    {
+      "claim": "Secret Manager & IAM Integration",
+      "phase17_8_claim": "Least Privilege",
+      "phase17_9_status": "VERIFIED BY STATIC INSPECTION",
+      "execution_evidence": "Declared in main.tf (secret pointers and IAM roles); not deployed to active Google Cloud project."
+    },
+    {
+      "claim": "Database Connection Budget",
+      "phase17_8_claim": "Bounded at 200/225",
+      "phase17_9_status": "VERIFIED BY EXECUTION",
+      "execution_evidence": "YAML and Terraform aligned at DB_POOL_MAX=5; pool allocation code verified; peak utilization is 45% of 500 limit."
+    },
+    {
+      "claim": "FinOps Cost Estimate ($74.50-$95/mo)",
+      "phase17_8_claim": "Bounded",
+      "phase17_9_status": "PARTIALLY VERIFIED",
+      "execution_evidence": "Expected case is $85-$105/mo; peak usage under sustained load can reach $180-$240/mo. Budget alert ($100) is NOT a hard cap."
+    },
+    {
+      "claim": "Regression Test Suite",
+      "phase17_8_claim": "1,106 Passed",
+      "phase17_9_status": "VERIFIED BY EXECUTION",
+      "execution_evidence": "Reproduced cleanly: 1,106 passed, 1 warning in 146.54s across 59 modules."
+    },
+    {
+      "claim": "Git Baseline Ancestry",
+      "phase17_8_claim": "Unbroken",
+      "phase17_9_status": "VERIFIED BY EXECUTION",
+      "execution_evidence": "git merge-base confirms 363e99b2 ancestry."
+    }
+  ],
+  "verdict": "CATEGORY B \u2014 CONDITIONALLY READY"
+}

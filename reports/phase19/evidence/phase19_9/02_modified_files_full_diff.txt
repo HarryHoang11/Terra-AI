@@ -1,0 +1,1834 @@
+﻿=== FULL DIFF FOR CODE / CI / IAC / DOCS / DOCKER / GITIGNORE ===
+================================================================================
+FILE: .github/workflows/ci.yml
+================================================================================
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 5d7e4b0..3b0e6d3 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -2,37 +2,89 @@ name: Terra AI CI / Release Gate
+ 
+ on:
+   push:
+-    branches: [ master, main ]
++    branches: [ main, master ]
+   pull_request:
+-    branches: [ master, main ]
++    branches: [ main, master ]
++  workflow_dispatch:
++
++permissions:
++  contents: read
++
++concurrency:
++  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
++  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+ 
+ jobs:
+-  release-gate:
+-    name: Release Gate & Adversarial Tests
+-    runs-on: ${{ matrix.os }}
+-    strategy:
+-      fail-fast: false
+-      matrix:
+-        os: [ ubuntu-latest, windows-latest ]
+-        python-version: [ "3.11", "3.12" ]
++  linux-release-gate:
++    name: Full Release Gate, DB Integration & Supply Chain (Ubuntu / Py 3.14)
++    runs-on: ubuntu-latest
++    timeout-minutes: 20
++
++    services:
++      postgres:
++        image: pgvector/pgvector:pg18
++        env:
++          POSTGRES_USER: postgres
++          POSTGRES_PASSWORD: ci_ephemeral_postgres_pw
++          POSTGRES_DB: terra_ai_test
++        ports:
++          - 5432:5432
++        options: >-
++          --health-cmd="pg_isready -U postgres -d terra_ai_test"
++          --health-interval=10s
++          --health-timeout=5s
++          --health-retries=5
++
++    env:
++      TERRA_ENV: test
++      ENVIRONMENT: test
++      TERRA_TEST_DB_URL: postgresql://postgres:ci_ephemeral_postgres_pw@127.0.0.1:5432/terra_ai_test
+ 
+     steps:
+       - name: Checkout Source
+         uses: actions/checkout@v4
+ 
+-      - name: Set up Python ${{ matrix.python-version }}
++      - name: Set up Python 3.14
+         uses: actions/setup-python@v5
+         with:
+-          python-version: ${{ matrix.python-version }}
++          python-version: "3.14"
+           cache: 'pip'
+-          cache-dependency-path: 'terra-trace/pyproject.toml'
++          cache-dependency-path: 'terra-trace/requirements.lock'
+ 
+-      - name: Install Dependencies
++      - name: Install PostgreSQL 18 Client Tools (pg_dump / pg_restore)
++        run: |
++          sudo apt-get update
++          sudo apt-get install -y --no-install-recommends curl ca-certificates gnupg postgresql-common
++          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
++          sudo apt-get install -y --no-install-recommends postgresql-client-18
++
++      - name: Install Hash-Locked Runtime & Dev Verification Dependencies
+         run: |
+           python -m pip install --upgrade pip
+-          pip install pydantic pytest pytest-asyncio
++          pip install --no-cache-dir --require-hashes -r terra-trace/requirements.lock
++          pip install --no-cache-dir "pytest>=8.0.0" "pytest-cov>=5.0.0" "ruff>=0.6.0" "mypy>=1.11.0" "bandit>=1.7.9" "pip-audit>=2.7.0"
++
++      - name: Bytecode Compile, Dependency & Supply-Chain Audit
++        working-directory: ./terra-trace
++        run: |
++          python -m compileall -q apps packages services scripts tests
++          python -m pip check
++          python -m pip_audit -r requirements.lock
++          ruff check apps packages services
++
++      - name: Advisory Type & SAST Diagnostics (Non-Blocking Initial Baseline)
++        working-directory: ./terra-trace
++        continue-on-error: true
++        run: |
++          mypy --config-file pyproject.toml apps packages services
++          bandit -c pyproject.toml -r apps packages services -ll
++
++      - name: Apply Versioned PostgreSQL Migrations
++        working-directory: ./terra-trace
++        run: |
++          python -c "import os; from packages.db.migrator import SchemaMigrator; m = SchemaMigrator(os.environ['TERRA_TEST_DB_URL']); res = m.migrate(); print('Applied migrations:', [r.filename for r in res]); ok, msg = m.verify_checksums(); print(msg); assert ok"
+ 
+-      - name: Run Pytest Test Suite
++      - name: Run Full Pytest Suite
+         working-directory: ./terra-trace
+         run: |
+           python -m pytest -v
+@@ -46,6 +98,41 @@ jobs:
+         if: always()
+         uses: actions/upload-artifact@v4
+         with:
+-          name: release-gate-summary-${{ matrix.os }}-py${{ matrix.python-version }}
++          name: release-gate-summary-linux-py3.14
+           path: terra-trace/reports/phase3/release-gate-summary.json
++          retention-days: 30
+ 
++  windows-unit-smoke:
++    name: Windows Wheel & Offline Security Verification (Py 3.14)
++    runs-on: windows-latest
++    timeout-minutes: 15
++
++    env:
++      TERRA_ENV: test
++      ENVIRONMENT: test
++
++    steps:
++      - name: Checkout Source
++        uses: actions/checkout@v4
++
++      - name: Set up Python 3.14
++        uses: actions/setup-python@v5
++        with:
++          python-version: "3.14"
++          cache: 'pip'
++          cache-dependency-path: 'terra-trace/requirements.lock'
++
++      - name: Install Hash-Locked Dependencies on Windows
++        run: |
++          python -m pip install --upgrade pip
++          pip install --no-cache-dir --require-hashes -r terra-trace/requirements.lock
++          pip install --no-cache-dir "pytest>=8.0.0" "ruff>=0.6.0" "pip-audit>=2.7.0"
++
++      - name: Compile Check, Lock Verify & Core Offline Tests
++        working-directory: ./terra-trace
++        run: |
++          python -m compileall -q apps packages services scripts tests
++          python -m pip check
++          python -m pip_audit -r requirements.lock
++          ruff check apps packages services
++          python -m pytest tests/agents/ tests/security/ tests/prompts/ tests/test_phase12e_exposure_assessment.py tests/test_llm_provider_adapter.py tests/test_ssrf_advanced.py tests/test_policy_gate.py tests/test_prompt_injection.py tests/test_prompt_registry.py tests/test_schema_contracts.py tests/test_packaging_and_runtime_boundaries.py tests/test_phase18_hardening_and_domain.py -v
+================================================================================
+FILE: .gitignore
+================================================================================
+diff --git a/.gitignore b/.gitignore
+index 13f4683..f39a7c4 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -12,4 +12,24 @@ htmlcov/
+ backups/
+ *.dump
+ 
++# Local virtual environments & local dev keystore/salt artifacts
++/.venv/
++venv/
++*_venv*/
++venv_*/
++terra-trace/temp_test_keystore.*
++*.enc
++*.salt
+ 
++# Cloud Drive sync staging artifacts
++/.tmp.driveupload/
++/.tmp.drivedownload/
++
++# Local scratch scripts/venvs and recursive test artifact output path
++terra-trace/scratch/
++terra-trace/terra-trace/
++
++# Duplicate root-level Phase 17 report mirrors (canonical reports live in terra-trace/reports/)
++/reports/phase17_*
++!/reports/phase17_2_7/
++!/reports/phase17_2_8/
+================================================================================
+FILE: terra-trace/Dockerfile
+================================================================================
+diff --git a/terra-trace/Dockerfile b/terra-trace/Dockerfile
+index 86532b9..b8c7ce6 100644
+--- a/terra-trace/Dockerfile
++++ b/terra-trace/Dockerfile
+@@ -14,14 +14,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
+     curl \
+     && rm -rf /var/lib/apt/lists/*
+ 
+-COPY pyproject.toml .
+-RUN pip install --no-cache-dir --prefix=/install \
+-    pydantic>=2.0.0 \
+-    "psycopg[pool]>=3.2.0" \
+-    starlette>=0.37.0 \
+-    uvicorn>=0.30.0 \
+-    httpx>=0.27.0 \
+-    anyio>=4.0.0
++COPY requirements.lock .
++RUN pip install --no-cache-dir --require-hashes --prefix=/install -r requirements.lock
+ 
+ # ------------------------------------------------------------------------------
+ # Final Runtime Image (Minimal, Non-Root)
+================================================================================
+FILE: terra-trace/README.md
+================================================================================
+diff --git a/terra-trace/README.md b/terra-trace/README.md
+index 70c2336..7f7d859 100644
+--- a/terra-trace/README.md
++++ b/terra-trace/README.md
+@@ -1,59 +1,78 @@
+-# Terra AI (terra-trace)
+-
+-Multi-tiered AI Orchestration, Grounded Ingestion, and Verification System for Product Safety, Recalls, Material Recognition, and Environmental Monitoring.
+-
+-## Architectural Governance Checklist
+-
+-- [x] **Bốn file prompt có version và được quản lý trong repository** (`packages/prompts/registry.py`)
+-- [x] **Pydantic schemas khớp với hợp đồng JSON đầu vào/đầu ra** (`packages/schemas/`)
+-- [x] **Có test chống prompt injection cho mọi tầng nhận dữ liệu không đáng tin cậy** (`tests/test_prompt_injection.py`)
+-- [x] **Có test lot/barcode mismatch, nguồn stale và citation giả** (`tests/test_audit_integrity.py`)
+-- [x] **Policy gate chạy độc lập với quyết định của LLM** (`services/verifier/policy_gate.py`)
+-- [x] **Có benchmark baseline và điều kiện rollback** (`training/evaluation/benchmark_runner.py`)
+-- [x] **Có log kiểm toán nhưng không lưu PII không cần thiết** (`packages/audit/privacy_logger.py`)
+-
+-## Directory Structure
+-
+-```text
+-terra-trace/
+-├── packages/
+-│   ├── schemas/              # Pydantic V2 JSON Schema contracts
+-│   │   ├── router.py         # RouterDecision, RouterInputEnvelope
+-│   │   ├── extraction.py     # OCRExtractionResult, ExtractionField
+-│   │   ├── answer.py         # GroundedAnswer, GroundedCitation
+-│   │   ├── verification.py   # VerificationResult, IssueCode
+-│   │   └── evidence.py       # EvidenceRecord, GeoPoint
+-│   ├── prompts/              # Versioning & cryptographic registry
+-│   │   └── registry.py       # PromptRegistry, SHA-256 validation
+-│   └── audit/                # Privacy-preserving audit logging
+-│       └── privacy_logger.py # PII sanitization (Phone, Email, CCCD, Cards)
+-├── services/
+-│   ├── ai-orchestrator/prompts/router.v1.txt
+-│   ├── vision/prompts/ocr_extractor.v1.txt
+-│   ├── retrieval/prompts/grounded_synthesizer.v1.txt
+-│   └── verifier/
+-│       ├── prompts/verifier.v1.txt
+-│       └── policy_gate.py    # Deterministic code-level policy gate
+-├── training/
+-│   └── evaluation/
+-│       └── benchmark_runner.py # Pareto baselines & automated rollback
+-├── tests/
+-│   ├── prompts/              # Component-level prompt & schema tests
+-│   ├── test_prompt_registry.py
+-│   ├── test_schema_contracts.py
+-│   ├── test_prompt_injection.py
+-│   ├── test_audit_integrity.py
+-│   ├── test_policy_gate.py
+-│   ├── test_benchmark_baseline.py
+-│   └── test_audit_privacy.py
+-└── docs/
+-    └── ai/prompt-evaluation.md
++# Terra Trace (Terra AI)
++
++Enterprise AI Orchestration, Grounded Evidence Retrieval, Quantitative Exposure Assessment, and Tamper-Evident Audit Platform for Product Safety, Recalls, Material Traceability, and Environmental Monitoring.
++
++> **Compliance Notice:** Supports selected data-integrity controls relevant to US FDA 21 CFR Part 11 and EU GMP Annex 11 (fail-closed policy gate, cryptographic prompt registry, hash-chained audit ledger with external checkpointing, and deterministic tenant isolation). Final regulatory validation remains deployment-environment specific.
++
++## System Architecture
++
++Terra Trace follows a strict acyclic downward dependency hierarchy:
++
++- `apps/` (`apps/staging_app.py`): Starlette ASGI runtime with fail-closed auth middleware, correlation-ID context propagation, body size limits, health/readiness probes, and authenticated operational metrics.
++- `services/`:
++  - `services/retrieval/`: Hybrid semantic + lexical evidence retrieval (`hybrid_retrieval.py`), PostgreSQL/pgvector repository contract (`repository_contract.py`), and retrieval evaluation (`evaluator.py`).
++  - `services/verifier/`: Deterministic code-level policy gate (`policy_gate.py`) enforcing fail-closed publication rules independent of LLM output.
++  - `services/exposure/`: Unit normalization (`unit_converter.py`) and quantitative exposure / hazard quotient risk assessment (`engine.py`) with strict numerical guards.
++  - `services/vision/`: Evidence extraction (`extraction.py`, `ocr_harness.py`).
++- `packages/`:
++  - `packages/config/`: Centralized Pydantic `RuntimeSettings`, environment loading, SQL identifier allowlisting, and credential/error sanitization (`settings.py`).
++  - `packages/db/`: Version-controlled, SHA-256 checksum-verified PostgreSQL schema migrator (`migrator.py`).
++  - `packages/observability/`: Single-line JSON structured logging with secret scrubbing and `MetricsRegistry` (`logging.py`, `metrics.py`).
++  - `packages/audit/`: Privacy-preserving PII redaction, hash-chained ledger, PostgreSQL/JSONL/in-memory backends, and external checkpoint anchoring.
++  - `packages/security/`: Field-level encryption (`crypto_engine.py`), KMS providers (`kms_provider.py`), IAM (`iam.py`), SSRF URL/HTTP guards (`url_validator.py`, `http_fetcher.py`).
++  - `packages/providers/`: Gemini REST adapter (`llm.py`) with circuit breaker and cost accounting; embedding providers (`embedding.py`).
++  - `packages/orchestrator/`: Adaptive reasoning loop (`adaptive_reasoning.py`), safe parser (`safe_parser.py`), publisher (`publisher.py`), and tool registry (`tools.py`).
++  - `packages/schemas/`: Strict Pydantic v2 (`extra="forbid"`) contracts including `audit.py`, `evidence.py`, and `exposure.py`.
++- `db/migrations/`: Ordered PostgreSQL DDL migrations (`001_initial_schema.sql`, `002_hnsw_and_dedupe_indexes.sql`, `003_tenant_rls_policies.sql`).
++- `architecture/`: Formal system diagrams, trust boundaries, failure modes, and Architecture Decision Records (`ADR-001` through `ADR-004`).
++
++## Local Setup & Verification
++
++Prerequisites: Python 3.14, PostgreSQL 18+ with `pgvector` extension.
++
++1. Copy `.env.example` to `.env.local` (gitignored) and configure `TERRA_TEST_DB_URL`:
++
++```bash
++cp .env.example .env.local
+ ```
+ 
+-## Running Tests
++2. Install hash-pinned runtime dependencies from `requirements.lock`:
+ 
+-From `d:\Terra_ai` or `d:\Terra_ai\terra-trace`:
++```bash
++pip install --no-cache-dir --require-hashes -r requirements.lock
++```
++
++3. Apply versioned database migrations cleanly before starting the service or running integration tests:
++
++```python
++from packages.config.settings import get_test_database_url
++from packages.db.migrator import SchemaMigrator
++
++migrator = SchemaMigrator(get_test_database_url())
++migrator.migrate()
++```
++
++4. Run verification checks:
+ 
+ ```bash
+-pytest -v
++python -m compileall -q apps packages services scripts tests
++python -m pytest -v
++python scripts/release_gate.py
+ ```
++
++## HTTP Service Endpoints (`apps/staging_app.py`)
++
++| Method | Path | Auth Required | Purpose |
++| :--- | :--- | :--- | :--- |
++| `GET` | `/health/live` | No (`/health/*`) | Liveness probe (process uptime check) |
++| `GET` | `/health/ready` | No (`/health/*`) | Readiness probe (live DB server version + `pgvector` + pool status) |
++| `GET` | `/health/llm` | No (`/health/*`) | LLM mode (`CLOUD` vs `HERMETIC_OFFLINE_FALLBACK`) & circuit breaker state |
++| `GET` | `/metrics` | Yes (`Authorization: Bearer` / `X-API-Key`) | Thread-safe in-process counters, latency percentiles, and DB pool stats |
++| `POST` | `/api/v1/verify` | Yes (`Authorization: Bearer` / `X-API-Key` + `X-Tenant-ID`) | Executes grounded reasoning & synchronous durable audit persistence |
++
++## Documentation
++
++- [Architecture Overview](architecture/system_overview.md)
++- [Operations & Deployment Runbook](docs/phase18_operations_and_runbook.md)
++- [Prompt Evaluation Guide](docs/ai/prompt-evaluation.md)
++- [Container & IaC Verification Pipeline](../cloudbuild.yaml) and [Staging Terraform](deploy/terraform/staging/main.tf)
+================================================================================
+FILE: terra-trace/apps/staging_app.py
+================================================================================
+diff --git a/terra-trace/apps/staging_app.py b/terra-trace/apps/staging_app.py
+index 4aedff2..7885276 100644
+--- a/terra-trace/apps/staging_app.py
++++ b/terra-trace/apps/staging_app.py
+@@ -1,26 +1,30 @@
+ """
+-Terra Trace - Cloud Staging Application Entrypoint.
++Terra Trace - Cloud Staging & Production ASGI Application Entrypoint.
+ Starlette-based ASGI application designed for Google Cloud Run containerized deployment.
+ Features:
+   - Lifespan management for clean database connection pool startup and shutdown.
+-  - Liveness, Readiness, and LLM subsystem health probes.
+-  - Multi-tenant security middleware (API token verification, tenant extraction, 10MB payload limit).
++  - Liveness, Readiness (real DB version probe), LLM circuit-breaker, and authenticated Metrics probes.
++  - Multi-tenant security middleware (constant-time API token verification, fail-closed prod auth,
++    tenant format & binding validation, 10MB header + streaming payload limit, correlation IDs).
+   - Offloaded async reasoning engine execution with synchronous durable audit logging.
+   - Supports selected data-integrity controls relevant to US FDA 21 CFR Part 11 and EU GMP Annex 11.
+ """
+ 
+ from __future__ import annotations
+ 
++from contextlib import asynccontextmanager
++from datetime import datetime, timezone
++import hmac
++import json
+ import logging
+ import os
++import re
+ import sys
+ import time
+-from contextlib import asynccontextmanager
+-from datetime import datetime, timezone
+-from typing import Any, Dict, List, Optional
++from typing import Any, Dict, Optional, Set
++import uuid
+ 
+ import anyio
+-import psycopg
+ from starlette.applications import Starlette
+ from starlette.middleware import Middleware
+ from starlette.middleware.base import BaseHTTPMiddleware
+@@ -34,13 +38,44 @@ from packages.agents.critic import CriticAgent
+ from packages.agents.query_normalizer import QueryNormalizer
+ from packages.audit.privacy_logger import PrivacyAuditLogger
+ from packages.audit.storage_backend import PostgresAuditBackend
++from packages.config.settings import (
++    RuntimeSettings,
++    get_settings,
++    sanitize_error_message,
++)
++from packages.observability import (
++    clear_correlation_id,
++    configure_structured_logging,
++    get_correlation_id,
++    metrics_registry,
++    set_correlation_id,
++)
+ from packages.orchestrator.adaptive_reasoning import AdaptiveReasoningEngine
+ from services.retrieval.adaptive_selector import AdaptiveRetrievalEngine
+-from services.retrieval.repository_contract import PostgresEvidenceRepository, get_test_database_url
++from services.retrieval.repository_contract import PostgresEvidenceRepository
+ from services.verifier.policy_gate import PolicyGateEngine
+ 
+ logger = logging.getLogger("terra_trace_staging")
+-logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
++_runtime_settings = get_settings()
++if _runtime_settings.structured_logs:
++    configure_structured_logging(
++        level=_runtime_settings.log_level,
++        service="terra-trace-staging",
++        environment=_runtime_settings.environment,
++    )
++else:
++    logging.basicConfig(
++        level=getattr(logging, _runtime_settings.log_level, logging.INFO),
++        format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
++    )
++
++TENANT_ID_PATTERN = re.compile(r"^[a-zA-Z0-9_-]{1,64}$")
++
++_DEV_FALLBACK_KEYS: Set[str] = {
++    "staging-token-phase17-2-14",
++    "test-auth-token-tenant-alpha",
++    "staging-secret-key-phase17-3",
++}
+ 
+ # Global subsystem singletons managed by application lifespan
+ app_state: Dict[str, Any] = {}
+@@ -49,16 +84,22 @@ app_state: Dict[str, Any] = {}
+ @asynccontextmanager
+ async def lifespan(app: Starlette):
+     """Lifecycle manager handling pre-warming and graceful teardown of connection pools."""
+-    db_url = os.getenv("DATABASE_URL") or os.getenv("TERRA_TEST_DB_URL") or get_test_database_url()
++    settings: RuntimeSettings = get_settings()
++    db_url = settings.database_url
++    app_state["settings"] = settings
++    app_state["db_url"] = db_url
++
+     if not db_url:
+-        logger.warning("No database URL configured. Staging app will operate in degraded health.")
++        logger.warning("No database URL configured. Staging app running in degraded mode (/health/ready=503).")
++        yield
++        app_state.clear()
++        return
+ 
+     logger.info("Initializing Terra Trace staging subsystems and connection pools...")
+-    pool_min = int(os.getenv("DB_POOL_MIN", "2"))
+-    pool_max = int(os.getenv("DB_POOL_MAX", "10"))
+-    pool_timeout = float(os.getenv("DB_POOL_TIMEOUT", "5.0"))
++    pool_min = settings.db_pool_min
++    pool_max = settings.db_pool_max
++    pool_timeout = settings.db_pool_timeout
+ 
+-    # Initialize repositories
+     repo = PostgresEvidenceRepository(
+         db_url=db_url,
+         pool_min_size=pool_min,
+@@ -77,9 +118,8 @@ async def lifespan(app: Starlette):
+         adaptive_retrieval=retrieval,
+     )
+ 
+-    # Initialize audit backend with bounded pooling
+     audit_backend = PostgresAuditBackend(
+-        db_url=db_url,
++        db_url=settings.audit_database_url or db_url,
+         use_pool=True,
+         pool_min_size=pool_min,
+         pool_max_size=pool_max,
+@@ -88,81 +128,174 @@ async def lifespan(app: Starlette):
+     )
+     audit_logger = PrivacyAuditLogger(backend=audit_backend)
+ 
+-    app_state["db_url"] = db_url
++    from packages.providers.llm import CircuitBreaker
++
+     app_state["repo"] = repo
+     app_state["reasoning_engine"] = reasoning_engine
+     app_state["audit_backend"] = audit_backend
+     app_state["audit_logger"] = audit_logger
+-    logger.info("Terra Trace staging ready for incoming traffic.")
++    app_state["llm_circuit_breaker"] = CircuitBreaker(emit_metrics=True)
++    metrics_registry.set_gauge("llm_circuit_breaker_state", "CLOSED")
++    metrics_registry.set_gauge("app_ready", True)
++    logger.info("Terra Trace staging ready for incoming traffic (env=%s).", settings.environment)
+ 
+     yield
+ 
++    metrics_registry.set_gauge("app_ready", False)
+     logger.info("Graceful shutdown: closing database connection pools...")
+     try:
+         audit_backend.close()
+     except Exception as e:
+-        logger.warning("Error closing audit backend pool: %s", e)
++        logger.warning("Error closing audit backend pool: %s", sanitize_error_message(e))
+     try:
+         repo.close()
+     except Exception as e:
+-        logger.warning("Error closing evidence repo pool: %s", e)
++        logger.warning("Error closing evidence repo pool: %s", sanitize_error_message(e))
+     logger.info("Subsystems cleanly stopped.")
+ 
+ 
+-class SecurityMiddleware(BaseHTTPMiddleware):
+-    """Enforces authentication, tenant extraction, and request body size bounds."""
++def _load_tenant_key_bindings() -> Dict[str, str]:
++    raw = os.getenv("TENANT_KEY_BINDINGS", "").strip()
++    if not raw:
++        return {}
++    try:
++        parsed = json.loads(raw)
++        if isinstance(parsed, dict):
++            return {str(k): str(v) for k, v in parsed.items()}
++    except ValueError:
++        logger.warning("Invalid JSON in TENANT_KEY_BINDINGS; ignoring optional bindings.")
++    return {}
++
+ 
+-    def __init__(self, app, valid_keys: Optional[set] = None):
++class SecurityMiddleware(BaseHTTPMiddleware):
++    """Enforces correlation IDs, constant-time API auth, tenant validation, and 10MB payload bounds."""
++
++    def __init__(
++        self,
++        app,
++        valid_keys: Optional[Set[str]] = None,
++        max_request_bytes: Optional[int] = None,
++    ):
+         super().__init__(app)
+-        # Default staging test keys or environment-configured tokens
+-        env_keys = os.getenv("STAGING_API_KEYS", "")
+-        parsed_keys = set(k.strip() for k in env_keys.split(",") if k.strip())
+-        self.valid_keys = valid_keys or parsed_keys or {
+-            "staging-token-phase17-2-14",
+-            "test-auth-token-tenant-alpha",
+-            "staging-secret-key-phase17-3",
+-        }
++        settings = get_settings()
++        self.max_request_bytes = max_request_bytes or settings.max_request_bytes
++        self.key_tenant_bindings = _load_tenant_key_bindings()
++
++        if valid_keys is not None:
++            self.valid_keys = set(valid_keys)
++        elif settings.staging_api_keys:
++            self.valid_keys = set(settings.staging_api_keys)
++        elif settings.is_non_prod_dev or settings.allow_dev_fallback_keys:
++            self.valid_keys = set(_DEV_FALLBACK_KEYS)
++        else:
++            # Production / staging without explicit STAGING_API_KEYS fails closed.
++            logger.critical(
++                "SecurityMiddleware: No STAGING_API_KEYS configured in environment '%s'. Failing closed.",
++                settings.environment,
++            )
++            self.valid_keys = set()
++
++    def _authenticate(self, candidate: str) -> bool:
++        if not candidate or not self.valid_keys:
++            return False
++        matched = False
++        for key in self.valid_keys:
++            if hmac.compare_digest(candidate.encode("utf-8"), key.encode("utf-8")):
++                matched = True
++        return matched
+ 
+     async def dispatch(self, request: Request, call_next):
+-        # 1. Payload size protection (10 MB maximum)
+-        content_length = request.headers.get("content-length")
+-        if content_length:
+-            try:
+-                cl_val = int(content_length)
+-                if cl_val > 10 * 1024 * 1024:
+-                    return JSONResponse(
++        corr_id = (
++            request.headers.get("x-correlation-id")
++            or request.headers.get("x-request-id")
++            or f"cor_{uuid.uuid4().hex[:12]}"
++        ).strip()[:64]
++        token_ctx = set_correlation_id(corr_id)
++        request.state.correlation_id = corr_id
++
++        try:
++            # 1. Payload size protection via Content-Length header
++            content_length = request.headers.get("content-length")
++            if content_length is not None:
++                try:
++                    cl_val = int(content_length)
++                except ValueError:
++                    resp = JSONResponse(
++                        {"error": "Bad Request", "detail": "Invalid Content-Length header."},
++                        status_code=400,
++                    )
++                    resp.headers["X-Correlation-ID"] = corr_id
++                    return resp
++                if cl_val < 0 or cl_val > self.max_request_bytes:
++                    resp = JSONResponse(
++                        {"error": "Payload Too Large", "detail": "Body exceeds 10 MB limit."},
++                        status_code=413,
++                    )
++                    resp.headers["X-Correlation-ID"] = corr_id
++                    return resp
++
++            # 2. Allow health endpoints without auth for container orchestrator probes
++            if request.url.path.startswith("/health"):
++                response = await call_next(request)
++                response.headers["X-Correlation-ID"] = corr_id
++                return response
++
++            # 3. Constant-time API key authentication
++            auth_header = request.headers.get("authorization", "").strip()
++            bearer_token = auth_header[7:].strip() if auth_header.lower().startswith("bearer ") else ""
++            api_key = request.headers.get("x-api-key", bearer_token).strip()
++
++            if not self._authenticate(api_key):
++                metrics_registry.increment("auth_failures_total")
++                resp = JSONResponse(
++                    {"error": "Unauthorized", "detail": "Invalid or missing API key."},
++                    status_code=401,
++                )
++                resp.headers["X-Correlation-ID"] = corr_id
++                return resp
++
++            # 4. Streaming payload bound protection (prevents chunked transfer bypass)
++            if request.method in ("POST", "PUT", "PATCH"):
++                raw_body = await request.body()
++                if len(raw_body) > self.max_request_bytes:
++                    resp = JSONResponse(
+                         {"error": "Payload Too Large", "detail": "Body exceeds 10 MB limit."},
+                         status_code=413,
+                     )
+-            except ValueError:
+-                return JSONResponse(
+-                    {"error": "Bad Request", "detail": "Invalid Content-Length header."},
++                    resp.headers["X-Correlation-ID"] = corr_id
++                    return resp
++
++            # 5. Tenant validation and optional key-to-tenant binding enforcement
++            tenant_id = request.headers.get("x-tenant-id", "tenant_default").strip()
++            if not TENANT_ID_PATTERN.match(tenant_id):
++                resp = JSONResponse(
++                    {"error": "Bad Request", "detail": "Invalid X-Tenant-ID header format."},
+                     status_code=400,
+                 )
++                resp.headers["X-Correlation-ID"] = corr_id
++                return resp
++
++            bound_tenant = self.key_tenant_bindings.get(api_key)
++            if bound_tenant and bound_tenant != tenant_id:
++                metrics_registry.increment("tenant_binding_violations_total")
++                resp = JSONResponse(
++                    {"error": "Forbidden", "detail": "API key is not authorized for the requested tenant."},
++                    status_code=403,
++                )
++                resp.headers["X-Correlation-ID"] = corr_id
++                return resp
+ 
+-        # 2. Allow health endpoints without auth for container orchestrator probes
+-        if request.url.path.startswith("/health"):
+-            return await call_next(request)
+-
+-        # 3. Authentication
+-        auth_header = request.headers.get("authorization", "")
+-        token = auth_header.replace("Bearer ", "").strip()
+-        api_key = request.headers.get("x-api-key", token)
+-
+-        if api_key not in self.valid_keys:
+-            return JSONResponse(
+-                {"error": "Unauthorized", "detail": "Invalid or missing API key."},
+-                status_code=401,
+-            )
+-
+-        tenant_id = request.headers.get("x-tenant-id", "tenant_default").strip()
+-        request.state.tenant_id = tenant_id
+-        return await call_next(request)
++            request.state.tenant_id = tenant_id
++            response = await call_next(request)
++            response.headers["X-Correlation-ID"] = corr_id
++            return response
++        finally:
++            clear_correlation_id(token_ctx)
+ 
+ 
+-# Health and Liveness Probes
++# Health, Readiness, and Metrics Probes
+ async def health_live(request: Request):
+-    """Liveness probe: verifies process responsiveness."""
++    """Liveness probe: verifies process responsiveness without exposing internals."""
+     return JSONResponse({
+         "status": "UP",
+         "service": "terra-trace-staging",
+@@ -171,73 +304,121 @@ async def health_live(request: Request):
+ 
+ 
+ async def health_ready(request: Request):
+-    """Readiness probe: validates database and vector extension availability."""
++    """Readiness probe: validates live database connectivity and pgvector extension."""
+     db_url = app_state.get("db_url")
+     if not db_url:
+-        return JSONResponse({"status": "NOT_READY", "error": "Database URL not configured"}, status_code=503)
++        return JSONResponse({"status": "NOT_READY", "error": "Database URL not configured."}, status_code=503)
+ 
+     try:
+-        audit_backend: PostgresAuditBackend = app_state.get("audit_backend")
++        audit_backend: Optional[PostgresAuditBackend] = app_state.get("audit_backend")
+         if not audit_backend:
+-            return JSONResponse({"status": "NOT_READY", "error": "Audit backend uninitialized"}, status_code=503)
++            return JSONResponse({"status": "NOT_READY", "error": "Audit backend uninitialized."}, status_code=503)
+ 
+         with audit_backend._get_connection(timeout=3.0) as conn:
+             with conn.cursor() as cur:
+-                cur.execute("SELECT 1;")
++                cur.execute("SHOW server_version;")
++                ver_row = cur.fetchone()
++                raw_ver = str(ver_row[0]).split()[0] if ver_row and ver_row[0] else "unknown"
+                 cur.execute("SELECT extversion FROM pg_extension WHERE extname = 'vector';")
+-                row = cur.fetchone()
+-                pgvector_ver = row[0] if row else "missing"
++                ext_row = cur.fetchone()
++                pgvector_ver = ext_row[0] if ext_row else "missing"
+ 
+-        pool_status = audit_backend.get_pool_status() if audit_backend else {}
++        pool_status = audit_backend.get_pool_status()
+         return JSONResponse({
+             "status": "READY",
+-            "database": "postgresql-18.6",
++            "database": f"postgresql-{raw_ver}",
+             "pgvector": pgvector_ver,
+             "pool": pool_status,
+         })
+     except Exception as exc:
+-        logger.error("Health ready probe failed: %s", exc)
+-        return JSONResponse({"status": "NOT_READY", "error": str(exc)}, status_code=503)
++        logger.error("Health ready probe failed: %s", sanitize_error_message(exc))
++        metrics_registry.increment("health_ready_failures_total")
++        settings: Optional[RuntimeSettings] = app_state.get("settings")
++        detail = (
++            f"Database readiness probe failed: {sanitize_error_message(exc)}"
++            if (settings is not None and settings.is_non_prod_dev)
++            else "Database readiness probe failed."
++        )
++        return JSONResponse({"status": "NOT_READY", "error": detail}, status_code=503)
+ 
+ 
+ async def health_llm(request: Request):
+-    """LLM subsystem probe: reports provider routing and circuit-breaker status."""
+-    gemini_key = bool(os.getenv("GEMINI_API_KEY"))
++    """LLM subsystem probe: reports real provider routing and circuit-breaker state."""
++    gemini_key = bool(os.getenv("GEMINI_API_KEY") or os.getenv("TERRA_GEMINI_API_KEY"))
++    cb = app_state.get("llm_circuit_breaker")
++    breaker_state = (
++        cb.state.value.upper()
++        if cb is not None
++        else metrics_registry.snapshot().get("gauges", {}).get("llm_circuit_breaker_state", "CLOSED")
++    )
+     return JSONResponse({
+         "gemini_api_key_configured": gemini_key,
+         "active_mode": "CLOUD" if gemini_key else "HERMETIC_OFFLINE_FALLBACK",
+         "router": "ModelTaskRouter",
+-        "circuit_breaker": "CLOSED",
++        "circuit_breaker": breaker_state,
++    })
++
++
++async def metrics_endpoint(request: Request):
++    """Authenticated operational metrics endpoint."""
++    snap = metrics_registry.snapshot()
++    audit_backend: Optional[PostgresAuditBackend] = app_state.get("audit_backend")
++    repo: Optional[PostgresEvidenceRepository] = app_state.get("repo")
++    return JSONResponse({
++        "service": "terra-trace-staging",
++        "metrics": snap,
++        "audit_pool": audit_backend.get_pool_status() if audit_backend else None,
++        "evidence_pool": repo.get_pool_status() if repo else None,
+     })
+ 
+ 
+ async def verify_endpoint(request: Request):
+     """Core verification endpoint processing lot traceability queries."""
+     t0 = time.perf_counter()
++    metrics_registry.increment("verify_requests_total")
++
+     try:
+         body = await request.json()
+-    except Exception:
++    except (ValueError, TypeError):
++        metrics_registry.increment("verify_bad_requests_total")
+         return JSONResponse({"error": "Invalid JSON body."}, status_code=400)
+ 
++    if not isinstance(body, dict):
++        metrics_registry.increment("verify_bad_requests_total")
++        return JSONResponse({"error": "Request body must be a JSON object."}, status_code=400)
++
+     query = body.get("query")
+     if not query or not isinstance(query, str) or len(query.strip()) == 0:
++        metrics_registry.increment("verify_bad_requests_total")
+         return JSONResponse({"error": "Field 'query' is required and must be non-empty."}, status_code=400)
+ 
+     tenant_id = getattr(request.state, "tenant_id", "tenant_default")
+     user_roles = [tenant_id if tenant_id.startswith("tenant_") else f"tenant_{tenant_id}"]
+ 
+-    engine: AdaptiveReasoningEngine = app_state.get("reasoning_engine")
+-    audit_logger: PrivacyAuditLogger = app_state.get("audit_logger")
++    engine: Optional[AdaptiveReasoningEngine] = app_state.get("reasoning_engine")
++    audit_logger: Optional[PrivacyAuditLogger] = app_state.get("audit_logger")
+ 
+     if not engine or not audit_logger:
+         return JSONResponse({"error": "System uninitialized."}, status_code=503)
+ 
+-    # Offload synchronous execution to threadpool to avoid blocking ASGI loop
+     t_reason_start = time.perf_counter()
+-    res = await anyio.to_thread.run_sync(
+-        lambda: engine.execute(query=query, user_roles=user_roles, tenant_id=tenant_id)
+-    )
++    try:
++        res = await anyio.to_thread.run_sync(
++            lambda: engine.execute(query=query, user_roles=user_roles, tenant_id=tenant_id)
++        )
++    except Exception as exec_err:
++        metrics_registry.increment("verify_execution_errors_total")
++        logger.error("AdaptiveReasoning execution failed: %s", sanitize_error_message(exec_err))
++        return JSONResponse(
++            {
++                "error": "Verification Execution Error",
++                "detail": "An internal error occurred while processing the verification request.",
++                "correlation_id": get_correlation_id(),
++            },
++            status_code=500,
++        )
+     reasoning_ms = (time.perf_counter() - t_reason_start) * 1000.0
++    metrics_registry.observe_latency("verify_reasoning_ms", reasoning_ms)
+ 
+     # Synchronous durable audit write with bounded pool (Fail-closed on audit loss)
+     t_audit_start = time.perf_counter()
+@@ -248,25 +429,34 @@ async def verify_endpoint(request: Request):
+             raw_text=query,
+             metadata={
+                 "tenant_id": tenant_id,
++                "correlation_id": get_correlation_id(),
+                 "published": res.published,
+                 "verdict": str(res.authorization.verdict) if res.authorization else None,
+             },
+         )
+     except Exception as audit_err:
+-        logger.critical("Audit trail persistence failed: %s. Failing closed per 21 CFR Part 11.", audit_err)
++        metrics_registry.increment("audit_persistence_failures_total")
++        logger.critical(
++            "Audit trail persistence failed: %s. Failing closed per 21 CFR Part 11.",
++            sanitize_error_message(audit_err),
++        )
+         return JSONResponse(
+             {
+                 "error": "Audit Persistence Failure",
+                 "detail": "Regulatory audit trail record could not be durably committed.",
++                "correlation_id": get_correlation_id(),
+             },
+             status_code=503,
+         )
+     audit_ms = (time.perf_counter() - t_audit_start) * 1000.0
++    metrics_registry.observe_latency("verify_audit_ms", audit_ms)
+ 
+     total_latency_ms = (time.perf_counter() - t0) * 1000.0
++    metrics_registry.observe_latency("verify_total_ms", total_latency_ms)
+ 
+     return JSONResponse({
+         "execution_id": res.execution_id,
++        "correlation_id": get_correlation_id(),
+         "query": query,
+         "published": res.published,
+         "verdict": res.authorization.verdict.value if res.authorization else "UNKNOWN",
+@@ -286,6 +476,7 @@ routes = [
+     Route("/health/live", health_live, methods=["GET"]),
+     Route("/health/ready", health_ready, methods=["GET"]),
+     Route("/health/llm", health_llm, methods=["GET"]),
++    Route("/metrics", metrics_endpoint, methods=["GET"]),
+     Route("/api/v1/verify", verify_endpoint, methods=["POST"]),
+ ]
+ 
+================================================================================
+FILE: terra-trace/deploy/terraform/staging/main.tf
+================================================================================
+diff --git a/terra-trace/deploy/terraform/staging/main.tf b/terra-trace/deploy/terraform/staging/main.tf
+index f439a2e..f559e78 100644
+--- a/terra-trace/deploy/terraform/staging/main.tf
++++ b/terra-trace/deploy/terraform/staging/main.tf
+@@ -70,14 +70,33 @@ resource "google_secret_manager_secret" "staging_api_tokens" {
+ }
+ 
+ # ------------------------------------------------------------------------------
+-# 3. Cloud SQL PostgreSQL 18.x Instance (Private IP & Immutability Protection)
++# 3. Private VPC Peering & Cloud SQL Instance (Private IP & Immutability Protection)
+ # ------------------------------------------------------------------------------
++data "google_compute_network" "default" {
++  name = "default"
++}
++
++resource "google_compute_global_address" "private_ip_alloc" {
++  name          = "terra-trace-staging-db-ip"
++  purpose       = "VPC_PEERING"
++  address_type  = "INTERNAL"
++  prefix_length = 16
++  network       = data.google_compute_network.default.id
++}
++
++resource "google_service_networking_connection" "private_vpc_connection" {
++  network                 = data.google_compute_network.default.id
++  service                 = "servicenetworking.googleapis.com"
++  reserved_peering_ranges = [google_compute_global_address.private_ip_alloc.name]
++}
++
+ resource "google_sql_database_instance" "staging_db" {
+   name             = "terra-trace-staging-db"
+   database_version = "POSTGRES_15" # Will target POSTGRES_18 once generally available in regional API
+   region           = var.region
+ 
+   deletion_protection = var.deletion_protection
++  depends_on          = [google_service_networking_connection.private_vpc_connection]
+ 
+   settings {
+     tier              = var.db_tier
+@@ -123,6 +142,13 @@ resource "google_cloud_run_v2_service" "api_service" {
+   location = var.region
+   labels   = local.labels
+ 
++  depends_on = [
++    google_project_iam_member.secret_accessor,
++    google_project_iam_member.cloudsql_client,
++    google_project_iam_member.log_writer,
++    google_sql_database.terra_db,
++  ]
++
+   template {
+     service_account = google_service_account.staging_sa.email
+ 
+================================================================================
+FILE: terra-trace/packages/audit/external_anchoring.py
+================================================================================
+diff --git a/terra-trace/packages/audit/external_anchoring.py b/terra-trace/packages/audit/external_anchoring.py
+index 79e500f..63175e3 100644
+--- a/terra-trace/packages/audit/external_anchoring.py
++++ b/terra-trace/packages/audit/external_anchoring.py
+@@ -13,7 +13,7 @@ from datetime import datetime, timezone
+ from typing import List, Dict, Optional, Tuple, Any
+ from pydantic import BaseModel, Field
+ 
+-from packages.audit.privacy_logger import GENESIS_HASH
++from packages.schemas.audit import GENESIS_HASH
+ 
+ 
+ class ExternalCheckpoint(BaseModel):
+================================================================================
+FILE: terra-trace/packages/audit/privacy_logger.py
+================================================================================
+diff --git a/terra-trace/packages/audit/privacy_logger.py b/terra-trace/packages/audit/privacy_logger.py
+index 5377c43..6c2a3e6 100644
+--- a/terra-trace/packages/audit/privacy_logger.py
++++ b/terra-trace/packages/audit/privacy_logger.py
+@@ -12,9 +12,15 @@ import hashlib
+ import hmac
+ from pathlib import Path
+ import re
++import secrets
+ import threading
+ from typing import Any, Dict, List, Optional, Tuple, TYPE_CHECKING
+-from pydantic import BaseModel, Field
++
++from packages.schemas.audit import (
++    GENESIS_HASH,
++    AuditLogEntry,
++    AuditLedgerCheckpoint,
++)
+ 
+ if TYPE_CHECKING:
+     from packages.audit.storage_backend import AuditStorageBackend
+@@ -29,33 +35,6 @@ REGEX_VN_BHYT = re.compile(r"\b[A-Z]{2}[1-9][0-9]{12}\b")  # Vietnam Health Insu
+ REGEX_MRN = re.compile(r"\b(?:MRN|BA|BN)[-:\s]?[0-9]{6,12}\b", re.IGNORECASE)  # Medical Record Number
+ 
+ 
+-GENESIS_HASH = "0" * 64
+-
+-
+-class AuditLogEntry(BaseModel):
+-    """Immutable audit record sanitized of PII and linked in a cryptographic hash-chain."""
+-    audit_id: str = Field(..., description="Unique audit event ID.")
+-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc), description="Audit event timestamp (UTC).")
+-    request_id: str = Field(..., description="Correlation request ID.")
+-    component: str = Field(..., description="Emitting component ('router', 'vision', 'retrieval', 'verifier').")
+-    sanitized_text: str = Field(..., description="Scrubbed text payload with PII redacted.")
+-    redaction_count: int = Field(default=0, description="Total number of PII items sanitized.")
+-    contains_pii: bool = Field(default=False, description="True if any PII pattern was detected and removed.")
+-    prev_hash: str = Field(default=GENESIS_HASH, description="Cryptographic hash of the preceding audit entry.")
+-    payload_sha256: str = Field(..., description="SHA-256 hash chaining prev_hash and sanitized text.")
+-    metadata: Dict[str, Any] = Field(default_factory=dict, description="Safe execution metadata.")
+-
+-
+-class AuditLedgerCheckpoint(BaseModel):
+-    """External cryptographic anchor representing an authenticated snapshot of the ledger."""
+-    checkpoint_id: str = Field(..., description="Unique checkpoint sequence identifier.")
+-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc), description="Checkpoint generation timestamp.")
+-    entry_count: int = Field(..., description="Total number of audit events committed up to this checkpoint.")
+-    tip_hash: str = Field(..., description="Cryptographic SHA-256 hash of the most recent audit entry (tip).")
+-    merkle_root: str = Field(..., description="Cryptographic root / integrity digest over all entry hashes.")
+-    signature: Optional[str] = Field(default=None, description="HMAC-SHA256 signature authenticating the checkpoint anchor.")
+-
+-
+ class PrivacyAuditLogger:
+     """Audit logger with automated PII scrubbers, cryptographic chain verification, and persistent backends."""
+ 
+@@ -226,7 +205,9 @@ class PrivacyAuditLogger:
+                 # Hash chain: H(prev_hash || request_id || component || sanitized_text)
+                 hash_input = f"{prev_hash}:{request_id}:{component}:{sanitized}"
+                 payload_hash = hashlib.sha256(hash_input.encode("utf-8")).hexdigest()
+-                audit_id = hashlib.sha256(f"{request_id}:{component}:{sanitized}".encode("utf-8")).hexdigest()[:16]
++                audit_id = hashlib.sha256(
++                    f"{prev_hash}:{request_id}:{component}:{sanitized}:{secrets.token_hex(4)}".encode("utf-8")
++                ).hexdigest()[:20]
+ 
+                 entry = AuditLogEntry(
+                     audit_id=f"audit-{audit_id}",
+================================================================================
+FILE: terra-trace/packages/audit/storage_backend.py
+================================================================================
+diff --git a/terra-trace/packages/audit/storage_backend.py b/terra-trace/packages/audit/storage_backend.py
+index f4afced..d3fa9e6 100644
+--- a/terra-trace/packages/audit/storage_backend.py
++++ b/terra-trace/packages/audit/storage_backend.py
+@@ -17,10 +17,16 @@ import json
+ import os
+ from pathlib import Path
+ import re
++import secrets
+ import threading
+ from typing import Any, Dict, List, Optional, Tuple
+ 
+-from packages.audit.privacy_logger import (
++from packages.config.settings import (
++    get_test_database_url,
++    sanitize_error_message,
++    validate_sql_identifier,
++)
++from packages.schemas.audit import (
+     AuditLogEntry,
+     GENESIS_HASH,
+ )
+@@ -38,9 +44,7 @@ class AuditChainIntegrityError(Exception):
+ 
+ def sanitize_db_credentials(url_or_msg: Any) -> str:
+     """Mask passwords and credentials in database URLs or exception messages."""
+-    text = str(url_or_msg or "")
+-    # Mask postgresql://user:password@host
+-    return re.sub(r":([^:@\s/]+)@", ":***@", text)
++    return sanitize_error_message(url_or_msg)
+ 
+ 
+ class AuditStorageBackend(ABC):
+@@ -294,8 +298,11 @@ class JsonlAuditBackend(AuditStorageBackend):
+ 
+ def get_audit_ledger_ddl(table_name: str = "audit_log_entries") -> str:
+     """Generate idempotent DDL for the append-only audit ledger with immutability trigger."""
++    validate_sql_identifier(table_name, kind="audit ledger table")
+     fn_name = "prevent_audit_log_modification" if table_name == "audit_log_entries" else f"prevent_{table_name}_modification"
+     trg_name = "trg_prevent_audit_log_modification" if table_name == "audit_log_entries" else f"trg_prevent_{table_name}_modification"
++    validate_sql_identifier(fn_name, kind="trigger function")
++    validate_sql_identifier(trg_name, kind="trigger")
+ 
+     return f"""
+ CREATE TABLE IF NOT EXISTS {table_name} (
+@@ -357,9 +364,8 @@ class PostgresAuditBackend(AuditStorageBackend):
+         pool_timeout: float = 5.0,
+         pool: Optional[Any] = None,
+     ):
+-        from services.retrieval.repository_contract import get_test_database_url
+         self.db_url = db_url or os.environ.get("TERRA_AUDIT_DB_URL") or get_test_database_url()
+-        self.table_name = table_name
++        self.table_name = validate_sql_identifier(table_name, kind="audit ledger table")
+         self.connect_timeout = connect_timeout
+         self.use_pool = use_pool
+         self.pool_min_size = pool_min_size
+@@ -524,7 +530,9 @@ class PostgresAuditBackend(AuditStorageBackend):
+                     # Compute cryptographic hashes
+                     hash_input = f"{prev_hash}:{request_id}:{component}:{sanitized_text}"
+                     payload_hash = hashlib.sha256(hash_input.encode("utf-8")).hexdigest()
+-                    audit_id = f"audit-{hashlib.sha256(f'{request_id}:{component}:{sanitized_text}'.encode('utf-8')).hexdigest()[:16]}"
++                    audit_id = (
++                        f"audit-{hashlib.sha256(f'{prev_hash}:{request_id}:{component}:{sanitized_text}:{secrets.token_hex(4)}'.encode('utf-8')).hexdigest()[:20]}"
++                    )
+                     now = datetime.now(timezone.utc)
+ 
+                     entry = AuditLogEntry(
+================================================================================
+FILE: terra-trace/packages/orchestrator/publisher.py
+================================================================================
+diff --git a/terra-trace/packages/orchestrator/publisher.py b/terra-trace/packages/orchestrator/publisher.py
+index 3571244..fb5e18d 100644
+--- a/terra-trace/packages/orchestrator/publisher.py
++++ b/terra-trace/packages/orchestrator/publisher.py
+@@ -433,8 +433,8 @@ class AnswerPublisherService:
+                     metadata={"status": "error", "can_publish": False},
+                 )
+                 audit_id = audit_entry.audit_id
+-            except Exception:
+-                pass
++            except Exception as audit_err:
++                logger.warning("Publisher fallback audit emit failed for DB crash (%s): %s", request_id, audit_err)
+ 
+             return PublishResponse(
+                 request_id=request_id,
+@@ -487,8 +487,8 @@ class AnswerPublisherService:
+                         metadata={"status": "error", "can_publish": False},
+                     )
+                     audit_id = audit_entry.audit_id
+-                except Exception:
+-                    pass
++                except Exception as audit_err:
++                    logger.warning("Publisher fallback audit emit failed for verifier crash (%s): %s", request_id, audit_err)
+ 
+                 return PublishResponse(
+                     request_id=request_id,
+================================================================================
+FILE: terra-trace/packages/providers/llm.py
+================================================================================
+diff --git a/terra-trace/packages/providers/llm.py b/terra-trace/packages/providers/llm.py
+index 1cf7185..5cb2f98 100644
+--- a/terra-trace/packages/providers/llm.py
++++ b/terra-trace/packages/providers/llm.py
+@@ -27,6 +27,8 @@ from enum import Enum
+ from typing import Any, Callable, Dict, List, Optional, Set, Tuple
+ import urllib.parse
+ 
++from packages.config.settings import load_env_var
++from packages.observability.metrics import metrics_registry
+ from packages.schemas.llm import (
+     LLMGenerationParams,
+     LLMMessage,
+@@ -253,13 +255,21 @@ class CircuitBreakerState(str, Enum):
+ class CircuitBreaker:
+     """Thread-safe circuit breaker preventing cascading failures and hammering unavailable providers."""
+ 
+-    def __init__(self, failure_threshold: int = 3, recovery_timeout_seconds: float = 30.0):
++    def __init__(
++        self,
++        failure_threshold: int = 3,
++        recovery_timeout_seconds: float = 30.0,
++        emit_metrics: bool = False,
++    ):
+         self.failure_threshold = failure_threshold
+         self.recovery_timeout_seconds = recovery_timeout_seconds
++        self.emit_metrics = emit_metrics
+         self.state = CircuitBreakerState.CLOSED
+         self.consecutive_failures = 0
+         self.last_failure_time: Optional[float] = None
+         self._lock = threading.Lock()
++        if self.emit_metrics:
++            metrics_registry.set_gauge("llm_circuit_breaker_state", self.state.value.upper())
+ 
+     def can_execute(self) -> bool:
+         with self._lock:
+@@ -268,6 +278,8 @@ class CircuitBreaker:
+             if self.state == CircuitBreakerState.OPEN:
+                 if self.last_failure_time and (time.time() - self.last_failure_time) >= self.recovery_timeout_seconds:
+                     self.state = CircuitBreakerState.HALF_OPEN
++                    if self.emit_metrics:
++                        metrics_registry.set_gauge("llm_circuit_breaker_state", self.state.value.upper())
+                     logger.info("Circuit breaker entered HALF_OPEN state (canary request permitted).")
+                     return True
+                 return False
+@@ -279,6 +291,8 @@ class CircuitBreaker:
+             if self.state != CircuitBreakerState.CLOSED:
+                 logger.info("Circuit breaker recovered to CLOSED state.")
+             self.state = CircuitBreakerState.CLOSED
++            if self.emit_metrics:
++                metrics_registry.set_gauge("llm_circuit_breaker_state", self.state.value.upper())
+ 
+     def record_failure(self, is_fatal: bool = False):
+         with self._lock:
+@@ -286,6 +300,9 @@ class CircuitBreaker:
+             self.last_failure_time = time.time()
+             if self.consecutive_failures >= self.failure_threshold or is_fatal:
+                 self.state = CircuitBreakerState.OPEN
++                if self.emit_metrics:
++                    metrics_registry.set_gauge("llm_circuit_breaker_state", self.state.value.upper())
++                    metrics_registry.increment("llm_circuit_breaker_trips_total")
+                 logger.warning(
+                     "Circuit breaker tripped to OPEN state after %d consecutive failures. "
+                     "Failing fast for %.1fs.",
+@@ -638,30 +655,7 @@ def get_gemini_api_key(explicit_key: Optional[str] = None) -> Optional[str]:
+     """Retrieve Gemini API key from explicit argument, environment, or gitignored .env.local."""
+     if explicit_key and explicit_key.strip():
+         return explicit_key.strip()
+-
+-    key = os.environ.get("TERRA_GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
+-    if key and key.strip():
+-        return key.strip()
+-
+-    candidates = [
+-        Path.cwd() / ".env.local",
+-        Path.cwd() / "terra-trace" / ".env.local",
+-        Path(__file__).parent.parent.parent / ".env.local",
+-        Path.cwd() / ".env",
+-        Path.cwd() / "terra-trace" / ".env",
+-    ]
+-    for c in candidates:
+-        if c.exists() and c.is_file():
+-            try:
+-                for line in c.read_text(encoding="utf-8", errors="ignore").splitlines():
+-                    stripped = line.strip()
+-                    if (stripped.startswith("TERRA_GEMINI_API_KEY=") or stripped.startswith("GEMINI_API_KEY=")) and not stripped.startswith("#"):
+-                        val = stripped.split("=", 1)[1].strip().strip("\"'")
+-                        if val:
+-                            return val
+-            except Exception:
+-                pass
+-    return None
++    return load_env_var(("TERRA_GEMINI_API_KEY", "GEMINI_API_KEY"))
+ 
+ 
+ class GeminiRESTProvider(BaseLLMProvider):
+================================================================================
+FILE: terra-trace/packages/schemas/__init__.py
+================================================================================
+diff --git a/terra-trace/packages/schemas/__init__.py b/terra-trace/packages/schemas/__init__.py
+index 23e251c..dd6a0fe 100644
+--- a/terra-trace/packages/schemas/__init__.py
++++ b/terra-trace/packages/schemas/__init__.py
+@@ -32,6 +32,11 @@ from packages.schemas.answer import (
+     SynthesizedClaim,
+     GroundedAnswer,
+ )
++from packages.schemas.audit import (
++    GENESIS_HASH,
++    AuditLogEntry,
++    AuditLedgerCheckpoint,
++)
+ from packages.schemas.verification import (
+     IssueCode,
+     IssueSeverity,
+@@ -154,6 +159,9 @@ __all__ = [
+     "GroundedCitation",
+     "SynthesizedClaim",
+     "GroundedAnswer",
++    "GENESIS_HASH",
++    "AuditLogEntry",
++    "AuditLedgerCheckpoint",
+     "IssueCode",
+     "IssueSeverity",
+     "VerifierDecision",
+================================================================================
+FILE: terra-trace/packages/security/http_fetcher.py
+================================================================================
+diff --git a/terra-trace/packages/security/http_fetcher.py b/terra-trace/packages/security/http_fetcher.py
+index a6282ee..762f993 100644
+--- a/terra-trace/packages/security/http_fetcher.py
++++ b/terra-trace/packages/security/http_fetcher.py
+@@ -10,6 +10,7 @@ Enforces:
+ from __future__ import annotations
+ 
+ import io
++import logging
+ import socket
+ from typing import Dict, List, Optional, Set
+ import urllib.error
+@@ -19,6 +20,8 @@ from pydantic import BaseModel, Field
+ 
+ from packages.security.url_validator import SecureURLValidator
+ 
++logger = logging.getLogger(__name__)
++
+ 
+ class SSRFSecurityViolation(Exception):
+     """Raised when an outbound URL or redirect target violates SSRF policy."""
+@@ -73,6 +76,39 @@ class SafeHTTPFetcher:
+         self.timeout = timeout
+         self.max_redirects = max_redirects
+ 
++    def _advance_redirect(
++        self,
++        status_code: int,
++        resp_headers: Dict[str, str],
++        current_url: str,
++        redirects_followed: int,
++        limit_redirects: int,
++        visited_urls: Set[str],
++        req_headers: Dict[str, str],
++    ) -> str:
++        """Validate redirect hop, enforce loop and hop bounds, and strip cross-origin auth headers."""
++        redirect_location = resp_headers.get("Location") or resp_headers.get("location")
++        if not redirect_location:
++            raise HTTPFetchError(f"HTTP {status_code} redirect received without Location header.")
++
++        if redirects_followed > limit_redirects:
++            raise ExcessiveRedirectsError(
++                f"Exceeded maximum redirect limit of {limit_redirects} hops."
++            )
++
++        next_url = urllib.parse.urljoin(current_url, redirect_location)
++        if next_url in visited_urls:
++            raise ExcessiveRedirectsError(f"Redirect loop detected targeting '{next_url}'.")
++        visited_urls.add(next_url)
++
++        cur_parsed = urllib.parse.urlparse(current_url)
++        next_parsed = urllib.parse.urlparse(next_url)
++        if next_parsed.netloc.lower() != cur_parsed.netloc.lower():
++            req_headers.pop("Authorization", None)
++            req_headers.pop("Cookie", None)
++
++        return next_url
++
+     def fetch(
+         self,
+         url: str,
+@@ -85,7 +121,7 @@ class SafeHTTPFetcher:
+         limit_bytes = max_bytes if max_bytes is not None else self.max_bytes
+         req_timeout = timeout if timeout is not None else self.timeout
+         limit_redirects = max_redirects if max_redirects is not None else self.max_redirects
+-        req_headers = headers or {"User-Agent": "TerraTrace-EvidenceFetcher/1.0"}
++        req_headers = dict(headers) if headers else {"User-Agent": "TerraTrace-EvidenceFetcher/1.0"}
+ 
+         current_url = url
+         redirects_followed = 0
+@@ -100,13 +136,11 @@ class SafeHTTPFetcher:
+                 )
+ 
+             # Step 2: Build request without automatic redirect following
+-            parsed = urllib.parse.urlparse(current_url)
+             request = urllib.request.Request(current_url, headers=dict(req_headers), method="GET")
+ 
+-            # Custom handler to disallow urllib's built-in blind redirect following
+             class NoAutoRedirect(urllib.request.HTTPRedirectHandler):
+                 def redirect_request(self, req, fp, code, msg, hdrs, newurl):
+-                    return None  # Let us handle redirect manually in loop
++                    return None
+ 
+             opener = urllib.request.build_opener(NoAutoRedirect)
+ 
+@@ -122,7 +156,8 @@ class SafeHTTPFetcher:
+                             raw_sock = getattr(response.fp.raw, "_sock", None)
+                             if raw_sock and type(raw_sock).__name__ != "MagicMock" and not hasattr(raw_sock, "_mock_return_value"):
+                                 peer_ip = str(raw_sock.getpeername()[0])
+-                        except Exception:
++                        except (OSError, AttributeError, IndexError) as sock_err:
++                            logger.debug("Could not extract socket peer IP for '%s': %s", current_url, sock_err)
+                             peer_ip = None
+ 
+                     if peer_ip and self.url_validator.is_private_or_restricted_ip(peer_ip):
+@@ -134,39 +169,18 @@ class SafeHTTPFetcher:
+                     status_code = getattr(response, "status", response.getcode())
+                     resp_headers = dict(response.headers.items())
+ 
+-                    # Check for redirect status codes
+                     if status_code in (301, 302, 303, 307, 308):
+-                        redirect_location = resp_headers.get("Location") or resp_headers.get("location")
+-                        if not redirect_location:
+-                            raise HTTPFetchError(f"HTTP {status_code} redirect received without Location header.")
+-
+                         redirects_followed += 1
+-                        if redirects_followed > limit_redirects:
+-                            raise ExcessiveRedirectsError(
+-                                f"Exceeded maximum redirect limit of {limit_redirects} hops."
+-                            )
+-
+-                        # Resolve relative redirect URLs against current URL
+-                        next_url = urllib.parse.urljoin(current_url, redirect_location)
+-
+-                        # Redirect loop detection
+-                        if next_url in visited_urls:
+-                            raise ExcessiveRedirectsError(f"Redirect loop detected targeting '{next_url}'.")
+-                        visited_urls.add(next_url)
+-
+-                        # Strip credentials on cross-origin redirects
+-                        next_parsed = urllib.parse.urlparse(next_url)
+-                        if next_parsed.netloc.lower() != parsed.netloc.lower():
+-                            req_headers.pop("Authorization", None)
+-                            req_headers.pop("Cookie", None)
+-
+-                        current_url = next_url
+-                        continue  # Next iteration will validate next_url
++                        current_url = self._advance_redirect(
++                            status_code, resp_headers, current_url,
++                            redirects_followed, limit_redirects, visited_urls, req_headers,
++                        )
++                        continue
+ 
+                     # Step 3: Stream and enforce byte limit
+                     chunks: List[bytes] = []
+                     bytes_read = 0
+-                    chunk_size = 65536  # 64 KB
++                    chunk_size = 65536
+ 
+                     while True:
+                         chunk = response.read(chunk_size)
+@@ -189,30 +203,13 @@ class SafeHTTPFetcher:
+                     )
+ 
+             except urllib.error.HTTPError as http_err:
+-                # Handle 3xx when raised as HTTPError
+                 if http_err.code in (301, 302, 303, 307, 308):
+-                    redirect_location = http_err.headers.get("Location") or http_err.headers.get("location")
+-                    if not redirect_location:
+-                        raise HTTPFetchError(f"HTTP {http_err.code} redirect received without Location header.")
+-
+                     redirects_followed += 1
+-                    if redirects_followed > limit_redirects:
+-                        raise ExcessiveRedirectsError(
+-                            f"Exceeded maximum redirect limit of {limit_redirects} hops."
+-                        )
+-
+-                    next_url = urllib.parse.urljoin(current_url, redirect_location)
+-                    if next_url in visited_urls:
+-                        raise ExcessiveRedirectsError(f"Redirect loop detected targeting '{next_url}'.")
+-                    visited_urls.add(next_url)
+-
+-                    # Strip credentials on cross-origin redirects
+-                    next_parsed = urllib.parse.urlparse(next_url)
+-                    if next_parsed.netloc.lower() != parsed.netloc.lower():
+-                        req_headers.pop("Authorization", None)
+-                        req_headers.pop("Cookie", None)
+-
+-                    current_url = next_url
++                    hdrs = dict(http_err.headers.items()) if http_err.headers else {}
++                    current_url = self._advance_redirect(
++                        http_err.code, hdrs, current_url,
++                        redirects_followed, limit_redirects, visited_urls, req_headers,
++                    )
+                     continue
+ 
+                 raise HTTPFetchError(f"Remote server returned HTTP error: {http_err.code} {http_err.reason}")
+================================================================================
+FILE: terra-trace/packages/security/kms_provider.py
+================================================================================
+diff --git a/terra-trace/packages/security/kms_provider.py b/terra-trace/packages/security/kms_provider.py
+index b53f210..04081b9 100644
+--- a/terra-trace/packages/security/kms_provider.py
++++ b/terra-trace/packages/security/kms_provider.py
+@@ -213,7 +213,17 @@ class FileBackedKMSProvider(KeyManagementProvider):
+             self._salt = secrets.token_bytes(16)
+             salt_path.write_bytes(self._salt)
+ 
+-        pass_bytes = (master_passphrase or "terra-trace-local-dev-default-passphrase").encode("utf-8")
++        resolved_passphrase = master_passphrase or os.environ.get("TERRA_KMS_PASSPHRASE")
++        if not resolved_passphrase or not resolved_passphrase.strip():
++            env_name = (os.environ.get("TERRA_ENV") or os.environ.get("ENVIRONMENT") or "test").strip().lower()
++            if env_name in ("production", "prod"):
++                import logging
++
++                logging.getLogger(__name__).critical(
++                    "SECURITY WARNING: FileBackedKMSProvider initialized without explicit master_passphrase "
++                    "under production env; use create_kms_provider() with AWS/Vault KMS in production."
++                )
++        pass_bytes = (resolved_passphrase or "terra-trace-local-dev-default-passphrase").encode("utf-8")
+         self._storage_key = hashlib.pbkdf2_hmac("sha256", pass_bytes, self._salt, 100_000, 32)
+         self._keystore: Dict[str, Dict[str, Any]] = {}
+         self._load()
+================================================================================
+FILE: terra-trace/pyproject.toml
+================================================================================
+diff --git a/terra-trace/pyproject.toml b/terra-trace/pyproject.toml
+index 070a5bc..671583f 100644
+--- a/terra-trace/pyproject.toml
++++ b/terra-trace/pyproject.toml
+@@ -4,23 +4,73 @@ build-backend = "setuptools.build_meta"
+ 
+ [project]
+ name = "terra-trace"
+-version = "0.1.0"
++version = "0.2.0"
+ description = "Terra AI - Multi-tiered Intent, Risk, Complexity Routing and Grounded Verification"
+ authors = [
+     { name = "Terra AI Team" }
+ ]
+ readme = "README.md"
+-requires-python = ">=3.10"
++requires-python = ">=3.11"
+ dependencies = [
+     "pydantic>=2.0.0",
++    "psycopg[pool,binary]>=3.2.0",
++    "pgvector>=0.2.0",
++    "starlette>=0.37.0",
++    "uvicorn>=0.30.0",
++    "httpx>=0.27.0",
++    "anyio>=4.0.0",
++    "cryptography>=42.0.0",
++    "requests>=2.31.0",
++    "Pillow>=10.0.0",
+ ]
+ 
+ [project.optional-dependencies]
++kms = [
++    "boto3>=1.34.0",
++    "hvac>=2.1.0",
++]
+ dev = [
+-    "pytest>=7.0.0",
++    "pytest>=8.0.0",
++    "pytest-cov>=5.0.0",
++    "coverage>=7.5.0",
++    "ruff>=0.6.0",
++    "mypy>=1.11.0",
++    "bandit>=1.7.9",
++    "pip-audit>=2.7.0",
+ ]
+ 
+ [tool.pytest.ini_options]
+ testpaths = ["tests"]
+ pythonpath = [".", "packages"]
+ addopts = "-v"
++
++[tool.ruff]
++target-version = "py314"
++line-length = 120
++exclude = ["*.bak*", "scratch", "backups", "reports", "benchmarks"]
++
++[tool.ruff.lint]
++select = ["E", "F", "W", "B", "S", "UP"]
++ignore = ["E501", "S101", "S603", "S607"]
++
++[tool.mypy]
++python_version = "3.14"
++warn_return_any = true
++warn_unused_configs = true
++check_untyped_defs = true
++no_implicit_optional = true
++ignore_missing_imports = true
++exclude = ["tests/", "scripts/", "benchmarks/", "scratch/"]
++
++[tool.coverage.run]
++source = ["apps", "packages", "services"]
++omit = ["*/__pycache__/*", "*/*.bak*"]
++branch = true
++
++[tool.coverage.report]
++fail_under = 85
++show_missing = true
++
++[tool.bandit]
++targets = ["apps", "packages", "services"]
++exclude_dirs = ["tests", "scripts", "benchmarks", "scratch"]
+================================================================================
+FILE: terra-trace/reports/phase17_2_5/benchmark_100_results.json
+================================================================================
+ .../reports/phase17_2_5/benchmark_100_results.json | 230 ++++++++++-----------
+ 1 file changed, 115 insertions(+), 115 deletions(-)
+================================================================================
+FILE: terra-trace/reports/phase17_2_6/benchmark_200_results.json
+================================================================================
+ .../reports/phase17_2_6/benchmark_200_results.json | 476 ++++++++++-----------
+ 1 file changed, 238 insertions(+), 238 deletions(-)
+================================================================================
+FILE: terra-trace/reports/phase3/release-gate-summary.json
+================================================================================
+ terra-trace/reports/phase3/release-gate-summary.json | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+================================================================================
+FILE: terra-trace/services/exposure/engine.py
+================================================================================
+diff --git a/terra-trace/services/exposure/engine.py b/terra-trace/services/exposure/engine.py
+index 408654f..21c2974 100644
+--- a/terra-trace/services/exposure/engine.py
++++ b/terra-trace/services/exposure/engine.py
+@@ -247,7 +247,23 @@ class ExposureAssessmentEngine:
+         # Dose = (C * IR * EF * ED) / (BW * AT)
+         ef = scenario.exposure_frequency_days_per_year
+         ed = scenario.exposure_duration_years
+-        at = scenario.averaging_time_days or (ed * 365.0)
++        at = scenario.averaging_time_days if scenario.averaging_time_days is not None else (ed * 365.0)
++        if bw is None or bw <= 0.0 or at <= 0.0 or ir is None or ir <= 0.0:
++            return ExposureAssessment(
++                assessment_id=assessment_id,
++                substance_id=scenario.substance_id,
++                exposure_scenario_id=scenario.scenario_id,
++                estimated_exposure=None,
++                estimated_exposure_unit=None,
++                calculation_method="USEPA_INGESTION_EQUATION_V1",
++                calculation_provenance={"error": "Non-positive physical denominator (body_weight, averaging_time, or contact_rate)."},
++                reference_value=reference_value,
++                uncertainty_score=1.0,
++                uncertainty_factors=["INVALID_DENOMINATOR"],
++                limitations=limitations + ["Physical calculation rejected: body_weight, contact_rate, and averaging_time must be strictly positive."],
++                evidence_ids=all_evidence_ids,
++                assessment_status=ExposureAssessmentStatus.INSUFFICIENT_DATA,
++            )
+ 
+         daily_dose = (norm_conc * ir * ef * ed) / (bw * at)
+ 
+@@ -323,7 +339,23 @@ class ExposureAssessmentEngine:
+ 
+         ef = scenario.exposure_frequency_days_per_year
+         ed = scenario.exposure_duration_years
+-        at = scenario.averaging_time_days or (ed * 365.0)
++        at = scenario.averaging_time_days if scenario.averaging_time_days is not None else (ed * 365.0)
++        if at <= 0.0:
++            return ExposureAssessment(
++                assessment_id=assessment_id,
++                substance_id=scenario.substance_id,
++                exposure_scenario_id=scenario.scenario_id,
++                estimated_exposure=None,
++                estimated_exposure_unit=None,
++                calculation_method="WHO_INHALATION_EXPOSURE_V1",
++                calculation_provenance={"error": "Non-positive averaging_time_days."},
++                reference_value=reference_value,
++                uncertainty_score=1.0,
++                uncertainty_factors=["INVALID_DENOMINATOR"],
++                limitations=limitations + ["Inhalation averaging_time must be strictly positive."],
++                evidence_ids=all_evidence_ids,
++                assessment_status=ExposureAssessmentStatus.INSUFFICIENT_DATA,
++            )
+ 
+         # Standard ambient continuous exposure: EC = C_air * (EF * ED / AT)
+         exposure_concentration = norm_conc * (ef * ed / at)
+================================================================================
+FILE: terra-trace/services/exposure/unit_converter.py
+================================================================================
+diff --git a/terra-trace/services/exposure/unit_converter.py b/terra-trace/services/exposure/unit_converter.py
+index bb3d7da..3a52176 100644
+--- a/terra-trace/services/exposure/unit_converter.py
++++ b/terra-trace/services/exposure/unit_converter.py
+@@ -7,6 +7,7 @@ Guarantees fail-closed behavior: incompatible or unmapped dimensions return None
+ from __future__ import annotations
+ 
+ import logging
++import math
+ from typing import Optional, Tuple
+ 
+ logger = logging.getLogger(__name__)
+@@ -59,8 +60,11 @@ def normalize_concentration(
+     """Convert raw concentration to standard canonical media unit.
+     
+     Returns:
+-        (converted_value, canonical_unit) or (None, None) if incompatible.
++        (converted_value, canonical_unit) or (None, None) if incompatible or non-finite/negative.
+     """
++    if not isinstance(value, (int, float)) or math.isnan(value) or math.isinf(value) or value < 0.0:
++        logger.warning("Rejecting invalid concentration value %r.", value)
++        return None, None
+     clean_unit = unit.strip().lower()
+ 
+     if target_media == "solid":
+@@ -82,6 +86,9 @@ def normalize_concentration(
+ 
+ def normalize_dose(value: float, unit: str) -> Tuple[Optional[float], Optional[str]]:
+     """Convert raw dose to standard canonical unit 'mg/kg_bw/day'."""
++    if not isinstance(value, (int, float)) or math.isnan(value) or math.isinf(value) or value < 0.0:
++        logger.warning("Rejecting invalid dose value %r.", value)
++        return None, None
+     clean_unit = unit.strip().lower().replace(" ", "_")
+     factor = DOSE_TO_MG_KG_BW_DAY.get(clean_unit)
+     if factor is not None:
+================================================================================
+FILE: terra-trace/services/retrieval/evaluator.py
+================================================================================
+diff --git a/terra-trace/services/retrieval/evaluator.py b/terra-trace/services/retrieval/evaluator.py
+index a2c0cac..91d2a68 100644
+--- a/terra-trace/services/retrieval/evaluator.py
++++ b/terra-trace/services/retrieval/evaluator.py
+@@ -144,8 +144,8 @@ class SemanticRetrievalEvaluator:
+             if hasattr(repo, "count"):
+                 try:
+                     corpus_size = repo.count()
+-                except Exception:
+-                    pass
++                except Exception as cnt_err:
++                    logger.warning("SemanticRetrievalEvaluator failed to query repo.count(): %s", cnt_err)
+             elif hasattr(repo, "_store"):
+                 corpus_size = len(repo._store)
+ 
+================================================================================
+FILE: terra-trace/services/retrieval/hybrid_retrieval.py
+================================================================================
+diff --git a/terra-trace/services/retrieval/hybrid_retrieval.py b/terra-trace/services/retrieval/hybrid_retrieval.py
+index 109090f..3a5b73a 100644
+--- a/terra-trace/services/retrieval/hybrid_retrieval.py
++++ b/terra-trace/services/retrieval/hybrid_retrieval.py
+@@ -630,8 +630,8 @@ class HybridRetrievalPipeline:
+                 result_count=len(final_records),
+                 requester_user_id=request.requester_user_id,
+             )
+-        except Exception:
+-            pass
++        except Exception as audit_err:
++            logger.warning("HybridRetrieval audit log emission failed: %s", audit_err)
+ 
+         return HybridRetrievalResult(
+             evidence_records=final_records,
+================================================================================
+FILE: terra-trace/services/retrieval/repository_contract.py
+================================================================================
+diff --git a/terra-trace/services/retrieval/repository_contract.py b/terra-trace/services/retrieval/repository_contract.py
+index 403eac3..ec35270 100644
+--- a/terra-trace/services/retrieval/repository_contract.py
++++ b/terra-trace/services/retrieval/repository_contract.py
+@@ -13,12 +13,20 @@ from __future__ import annotations
+ from abc import ABC
+ from contextlib import contextmanager
+ import json
++import logging
+ import math
+ import os
+ from pathlib import Path
+ import threading
+ from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
+ 
++logger = logging.getLogger(__name__)
++
++from packages.config.settings import (
++    get_test_database_url,
++    sanitize_db_url,
++    sanitize_error_message,
++)
+ from packages.schemas.evidence import (
+     EvidenceRecord,
+     GeoPoint,
+@@ -125,70 +133,8 @@ END $$;
+ """
+ 
+ 
+-def get_test_database_url() -> Optional[str]:
+-    """Retrieve test database URL from environment or gitignored local config file.
+-    
+-    Safe lookup hierarchy:
+-    1. Direct os.environ['TERRA_TEST_DB_URL']
+-    2. Local gitignored .env.local in current dir or terra-trace root
+-    3. Local gitignored .env in current dir or terra-trace root
+-    """
+-    url = os.environ.get("TERRA_TEST_DB_URL")
+-    if url:
+-        return url
+-
+-    candidates = [
+-        Path.cwd() / ".env.local",
+-        Path.cwd() / "terra-trace" / ".env.local",
+-        Path(__file__).parent.parent.parent / ".env.local",
+-        Path.cwd() / ".env",
+-        Path.cwd() / "terra-trace" / ".env",
+-    ]
+-    for c in candidates:
+-        if c.exists() and c.is_file():
+-            try:
+-                for line in c.read_text(encoding="utf-8", errors="ignore").splitlines():
+-                    stripped = line.strip()
+-                    if stripped.startswith("TERRA_TEST_DB_URL=") and not stripped.startswith("#"):
+-                        val = stripped.split("=", 1)[1].strip().strip("\"'")
+-                        if val:
+-                            os.environ["TERRA_TEST_DB_URL"] = val
+-                            return val
+-            except Exception:
+-                pass
+-    return None
+-
+-
+-def sanitize_db_url(url: Optional[str]) -> str:
+-    """Mask password and credentials in database URL for safe, leak-free audit logging."""
+-    if not url:
+-        return "<unset>"
+-    try:
+-        import urllib.parse
+-        parsed = urllib.parse.urlparse(url)
+-        if parsed.password:
+-            netloc = f"{parsed.username}:***@{parsed.hostname}"
+-            if parsed.port:
+-                netloc += f":{parsed.port}"
+-            return urllib.parse.urlunparse((parsed.scheme, netloc, parsed.path, parsed.params, parsed.query, parsed.fragment))
+-        return url
+-    except Exception:
+-        return "postgresql://***:***@***"
+-
+-
+-def sanitize_error_message(msg: Any) -> str:
+-    """Strip any embedded credentials (e.g. user:password@host, API keys, tokens) from error messages."""
+-    import re
+-    text = str(msg)
+-    # 1. Redact URL passwords: user:password@host -> user:***@host
+-    text = re.sub(r":([^:@\s]+)@", ":***@", text)
+-    # 2. Redact Google / Gemini API keys (AIza...)
+-    text = re.sub(r"AIza[0-9A-Za-z-_]{35}", "[REDACTED_API_KEY]", text)
+-    # 3. Redact key-value secrets: api_key=..., token=..., secret=..., password=...
+-    text = re.sub(r"(?i)(api[_-]?key|token|secret|password)\s*[:=]\s*([^\s,;]+)", r"\1=[REDACTED]", text)
+-    # 4. Redact Bearer tokens
+-    text = re.sub(r"(?i)bearer\s+[A-Za-z0-9\-\._~\+\/]+=*", "Bearer [REDACTED]", text)
+-    return text
++# Database URL resolution and credential sanitization live in packages.config.settings
++# and are imported/re-exported above for backward compatibility.
+ 
+ 
+ class EvidenceRepositoryContract(ABC):
+@@ -560,8 +506,8 @@ class InMemoryEvidenceRepository(EvidenceRepositoryContract):
+                     request_id=f"audit-{incoming.evidence_id[:16]}",
+                     component="evidence_repository",
+                 )
+-            except Exception:
+-                pass
++            except Exception as audit_err:
++                logger.warning("Audit log emission failed for overwrite guard (%s): %s", event_type, sanitize_error_message(audit_err))
+ 
+     def to_sql_row(self, record: EvidenceRecord) -> Dict[str, Any]:
+         """Convert EvidenceRecord to PostgreSQL row dictionary mapping exactly to DDL columns."""
+@@ -755,11 +701,13 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
+         }
+ 
+     def init_schema(self) -> None:
+-        """Initialize pgvector extension, create evidence_records table, and attach immutability trigger."""
++        """Initialize pgvector extension check, evidence_records table, and immutability trigger."""
+         try:
+             with self._get_connection() as conn:
+                 with conn.cursor() as cur:
+-                    cur.execute("CREATE EXTENSION IF NOT EXISTS vector;")
++                    cur.execute("SELECT 1 FROM pg_extension WHERE extname = 'vector';")
++                    if cur.fetchone() is None:
++                        cur.execute("CREATE EXTENSION IF NOT EXISTS vector;")
+                     cur.execute(POSTGRES_PGVECTOR_DDL)
+                     cur.execute("ALTER TABLE evidence_records ADD COLUMN IF NOT EXISTS tenant_id VARCHAR(64) DEFAULT 'default';")
+                     cur.execute("CREATE INDEX IF NOT EXISTS idx_evidence_tenant ON evidence_records(tenant_id);")
+@@ -1062,8 +1010,8 @@ class PostgresEvidenceRepository(EvidenceRepositoryContract):
+                     request_id=f"audit-{incoming.evidence_id[:16]}",
+                     component="evidence_repository",
+                 )
+-            except Exception:
+-                pass
++            except Exception as audit_err:
++                logger.warning("Audit log emission failed for overwrite guard (%s): %s", event_type, sanitize_error_message(audit_err))
+ 
+     def _row_to_record(self, row: Sequence[Any]) -> EvidenceRecord:
+         if len(row) < 16:

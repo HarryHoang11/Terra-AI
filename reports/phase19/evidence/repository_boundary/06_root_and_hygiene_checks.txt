@@ -1,0 +1,643 @@
+﻿=== ROOT D:\Terra_ai\reports SUBDIRS ===
+@{Name=phase17_10}
+@{Name=phase17_11}
+@{Name=phase17_12}
+@{Name=phase17_13}
+@{Name=phase17_14}
+@{Name=phase17_15}
+@{Name=phase17_2_10}
+@{Name=phase17_2_11}
+@{Name=phase17_2_12}
+@{Name=phase17_2_13}
+@{Name=phase17_2_14}
+@{Name=phase17_2_15}
+@{Name=phase17_2_16}
+@{Name=phase17_2_17}
+@{Name=phase17_2_17_1}
+@{Name=phase17_2_18}
+@{Name=phase17_2_7}
+@{Name=phase17_2_8}
+@{Name=phase17_2_9}
+@{Name=phase17_3}
+@{Name=phase17_4}
+@{Name=phase17_5}
+@{Name=phase17_6}
+@{Name=phase17_7}
+@{Name=phase17_8}
+@{Name=phase17_9}
+@{Name=phase12d_benchmark_results.json}
+@{Name=phase12e_exposure_benchmark_results.json}
+@{Name=verification_benchmark_results.json}
+=== ROOT D:\Terra_ai\backups & terra-trace\backups ===
+D:\Terra_ai\backups\pre_phase12e1
+D:\Terra_ai\backups\pre_phase12e2
+D:\Terra_ai\backups\pre_phase13
+D:\Terra_ai\backups\pre_phase14
+D:\Terra_ai\backups\pre_phase14_2
+D:\Terra_ai\backups\pre_phase14_3
+D:\Terra_ai\backups\pre_phase12e1\packages
+D:\Terra_ai\backups\pre_phase12e1\scripts
+D:\Terra_ai\backups\pre_phase12e1\services
+D:\Terra_ai\backups\pre_phase12e1\tests
+D:\Terra_ai\backups\pre_phase12e1\packages\audit
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator
+D:\Terra_ai\backups\pre_phase12e1\packages\prompts
+D:\Terra_ai\backups\pre_phase12e1\packages\providers
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas
+D:\Terra_ai\backups\pre_phase12e1\packages\security
+D:\Terra_ai\backups\pre_phase12e1\packages\__pycache__
+D:\Terra_ai\backups\pre_phase12e1\packages\__init__.py
+D:\Terra_ai\backups\pre_phase12e1\packages\audit\__pycache__
+D:\Terra_ai\backups\pre_phase12e1\packages\audit\privacy_logger.py
+D:\Terra_ai\backups\pre_phase12e1\packages\audit\storage_backend.py
+D:\Terra_ai\backups\pre_phase12e1\packages\audit\__init__.py
+D:\Terra_ai\backups\pre_phase12e1\packages\audit\__pycache__\privacy_logger.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\audit\__pycache__\storage_backend.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\audit\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator\__pycache__
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator\compound_system.py
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator\executor.py
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator\failure_classifier.py
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator\planner.py
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator\publisher.py
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator\replanner.py
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator\safe_parser.py
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator\tools.py
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator\__init__.py
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator\__pycache__\compound_system.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator\__pycache__\executor.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator\__pycache__\failure_classifier.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator\__pycache__\planner.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator\__pycache__\publisher.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator\__pycache__\replanner.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator\__pycache__\safe_parser.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator\__pycache__\tools.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\orchestrator\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\prompts\__pycache__
+D:\Terra_ai\backups\pre_phase12e1\packages\prompts\registry.py
+D:\Terra_ai\backups\pre_phase12e1\packages\prompts\__init__.py
+D:\Terra_ai\backups\pre_phase12e1\packages\prompts\__pycache__\registry.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\prompts\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\providers\__pycache__
+D:\Terra_ai\backups\pre_phase12e1\packages\providers\embedding.py
+D:\Terra_ai\backups\pre_phase12e1\packages\providers\llm.py
+D:\Terra_ai\backups\pre_phase12e1\packages\providers\__init__.py
+D:\Terra_ai\backups\pre_phase12e1\packages\providers\__pycache__\embedding.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\providers\__pycache__\llm.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\providers\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\__pycache__
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\answer.py
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\cross_domain.py
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\cross_domain_router.py
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\domain.py
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\embedding.py
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\evidence.py
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\exposure.py
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\extraction.py
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\llm.py
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\plan.py
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\retrieval_eval.py
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\router.py
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\substance.py
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\unified_evidence.py
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\verification.py
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\__init__.py
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\__pycache__\answer.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\__pycache__\cross_domain.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\__pycache__\cross_domain_router.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\__pycache__\domain.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\__pycache__\embedding.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\__pycache__\evidence.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\__pycache__\exposure.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\__pycache__\extraction.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\__pycache__\llm.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\__pycache__\plan.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\__pycache__\retrieval_eval.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\__pycache__\router.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\__pycache__\substance.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\__pycache__\unified_evidence.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\__pycache__\verification.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\schemas\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\security\__pycache__
+D:\Terra_ai\backups\pre_phase12e1\packages\security\health_privacy.py
+D:\Terra_ai\backups\pre_phase12e1\packages\security\http_fetcher.py
+D:\Terra_ai\backups\pre_phase12e1\packages\security\url_validator.py
+D:\Terra_ai\backups\pre_phase12e1\packages\security\__init__.py
+D:\Terra_ai\backups\pre_phase12e1\packages\security\__pycache__\health_privacy.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\security\__pycache__\http_fetcher.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\security\__pycache__\url_validator.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\security\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\packages\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\scripts\__pycache__
+D:\Terra_ai\backups\pre_phase12e1\scripts\backup_db.py
+D:\Terra_ai\backups\pre_phase12e1\scripts\evaluate_ocr.py
+D:\Terra_ai\backups\pre_phase12e1\scripts\evaluate_retrieval.py
+D:\Terra_ai\backups\pre_phase12e1\scripts\migrate_audit_ledger.py
+D:\Terra_ai\backups\pre_phase12e1\scripts\onboard_packaging_data.py
+D:\Terra_ai\backups\pre_phase12e1\scripts\release_gate.py
+D:\Terra_ai\backups\pre_phase12e1\scripts\restore_db.py
+D:\Terra_ai\backups\pre_phase12e1\scripts\run_cross_domain_benchmark.py
+D:\Terra_ai\backups\pre_phase12e1\scripts\run_phase10_benchmark.py
+D:\Terra_ai\backups\pre_phase12e1\scripts\run_phase12d_benchmark.py
+D:\Terra_ai\backups\pre_phase12e1\scripts\run_phase12e_benchmark.py
+D:\Terra_ai\backups\pre_phase12e1\scripts\run_reasoning_benchmark.py
+D:\Terra_ai\backups\pre_phase12e1\scripts\run_verification_benchmark.py
+D:\Terra_ai\backups\pre_phase12e1\scripts\__pycache__\backup_db.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\scripts\__pycache__\onboard_packaging_data.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\scripts\__pycache__\release_gate.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\scripts\__pycache__\restore_db.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\scripts\__pycache__\run_phase12d_benchmark.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\scripts\__pycache__\run_verification_benchmark.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\ai-orchestrator
+D:\Terra_ai\backups\pre_phase12e1\services\exposure
+D:\Terra_ai\backups\pre_phase12e1\services\reasoning
+D:\Terra_ai\backups\pre_phase12e1\services\retrieval
+D:\Terra_ai\backups\pre_phase12e1\services\verifier
+D:\Terra_ai\backups\pre_phase12e1\services\vision
+D:\Terra_ai\backups\pre_phase12e1\services\ai-orchestrator\prompts
+D:\Terra_ai\backups\pre_phase12e1\services\ai-orchestrator\prompts\router.v1.txt
+D:\Terra_ai\backups\pre_phase12e1\services\exposure\__pycache__
+D:\Terra_ai\backups\pre_phase12e1\services\exposure\engine.py
+D:\Terra_ai\backups\pre_phase12e1\services\exposure\risk_engine.py
+D:\Terra_ai\backups\pre_phase12e1\services\exposure\uncertainty.py
+D:\Terra_ai\backups\pre_phase12e1\services\exposure\unit_converter.py
+D:\Terra_ai\backups\pre_phase12e1\services\exposure\__init__.py
+D:\Terra_ai\backups\pre_phase12e1\services\exposure\__pycache__\engine.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\exposure\__pycache__\risk_engine.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\exposure\__pycache__\uncertainty.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\exposure\__pycache__\unit_converter.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\exposure\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\reasoning\__pycache__
+D:\Terra_ai\backups\pre_phase12e1\services\reasoning\collector.py
+D:\Terra_ai\backups\pre_phase12e1\services\reasoning\conflict_detector.py
+D:\Terra_ai\backups\pre_phase12e1\services\reasoning\engine.py
+D:\Terra_ai\backups\pre_phase12e1\services\reasoning\matcher.py
+D:\Terra_ai\backups\pre_phase12e1\services\reasoning\temporal_spatial.py
+D:\Terra_ai\backups\pre_phase12e1\services\reasoning\uncertainty.py
+D:\Terra_ai\backups\pre_phase12e1\services\reasoning\__init__.py
+D:\Terra_ai\backups\pre_phase12e1\services\reasoning\__pycache__\collector.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\reasoning\__pycache__\conflict_detector.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\reasoning\__pycache__\engine.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\reasoning\__pycache__\matcher.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\reasoning\__pycache__\temporal_spatial.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\reasoning\__pycache__\uncertainty.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\reasoning\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\retrieval\prompts
+D:\Terra_ai\backups\pre_phase12e1\services\retrieval\__pycache__
+D:\Terra_ai\backups\pre_phase12e1\services\retrieval\evaluator.py
+D:\Terra_ai\backups\pre_phase12e1\services\retrieval\hybrid_retrieval.py
+D:\Terra_ai\backups\pre_phase12e1\services\retrieval\repository_contract.py
+D:\Terra_ai\backups\pre_phase12e1\services\retrieval\semantic_retrieval.py
+D:\Terra_ai\backups\pre_phase12e1\services\retrieval\__init__.py
+D:\Terra_ai\backups\pre_phase12e1\services\retrieval\prompts\grounded_synthesizer.v1.txt
+D:\Terra_ai\backups\pre_phase12e1\services\retrieval\__pycache__\evaluator.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\retrieval\__pycache__\hybrid_retrieval.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\retrieval\__pycache__\repository_contract.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\retrieval\__pycache__\semantic_retrieval.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\retrieval\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\verifier\prompts
+D:\Terra_ai\backups\pre_phase12e1\services\verifier\__pycache__
+D:\Terra_ai\backups\pre_phase12e1\services\verifier\independent_verifier.py
+D:\Terra_ai\backups\pre_phase12e1\services\verifier\policy_gate.py
+D:\Terra_ai\backups\pre_phase12e1\services\verifier\__init__.py
+D:\Terra_ai\backups\pre_phase12e1\services\verifier\prompts\verifier.v1.txt
+D:\Terra_ai\backups\pre_phase12e1\services\verifier\__pycache__\independent_verifier.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\verifier\__pycache__\policy_gate.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\verifier\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\vision\prompts
+D:\Terra_ai\backups\pre_phase12e1\services\vision\__pycache__
+D:\Terra_ai\backups\pre_phase12e1\services\vision\extraction.py
+D:\Terra_ai\backups\pre_phase12e1\services\vision\ingestion.py
+D:\Terra_ai\backups\pre_phase12e1\services\vision\ocr_harness.py
+D:\Terra_ai\backups\pre_phase12e1\services\vision\prompts\ocr_extractor.v1.txt
+D:\Terra_ai\backups\pre_phase12e1\services\vision\__pycache__\extraction.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\vision\__pycache__\ingestion.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\services\vision\__pycache__\ocr_harness.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\fixtures
+D:\Terra_ai\backups\pre_phase12e1\tests\prompts
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__
+D:\Terra_ai\backups\pre_phase12e1\tests\test_adaptive_replanning.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_audit_integrity.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_audit_ledger_adversarial.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_audit_privacy.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_backup_restore.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_benchmark_baseline.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_benchmark_mutation.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_cer_wer_metrics.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_compound_system.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_concurrent_executor.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_dataset_ground_truth_readiness.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_dual_verification.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_embedding_service.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_end_to_end_pipeline.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_evidence_integrity_hardening.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_evidence_overwrite_protection.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_ingestion_security_audit.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_llm_provider_adapter.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_master_audit_bug_fixes.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_ocr_evaluation_workflow.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_ocr_harness.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_onboarding_pipeline.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_persistent_audit_ledger.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_phase10_reasoning_benchmark.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_phase12b_unified_foundation.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_phase12c_reasoning_benchmark.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_phase12d_benchmark.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_phase12e_exposure_assessment.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_policy_gate.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_postgres_integration.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_prompt_injection.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_prompt_registry.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_reasoning_benchmark.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_recall_semantics.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_release_gate.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_repository_contract.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_retrieval_evaluation.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_safe_parser.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_schema_contracts.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_ssrf_advanced.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_task_executor.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_task_planner.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_url_validator.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_vision_extraction.py
+D:\Terra_ai\backups\pre_phase12e1\tests\test_vision_ingestion.py
+D:\Terra_ai\backups\pre_phase12e1\tests\__init__.py
+D:\Terra_ai\backups\pre_phase12e1\tests\fixtures\images
+D:\Terra_ai\backups\pre_phase12e1\tests\fixtures\evidence_cases.jsonl
+D:\Terra_ai\backups\pre_phase12e1\tests\fixtures\images\annotation_template.json
+D:\Terra_ai\backups\pre_phase12e1\tests\fixtures\images\manifest.json
+D:\Terra_ai\backups\pre_phase12e1\tests\fixtures\images\README.md
+D:\Terra_ai\backups\pre_phase12e1\tests\prompts\__pycache__
+D:\Terra_ai\backups\pre_phase12e1\tests\prompts\test_grounded_synthesizer.py
+D:\Terra_ai\backups\pre_phase12e1\tests\prompts\test_ocr_extractor.py
+D:\Terra_ai\backups\pre_phase12e1\tests\prompts\test_router.py
+D:\Terra_ai\backups\pre_phase12e1\tests\prompts\test_verifier.py
+D:\Terra_ai\backups\pre_phase12e1\tests\prompts\__init__.py
+D:\Terra_ai\backups\pre_phase12e1\tests\prompts\__pycache__\test_grounded_synthesizer.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\prompts\__pycache__\test_ocr_extractor.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\prompts\__pycache__\test_router.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\prompts\__pycache__\test_verifier.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\prompts\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_adaptive_replanning.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_audit_integrity.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_audit_ledger_adversarial.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_audit_privacy.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_backup_restore.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_benchmark_baseline.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_benchmark_mutation.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_cer_wer_metrics.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_compound_system.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_concurrent_executor.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_dataset_ground_truth_readiness.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_dual_verification.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_dual_verification.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_embedding_service.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_end_to_end_pipeline.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_evidence_integrity_hardening.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_evidence_overwrite_protection.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_ingestion_security_audit.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_llm_provider_adapter.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_master_audit_bug_fixes.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_ocr_evaluation_workflow.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_ocr_harness.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_onboarding_pipeline.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_onboarding_pipeline.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_persistent_audit_ledger.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_phase10_reasoning_benchmark.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_phase12b_unified_foundation.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_phase12c_reasoning_benchmark.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_phase12d_benchmark.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_phase12e_exposure_assessment.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_policy_gate.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_postgres_integration.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_prompt_injection.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_prompt_registry.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_reasoning_benchmark.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_recall_semantics.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_release_gate.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_repository_contract.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_retrieval_evaluation.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_safe_parser.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_schema_contracts.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_ssrf_advanced.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_task_executor.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_task_planner.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_url_validator.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_vision_extraction.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\test_vision_ingestion.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase12e1\tests\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\exposure
+D:\Terra_ai\backups\pre_phase12e2\packages
+D:\Terra_ai\backups\pre_phase12e2\security
+D:\Terra_ai\backups\pre_phase12e2\services
+D:\Terra_ai\backups\pre_phase12e2\verifier
+D:\Terra_ai\backups\pre_phase12e2\exposure\engine.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\exposure\engine.py
+D:\Terra_ai\backups\pre_phase12e2\exposure\risk_engine.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\exposure\risk_engine.py
+D:\Terra_ai\backups\pre_phase12e2\exposure\uncertainty.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\exposure\uncertainty.py
+D:\Terra_ai\backups\pre_phase12e2\exposure\unit_converter.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\exposure\unit_converter.py
+D:\Terra_ai\backups\pre_phase12e2\exposure\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\exposure\__init__.py
+D:\Terra_ai\backups\pre_phase12e2\packages\security
+D:\Terra_ai\backups\pre_phase12e2\packages\security\__pycache__
+D:\Terra_ai\backups\pre_phase12e2\packages\security\health_privacy.py
+D:\Terra_ai\backups\pre_phase12e2\packages\security\http_fetcher.py
+D:\Terra_ai\backups\pre_phase12e2\packages\security\url_validator.py
+D:\Terra_ai\backups\pre_phase12e2\packages\security\__init__.py
+D:\Terra_ai\backups\pre_phase12e2\packages\security\__pycache__\health_privacy.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\packages\security\__pycache__\http_fetcher.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\packages\security\__pycache__\url_validator.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\packages\security\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\security\health_privacy.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\security\health_privacy.py
+D:\Terra_ai\backups\pre_phase12e2\security\http_fetcher.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\security\http_fetcher.py
+D:\Terra_ai\backups\pre_phase12e2\security\url_validator.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\security\url_validator.py
+D:\Terra_ai\backups\pre_phase12e2\security\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\security\__init__.py
+D:\Terra_ai\backups\pre_phase12e2\services\exposure
+D:\Terra_ai\backups\pre_phase12e2\services\verifier
+D:\Terra_ai\backups\pre_phase12e2\services\exposure\__pycache__
+D:\Terra_ai\backups\pre_phase12e2\services\exposure\engine.py
+D:\Terra_ai\backups\pre_phase12e2\services\exposure\risk_engine.py
+D:\Terra_ai\backups\pre_phase12e2\services\exposure\uncertainty.py
+D:\Terra_ai\backups\pre_phase12e2\services\exposure\unit_converter.py
+D:\Terra_ai\backups\pre_phase12e2\services\exposure\__init__.py
+D:\Terra_ai\backups\pre_phase12e2\services\exposure\__pycache__\engine.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\services\exposure\__pycache__\risk_engine.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\services\exposure\__pycache__\uncertainty.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\services\exposure\__pycache__\unit_converter.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\services\exposure\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\services\verifier\prompts
+D:\Terra_ai\backups\pre_phase12e2\services\verifier\__pycache__
+D:\Terra_ai\backups\pre_phase12e2\services\verifier\independent_verifier.py
+D:\Terra_ai\backups\pre_phase12e2\services\verifier\policy_gate.py
+D:\Terra_ai\backups\pre_phase12e2\services\verifier\__init__.py
+D:\Terra_ai\backups\pre_phase12e2\services\verifier\prompts\verifier.v1.txt
+D:\Terra_ai\backups\pre_phase12e2\services\verifier\__pycache__\independent_verifier.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\services\verifier\__pycache__\policy_gate.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\services\verifier\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase12e2\verifier\independent_verifier.py
+D:\Terra_ai\backups\pre_phase12e2\verifier\policy_gate.py
+D:\Terra_ai\backups\pre_phase12e2\verifier\verifier.v1.txt
+D:\Terra_ai\backups\pre_phase12e2\verifier\__init__.py
+D:\Terra_ai\backups\pre_phase13\packages
+D:\Terra_ai\backups\pre_phase13\services
+D:\Terra_ai\backups\pre_phase13\tests
+D:\Terra_ai\backups\pre_phase13\packages\security
+D:\Terra_ai\backups\pre_phase13\packages\security\__pycache__
+D:\Terra_ai\backups\pre_phase13\packages\security\health_privacy.py
+D:\Terra_ai\backups\pre_phase13\packages\security\http_fetcher.py
+D:\Terra_ai\backups\pre_phase13\packages\security\url_validator.py
+D:\Terra_ai\backups\pre_phase13\packages\security\__init__.py
+D:\Terra_ai\backups\pre_phase13\packages\security\__pycache__\health_privacy.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase13\packages\security\__pycache__\http_fetcher.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase13\packages\security\__pycache__\url_validator.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase13\packages\security\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase13\services\verifier
+D:\Terra_ai\backups\pre_phase13\services\verifier\prompts
+D:\Terra_ai\backups\pre_phase13\services\verifier\__pycache__
+D:\Terra_ai\backups\pre_phase13\services\verifier\independent_verifier.py
+D:\Terra_ai\backups\pre_phase13\services\verifier\policy_gate.py
+D:\Terra_ai\backups\pre_phase13\services\verifier\__init__.py
+D:\Terra_ai\backups\pre_phase13\services\verifier\prompts\verifier.v1.txt
+D:\Terra_ai\backups\pre_phase13\services\verifier\__pycache__\independent_verifier.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase13\services\verifier\__pycache__\policy_gate.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase13\services\verifier\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase13\tests\__pycache__
+D:\Terra_ai\backups\pre_phase13\tests\test_phase12e2_adversarial_suite.py
+D:\Terra_ai\backups\pre_phase13\tests\__pycache__\test_phase12e2_adversarial_suite.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase14\tests_security
+D:\Terra_ai\backups\pre_phase14\__pycache__
+D:\Terra_ai\backups\pre_phase14\crypto_engine.py
+D:\Terra_ai\backups\pre_phase14\health_privacy.py
+D:\Terra_ai\backups\pre_phase14\http_fetcher.py
+D:\Terra_ai\backups\pre_phase14\kms_provider.py
+D:\Terra_ai\backups\pre_phase14\migration.py
+D:\Terra_ai\backups\pre_phase14\url_validator.py
+D:\Terra_ai\backups\pre_phase14\__init__.py
+D:\Terra_ai\backups\pre_phase14\tests_security\__pycache__
+D:\Terra_ai\backups\pre_phase14\tests_security\test_phase13_crypto_security.py
+D:\Terra_ai\backups\pre_phase14\tests_security\__pycache__\test_phase13_crypto_security.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase14\__pycache__\crypto_engine.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14\__pycache__\health_privacy.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14\__pycache__\http_fetcher.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14\__pycache__\kms_provider.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14\__pycache__\migration.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14\__pycache__\url_validator.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14_2\crypto_engine.py
+D:\Terra_ai\backups\pre_phase14_2\iam.py
+D:\Terra_ai\backups\pre_phase14_2\kms_provider.py
+D:\Terra_ai\backups\pre_phase14_3\packages_security
+D:\Terra_ai\backups\pre_phase14_3\tests_security
+D:\Terra_ai\backups\pre_phase14_3\__pycache__
+D:\Terra_ai\backups\pre_phase14_3\crypto_engine.py
+D:\Terra_ai\backups\pre_phase14_3\health_privacy.py
+D:\Terra_ai\backups\pre_phase14_3\http_fetcher.py
+D:\Terra_ai\backups\pre_phase14_3\iam.py
+D:\Terra_ai\backups\pre_phase14_3\kms_provider.py
+D:\Terra_ai\backups\pre_phase14_3\migration.py
+D:\Terra_ai\backups\pre_phase14_3\test_phase13_crypto_security.py
+D:\Terra_ai\backups\pre_phase14_3\test_phase14_1_independent_verification.py
+D:\Terra_ai\backups\pre_phase14_3\test_phase14_2_hardening.py
+D:\Terra_ai\backups\pre_phase14_3\test_phase14_enterprise_security.py
+D:\Terra_ai\backups\pre_phase14_3\url_validator.py
+D:\Terra_ai\backups\pre_phase14_3\__init__.py
+D:\Terra_ai\backups\pre_phase14_3\packages_security\__pycache__
+D:\Terra_ai\backups\pre_phase14_3\packages_security\crypto_engine.py
+D:\Terra_ai\backups\pre_phase14_3\packages_security\health_privacy.py
+D:\Terra_ai\backups\pre_phase14_3\packages_security\http_fetcher.py
+D:\Terra_ai\backups\pre_phase14_3\packages_security\iam.py
+D:\Terra_ai\backups\pre_phase14_3\packages_security\kms_provider.py
+D:\Terra_ai\backups\pre_phase14_3\packages_security\migration.py
+D:\Terra_ai\backups\pre_phase14_3\packages_security\url_validator.py
+D:\Terra_ai\backups\pre_phase14_3\packages_security\__init__.py
+D:\Terra_ai\backups\pre_phase14_3\packages_security\__pycache__\crypto_engine.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14_3\packages_security\__pycache__\health_privacy.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14_3\packages_security\__pycache__\http_fetcher.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14_3\packages_security\__pycache__\iam.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14_3\packages_security\__pycache__\kms_provider.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14_3\packages_security\__pycache__\migration.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14_3\packages_security\__pycache__\url_validator.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14_3\packages_security\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14_3\tests_security\__pycache__
+D:\Terra_ai\backups\pre_phase14_3\tests_security\test_phase13_crypto_security.py
+D:\Terra_ai\backups\pre_phase14_3\tests_security\test_phase14_1_independent_verification.py
+D:\Terra_ai\backups\pre_phase14_3\tests_security\test_phase14_2_hardening.py
+D:\Terra_ai\backups\pre_phase14_3\tests_security\test_phase14_enterprise_security.py
+D:\Terra_ai\backups\pre_phase14_3\tests_security\__pycache__\test_phase13_crypto_security.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase14_3\tests_security\__pycache__\test_phase14_1_independent_verification.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase14_3\tests_security\__pycache__\test_phase14_2_hardening.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase14_3\tests_security\__pycache__\test_phase14_enterprise_security.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase14_3\__pycache__\crypto_engine.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14_3\__pycache__\health_privacy.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14_3\__pycache__\http_fetcher.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14_3\__pycache__\iam.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14_3\__pycache__\kms_provider.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14_3\__pycache__\migration.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14_3\__pycache__\test_phase13_crypto_security.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase14_3\__pycache__\test_phase14_1_independent_verification.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase14_3\__pycache__\test_phase14_2_hardening.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase14_3\__pycache__\test_phase14_enterprise_security.cpython-314-pytest-9.1.1.pyc
+D:\Terra_ai\backups\pre_phase14_3\__pycache__\url_validator.cpython-314.pyc
+D:\Terra_ai\backups\pre_phase14_3\__pycache__\__init__.cpython-314.pyc
+D:\Terra_ai\terra-trace\backups\terra_ai_test_20261025_103912Z_f8277c0d.dump
+D:\Terra_ai\terra-trace\backups\terra_ai_test_20261025_103912Z_f8277c0d.manifest.json
+=== .VSCODE CONTENTS ===
+D:\Terra_ai\.vscode\settings.json
+=== GIT TRACKING CHECK ON WORKFLOWS / CLOUDBUILD / KEYSTORES / VENV ===
+-- matches '.github' in git ls-files --
+.github/workflows/ci.yml
+terra-trace/.github/workflows/ci.yml
+-- matches 'cloudbuild' in git ls-files --
+-- matches 'Dockerfile' in git ls-files --
+terra-trace/Dockerfile
+-- matches '.dockerignore' in git ls-files --
+-- matches '.env' in git ls-files --
+terra-trace/.env.example
+-- matches 'temp_test_keystore' in git ls-files --
+terra-trace/temp_test_keystore.enc
+terra-trace/temp_test_keystore.salt
+-- matches '.venv' in git ls-files --
+-- matches '.dump' in git ls-files --
+-- matches 'terra-trace/terra-trace' in git ls-files --
+terra-trace/terra-trace/reports/phase17_2_7/rag_benchmark_100_results.json
+-- matches '.tmp.driveupload' in git ls-files --
+.tmp.driveupload/313139
+.tmp.driveupload/313171
+.tmp.driveupload/313185
+.tmp.driveupload/313203
+.tmp.driveupload/313213
+=== BYTE DIFF BETWEEN ROOT AND SUBDIR CLOUDBUILD & CI.YML ===
+CI_ROOT_SHA256: FA58F5832F41B9E2446AF443ED00CD8E9046D835CBCB2F27B3194EA0D8A15871
+CI_SUB_SHA256 : FA58F5832F41B9E2446AF443ED00CD8E9046D835CBCB2F27B3194EA0D8A15871 (SAME: True)
+CB_ROOT_SHA256: 010BEDC61D31C1CD0F60C1755010AA643FCBEC0D295A32E12392C782B9675C18
+CB_SUB_SHA256 : 010BEDC61D31C1CD0F60C1755010AA643FCBEC0D295A32E12392C782B9675C18 (SAME: True)
+=== NON-TERRA-TRACE TRACKED FILES IN GIT ===
+.github/workflows/ci.yml
+.gitignore
+.tmp.driveupload/313139
+.tmp.driveupload/313171
+.tmp.driveupload/313185
+.tmp.driveupload/313203
+.tmp.driveupload/313213
+.vscode/settings.json
+README.md
+reports/phase12d_benchmark_results.json
+reports/phase12e_exposure_benchmark_results.json
+reports/phase17_2_7/benchmark_150_results.json
+reports/phase17_2_8/01_REPOSITORY_AND_GIT_INTEGRITY.md
+reports/phase17_2_8/02_PHASE17_2_7_CLAIM_VERIFICATION.md
+reports/phase17_2_8/03_RAG_INDEPENDENT_REPRODUCTION.md
+reports/phase17_2_8/04_BENCHMARK_INDEPENDENCE_AUDIT.md
+reports/phase17_2_8/05_REAL_GEMINI_VALIDATION.md
+reports/phase17_2_8/06_CONFIDENCE_CALIBRATION_AUDIT.md
+reports/phase17_2_8/07_POLICY_GATE_ENFORCEMENT_AUDIT.md
+reports/phase17_2_8/08_SECURITY_AUDIT.md
+reports/phase17_2_8/09_PERFORMANCE_AND_COST_AUDIT.md
+reports/phase17_2_8/10_REMAINING_DEFECTS.md
+reports/phase17_2_8/11_FINAL_RELEASE_DECISION.md
+reports/phase17_2_8/MASTER_PHASE17_2_8_REPORT.md
+reports/phase17_2_8/audit_results.json
+reports/phase17_2_8/benchmark_independence_results.json
+reports/phase17_2_8/calibration_audit_data.json
+reports/phase17_2_8/performance_audit_data.json
+reports/phase17_2_8/rag_reproduction_results.json
+reports/phase17_2_8/security_coverage.json
+reports/verification_benchmark_results.json
+=== SECRET REGEX CHECK OVER ALL TRACKED + UNTRACKED NON-IGNORED TEXT FILES ===
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\.github\workflows\ci.yml:41
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\reports\phase17_10\05_secret_scanning.md:20
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\reports\phase17_10\05_secret_scanning.md:41
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\reports\phase17_12\08_secret_scanner_comparison.md:32
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\reports\phase17_2_10\production_operations.md:16
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\reports\phase17_2_11\deployment_checklist.md:28
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\reports\phase17_2_12\operational_runbook.md:20
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\reports\phase17_2_12\staging_environment.md:38
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\reports\phase17_2_13\operational_runbook.md:15
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\reports\phase17_2_14\database_acceptance.md:4
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\reports\phase17_2_15\database_integrity_audit.md:4
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\reports\phase17_2_17\failure_recovery_results.md:13
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\.github\workflows\ci.yml:41
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_10\generate_phase17_10_deliverables.py:452
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_10\generate_phase17_10_deliverables.py:473
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_12\generate_phase17_12_deliverables.py:650
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_12\verify_postgresql_reliability.py:22
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_2_17\benchmark_database_pool.py:17
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_2_17\benchmark_database_pool_validated.py:21
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_2_17\profile_latency_breakdown.py:33
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_2_17\test_disaster_recovery_backup.py:16
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_2_17\test_disaster_recovery_backup.py:18
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_2_18\benchmark_latency_reconciliation.py:38
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_5\benchmark_extended_performance.py:38
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_5\generate_evidence_datasets.py:28
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_5\test_backup_restore_drill.py:38
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_5\test_backup_restore_drill.py:39
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_5\test_backup_restore_drill.py:41
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_6\generate_phase17_6_evidence.py:247
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_6\test_extended_dr.py:36
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_6\test_extended_dr.py:37
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_6\test_extended_dr.py:39
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_7\test_dr_reverification.py:46
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_7\test_dr_reverification.py:47
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\benchmarks\phase17_7\test_dr_reverification.py:49
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\docs\ai\phase4-audit-report.md:177
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\reports\phase16_independent_audit\10_OBSERVABILITY_AUDIT.md:34
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\reports\phase16_independent_audit\11_DEPLOYMENT_READINESS.md:65
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\reports\phase17_10\05_secret_scanning.md:20
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\reports\phase17_10\05_secret_scanning.md:41
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\reports\phase17_12\08_secret_scanner_comparison.md:32
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\reports\phase17_2_10\production_operations.md:16
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\reports\phase17_2_11\deployment_checklist.md:28
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\reports\phase17_2_12\operational_runbook.md:20
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\reports\phase17_2_12\staging_environment.md:38
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\reports\phase17_2_13\operational_runbook.md:15
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\reports\phase17_2_14\database_acceptance.md:4
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\reports\phase17_2_15\database_integrity_audit.md:4
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\reports\phase17_2_17\failure_recovery_results.md:13
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\reports\phase3\phase3-final-report.md:252
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\reports\phase3\postgres-pgvector-integration.md:100
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\test_backup_restore.py:280
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\test_llm_provider_adapter.py:517
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\test_persistent_audit_ledger.py:341
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\test_phase12e2_adversarial_suite.py:634
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\test_phase18_hardening_and_domain.py:188
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\test_postgres_integration.py:216
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\test_vision_extraction.py:362
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_17\test_failure_recovery.py:36
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_17\test_failure_recovery.py:41
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_17\test_security_regression_independent.py:18
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_17\test_security_regression_independent.py:47
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_17\test_tenant_isolation_independent.py:28
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_17\test_tenant_scope_semantics.py:36
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_18\test_adversarial_tenant_security.py:25
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_18\test_audit_pooling_resilience.py:27
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_18\test_audit_pooling_resilience.py:140
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_4\benchmark_pooling_comparison.py:41
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_4\test_database_pooling.py:165
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_4\test_gemini_resilience.py:43
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_4\test_gemini_resilience.py:85
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_4\test_gemini_resilience.py:117
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_4\test_gemini_resilience.py:150
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_4\test_gemini_resilience.py:183
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_4\test_release_security_regression.py:188
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_4\test_release_security_regression.py:192
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_5\test_security_audit.py:169
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_9\test_repository_contract_independent.py:87
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_9\test_repository_contract_independent.py:95
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_9\test_repository_contract_independent.py:131
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_9\test_repository_contract_independent.py:151
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_2_9\test_repository_contract_independent.py:241
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_5\test_audit_tamper_resistance.py:30
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_5\test_multi_tenant_isolation_resilience.py:27
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_6\test_audit_anchoring.py:38
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_6\test_privilege_hardening.py:26
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_6\test_privilege_hardening.py:55
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_7\test_adversarial_anchoring.py:43
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_7\test_privilege_security.py:31
+CREDENTIAL_PATTERN_MATCH: D:\Terra_ai\terra-trace\tests\phase17_7\test_privilege_security.py:56

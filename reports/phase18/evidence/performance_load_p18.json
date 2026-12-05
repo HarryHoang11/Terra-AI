@@ -1,0 +1,57 @@
+{
+  "timestamp_utc": "2026-11-25T12:11:21.152395+00:00",
+  "concurrency": 8,
+  "total_requests": 120,
+  "total_elapsed_sec": 1.093,
+  "throughput_rps": 109.81,
+  "status_codes": {
+    "200": 120
+  },
+  "error_rate_pct": 0.0,
+  "latency_ms": {
+    "min": 58.06,
+    "p50": 71.72,
+    "p95": 86.97,
+    "p99": 90.07,
+    "max": 95.76,
+    "mean": 72.39
+  },
+  "metrics_snapshot": {
+    "counters": {
+      "verify_requests_total": 125
+    },
+    "gauges": {
+      "llm_circuit_breaker_state": "CLOSED",
+      "app_ready": true
+    },
+    "latencies": {
+      "verify_reasoning_ms": {
+        "count": 125.0,
+        "min_ms": 7.753,
+        "p50_ms": 44.36,
+        "p95_ms": 55.709,
+        "p99_ms": 60.828,
+        "max_ms": 138.782,
+        "mean_ms": 45.114
+      },
+      "verify_audit_ms": {
+        "count": 125.0,
+        "min_ms": 0.666,
+        "p50_ms": 1.166,
+        "p95_ms": 5.351,
+        "p99_ms": 8.501,
+        "max_ms": 10.51,
+        "mean_ms": 1.811
+      },
+      "verify_total_ms": {
+        "count": 125.0,
+        "min_ms": 13.521,
+        "p50_ms": 47.847,
+        "p95_ms": 60.844,
+        "p99_ms": 63.479,
+        "max_ms": 141.251,
+        "mean_ms": 48.893
+      }
+    }
+  }
+}

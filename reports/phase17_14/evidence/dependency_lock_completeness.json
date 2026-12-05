@@ -1,0 +1,103 @@
+{
+  "host_pip_check": {
+    "exit_code": 0,
+    "stdout": "No broken requirements found.",
+    "stderr": ""
+  },
+  "host_dry_run": {
+    "exit_code": 0,
+    "stdout_summary": "Requirement already satisfied: annotated-types==0.8.0 in C:\\Users\\Admin\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\site-packages (from -r D:\\Terra_ai\\terra-trace\\requirements.lock (line 7)) (0.8.0)\nCollecting anyio==4.16.0 (from -r D:\\Terra_ai\\terra-trace\\requirements.lock (line 11))\n  Using cached",
+    "stderr_summary": ""
+  },
+  "venv_creation": {
+    "exit_code": 0,
+    "venv_path": "D:\\Terra_ai\\terra-trace\\scratch\\venv_phase17_14"
+  },
+  "clean_venv_install": {
+    "exit_code": 0,
+    "stderr": "[notice] A new release of pip is available: 26.2.1 -> 26.3\n[notice] To update, run: D:\\Terra_ai\\terra-trace\\scratch\\venv_phase17_14\\Scripts\\python.exe -m pip install --upgrade pip"
+  },
+  "clean_venv_pip_check": {
+    "exit_code": 0,
+    "stdout": "No broken requirements found."
+  },
+  "clean_venv_packages": [
+    {
+      "name": "annotated-types",
+      "version": "0.8.0"
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0"
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9"
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1"
+    },
+    {
+      "name": "idna",
+      "version": "3.20"
+    },
+    {
+      "name": "pip",
+      "version": "26.2.1"
+    },
+    {
+      "name": "psycopg",
+      "version": "3.3.9"
+    },
+    {
+      "name": "psycopg-pool",
+      "version": "3.3.3"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4"
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5"
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5"
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.54.0"
+    }
+  ],
+  "staging_app_import_test": {
+    "exit_code": 0,
+    "stdout": "FAILED_IMPORT: ImportError no pq wrapper available.\nAttempts made:\n- couldn't import psycopg 'c' implementation: No module named 'psycopg_c'\n- couldn't import psycopg 'binary' implementation: No module named 'psycopg_binary'\n- couldn't import psycopg 'python' implementation: libpq library not found",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n    from apps.staging_app import app\n  File \"D:\\Terra_ai\\terra-trace\\apps\\staging_app.py\", line 23, in <module>\n    import psycopg\n  File \"D:\\Terra_ai\\terra-trace\\scratch\\venv_phase17_14\\Lib\\site-packages\\psycopg\\__init__.py\", line 9, in <module>\n    from . import pq  # noqa: F401 import early to stabilize side effects\n    ^^^^^^^^^^^^^^^^\n  File \"D:\\Terra_ai\\terra-trace\\scratch\\venv_phase17_14\\Lib\\site-packages\\psycopg\\pq\\__init__.py\", line 114, in <module>\n    import_from_libpq()\n    ~~~~~~~~~~~~~~~~~^^\n  File \"D:\\Terra_ai\\terra-trace\\scratch\\venv_phase17_14\\Lib\\site-packages\\psycopg\\pq\\__init__.py\", line 108, in import_from_libpq\n            raise ImportError(f\"\"\"\\\n    ...<2 lines>...\n    {sattempts}\"\"\")\nImportError: no pq wrapper available.\nAttempts made:\n- couldn't import psycopg 'c' implementation: No module named 'psycopg_c'\n- couldn't import psycopg 'binary' implementation: No module named 'psycopg_binary'\n- couldn't import psycopg 'python' implementation: libpq library not found"
+  }
+}
